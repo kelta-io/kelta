@@ -1,0 +1,105 @@
+---
+import KnLayout from '../../layouts/KnLayout.astro';
+import { knCapabilities, knCliCommands } from '../../data/kn';
+
+// The metadata contract every config type gets (kn-dev ROADMAP.md → The metadata contract).
+const contract = [
+  'A schema and server-side validator, with errors that point at the field',
+  'JSON:API CRUD, OpenAPI and generated SDK types',
+  'An admin editor rendered from its JSON Schema',
+  'MCP tools and CLI commands by natural key',
+  'History, diff and one-click revert',
+  'Cluster-wide refresh over NATS',
+  'Export, plan/apply and promotion between environments',
+  'Provenance — core, module or tenant — so upgrades never overwrite a tenant edit',
+  'Translatable labels and messages',
+  'Permissions on who may read or change it',
+  'Impact analysis before a rename or delete',
+];
+---
+
+<KnLayout title="Features" description="Every capability of Kelta Next, verified against its code: collections, JSON:API, flows, approvals, Cedar authorization, identity, the Pingora edge, modules and documents.">
+  <section class="bg-linear-to-b from-kelta-50 to-white py-20">
+    <div class="mx-auto max-w-7xl px-6 text-center">
+      <h1 class="text-4xl font-extrabold text-navy md:text-5xl">Kelta Next capabilities</h1>
+      <p class="mx-auto mt-4 max-w-3xl text-lg text-kelta-700">
+        What the code does today. Each section names the part of the platform that implements it.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="rounded-2xl border border-kelta-100 bg-kelta-50 p-8 md:p-12">
+        <h2 class="text-2xl font-bold text-navy md:text-3xl">The metadata contract</h2>
+        <p class="mt-3 max-w-3xl text-kelta-700">
+          Every kind of configuration is a collection, so every config type gets all of this from the framework — and an
+          acceptance suite walks every registered type to check it, so a new one cannot ship half-wired.
+        </p>
+        <ol class="mt-6 grid gap-3 text-sm text-kelta-700 md:grid-cols-2">
+          {contract.map((item, i) => (
+            <li class="flex items-start gap-3">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-cyan">{i + 1}</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="grid gap-8 md:grid-cols-2">
+        {knCapabilities.map((cap) => (
+          <div class="rounded-xl border border-gray-100 bg-white p-8 shadow-xs">
+            <div class="mb-4 flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-kelta-50 text-xl">{cap.icon}</span>
+              <h2 class="text-xl font-bold text-navy">{cap.title}</h2>
+            </div>
+            <p class="mb-4 text-sm font-medium text-navy">{cap.summary}</p>
+            <ul class="space-y-2">
+              {cap.items.map((item) => (
+                <li class="flex items-start gap-2 text-sm text-kelta-700">
+                  <span class="mt-0.5 text-cyan">&#10003;</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="mt-4 font-mono text-xs text-gray-400">{cap.source}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-gray-50 py-20">
+    <div class="mx-auto max-w-5xl px-6">
+      <h2 class="mb-3 text-center text-3xl font-bold text-navy">The kelta CLI</h2>
+      <p class="mx-auto mb-10 max-w-2xl text-center text-kelta-700">
+        Each platform serves its own build of the CLI, matched to its API, and <code>kelta update</code> installs the build
+        your platform serves.
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <tbody>
+            {knCliCommands.map((row) => (
+              <tr class="border-b border-gray-200">
+                <td class="py-3 pr-6 font-mono text-xs text-cyan">{row.command}</td>
+                <td class="py-3 text-kelta-700">{row.what}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="mx-auto max-w-3xl px-6 text-center">
+      <h2 class="text-3xl font-bold text-navy">See how it fits together</h2>
+      <p class="mt-4 text-kelta-700">Services, trust tiers and what Kelta Next replaces from today's stack.</p>
+      <a href="/kn/architecture" class="mt-8 inline-block rounded-lg bg-navy px-8 py-3 text-base font-semibold text-white hover:bg-kelta-800">Architecture</a>
+    </div>
+  </section>
+</KnLayout>

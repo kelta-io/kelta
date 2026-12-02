@@ -1,0 +1,53 @@
+---
+import KnLayout from '../../layouts/KnLayout.astro';
+import { knRoadmap } from '../../data/kn';
+
+const accent = {
+  done: 'border-t-cyan',
+  building: 'border-t-blue',
+  next: 'border-t-navy',
+} as const;
+
+const badge = {
+  done: 'bg-kelta-100 text-navy',
+  building: 'bg-blue/10 text-blue',
+  next: 'bg-gray-100 text-kelta-700',
+} as const;
+---
+
+<KnLayout title="Roadmap" description="Where Kelta Next stands: each phase ends in a gate of acceptance suites run on both topologies, and each gate is an exit ramp.">
+  <section class="bg-linear-to-b from-kelta-50 to-white py-20">
+    <div class="mx-auto max-w-7xl px-6 text-center">
+      <h1 class="text-4xl font-extrabold text-navy md:text-5xl">Kelta Next roadmap</h1>
+      <p class="mx-auto mt-4 max-w-2xl text-lg text-kelta-700">
+        Every phase ends in a gate: its black-box acceptance suites green on the all-in-one and split topologies.
+        Each gate is an exit ramp — stopping costs only the new project.
+      </p>
+      <p class="mt-4 text-sm text-kelta-700">Last updated <time datetime={knRoadmap.updated}>{knRoadmap.updated}</time></p>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {knRoadmap.phases.map((p) => (
+          <div class={`rounded-xl border border-gray-100 border-t-4 ${accent[p.status]} bg-white p-6 shadow-xs`}>
+            <div class="mb-3 flex items-center justify-between gap-3">
+              <p class="text-xs font-semibold uppercase tracking-wider text-gray-400">{p.phase}</p>
+              <span class={`rounded-full px-3 py-0.5 text-xs font-semibold ${badge[p.status]}`}>{p.statusLabel}</span>
+            </div>
+            <h2 class="mb-2 text-lg font-bold text-navy">{p.title}</h2>
+            <p class="text-sm leading-relaxed text-kelta-700">{p.summary}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-12 rounded-xl border border-kelta-100 bg-kelta-50 p-8 text-center">
+        <p class="text-sm text-navy">
+          Today's Kelta keeps running production throughout. A tenant moves to Kelta Next only when every feature it uses
+          exists here, and moving back is a routing change. See
+          <a href="/roadmap" class="font-semibold underline">today's Kelta roadmap</a> for what ships there.
+        </p>
+      </div>
+    </div>
+  </section>
+</KnLayout>

@@ -1,0 +1,156 @@
+---
+import KnLayout from '../../layouts/KnLayout.astro';
+import { knArchitecture, knReplacements, knStack } from '../../data/kn';
+
+// kn-dev ROADMAP.md → Trust tiers and scopes; Application architecture.
+const tiers = [
+  { tier: 'Core', scope: 'Platform', members: 'kn-core', may: 'Everything; owns the core tables' },
+  { tier: 'System module', scope: 'Platform, always on', members: 'kn-edge, kn-identity', may: 'Internal API, NATS and a private schema; sees every tenant' },
+  { tier: 'Platform module', scope: 'Platform deploy, enabled per tenant', members: 'kn-notify, kn-files, kn-mcp, kn-observability', may: 'The module protocol plus platform grants' },
+  { tier: 'Tenant module', scope: 'One tenant', members: 'Installed by URL', may: 'The module protocol only; data through the public API as its service principal' },
+];
+
+const modes = [
+  { mode: 'native', for: 'First-party crates inside the platform', isolation: 'Trusted code, in-process' },
+  { mode: 'wasm', for: 'Synchronous hot paths: before-save hooks, validators, field types, tenant scripts', isolation: 'wasmtime component with fuel and memory caps' },
+  { mode: 'http', for: 'Anything async or heavy, in any language', isolation: 'A separate process' },
+];
+
+const bugClasses = [
+  'Config registries change only inside a NATS-broadcast handler, so a one-pod refresh cannot compile',
+  'Tenant database access needs a transaction that bound the tenant; no sentinel tenant can exist',
+  'Server-only fields are a Secret type with no serializer',
+  'No reflection or conditional beans: explicit wiring in main() and one typed bootstrap config validated at startup',
+  'One router per service with a route-table snapshot test; edge routes come from the registry',
+  'Every remote call has an enforced timeout',
+];
+---
+
+<KnLayout title="Architecture" description="Kelta Next's architecture: a modular monolith that deploys as services, trust tiers for modules, three execution modes, and a smaller stack.">
+  <section class="bg-linear-to-b from-kelta-50 to-white py-20">
+    <div class="mx-auto max-w-7xl px-6 text-center">
+      <h1 class="text-4xl font-extrabold text-navy md:text-5xl">A modular monolith that deploys as services</h1>
+      <p class="mx-auto mt-4 max-w-3xl text-lg text-kelta-700">
+        Every service is a crate exposing a manifest, a router and background tasks. The all-in-one <code>kn</code> binary runs
+        them in one process; the split topology runs one pod per service. Modules call the platform through the same
+        authorization path either way, so behaviour does not change with topology.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="mx-auto max-w-7xl px-6">
+      <h2 class="mb-8 text-3xl font-bold text-navy">Services</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="border-b border-gray-200">
+              <th class="py-3 pr-6 font-semibold text-navy">Service</th>
+              <th class="py-3 pr-6 font-semibold text-navy">Technology</th>
+              <th class="py-3 font-semibold text-navy">Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            {knArchitecture.map((row) => (
+              <tr class="border-b border-gray-100">
+                <td class="py-3 pr-6 font-mono text-xs font-medium text-cyan">{row.service}</td>
+                <td class="py-3 pr-6 font-mono text-xs text-kelta-700">{row.tech}</td>
+                <td class="py-3 text-kelta-700">{row.purpose}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-gray-50 py-16">
+    <div class="mx-auto max-w-7xl px-6">
+      <h2 class="mb-3 text-3xl font-bold text-navy">Trust tiers</h2>
+      <p class="mb-8 max-w-3xl text-kelta-700">
+        Gateway, identity and billing ship the same manifest; they differ only in scope and trust tier. Tenant business
+        data always lives in core collections, so row security, field security, audit, realtime and search apply to it for free.
+      </p>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {tiers.map((t) => (
+          <div class="rounded-xl border border-gray-100 bg-white p-6 shadow-xs">
+            <h3 class="text-lg font-semibold text-navy">{t.tier}</h3>
+            <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-cyan">{t.scope}</p>
+            <p class="mt-3 font-mono text-xs text-kelta-700">{t.members}</p>
+            <p class="mt-3 text-sm text-kelta-700">{t.may}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="mx-auto max-w-7xl px-6">
+      <h2 class="mb-8 text-3xl font-bold text-navy">Three execution modes, one manifest</h2>
+      <div class="grid gap-6 md:grid-cols-3">
+        {modes.map((m) => (
+          <div class="rounded-xl border border-gray-100 bg-white p-6 shadow-xs">
+            <p class="font-mono text-lg font-bold text-cyan">{m.mode}</p>
+            <p class="mt-2 text-sm text-navy">{m.for}</p>
+            <p class="mt-2 text-sm text-kelta-700">{m.isolation}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-navy py-16 text-white">
+    <div class="mx-auto max-w-7xl px-6">
+      <h2 class="mb-3 text-3xl font-bold">Bug classes fixed by construction</h2>
+      <p class="mb-8 max-w-3xl text-gray-300">Each of these was a documented pitfall in today's codebase. In Kelta Next the type system or the build refuses them.</p>
+      <ul class="grid gap-4 md:grid-cols-2">
+        {bugClasses.map((b) => (
+          <li class="flex items-start gap-3 text-sm text-gray-300"><span class="mt-0.5 text-cyan">&#10003;</span><span>{b}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="grid gap-12 lg:grid-cols-2">
+        <div>
+          <h2 class="mb-6 text-3xl font-bold text-navy">Stack</h2>
+          <table class="w-full text-left text-sm">
+            <tbody>
+              {knStack.map((row) => (
+                <tr class="border-b border-gray-100">
+                  <td class="py-3 pr-6 font-medium text-navy">{row.layer}</td>
+                  <td class="py-3 font-mono text-xs text-kelta-700">{row.tech}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h2 class="mb-6 text-3xl font-bold text-navy">Fewer moving parts</h2>
+          <p class="mb-4 text-sm text-kelta-700">
+            Every stateful service must earn its place, and computation is a library, not a network hop. The core needs
+            Postgres, NATS and object storage.
+          </p>
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="border-b border-gray-200">
+                <th class="py-2 pr-6 font-semibold text-navy">Kelta today</th>
+                <th class="py-2 font-semibold text-navy">Kelta Next</th>
+              </tr>
+            </thead>
+            <tbody>
+              {knReplacements.map((row) => (
+                <tr class="border-b border-gray-100 align-top">
+                  <td class="py-3 pr-6 text-kelta-700">{row.today}</td>
+                  <td class="py-3 text-navy">{row.next}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</KnLayout>
