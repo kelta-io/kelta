@@ -1,0 +1,155 @@
+---
+import KnLayout from '../../layouts/KnLayout.astro';
+import FeatureCard from '../../components/FeatureCard.astro';
+import { knHighlights, knIntro, knMcpTools, knOneLiner, knStats } from '../../data/kn';
+
+// kn-dev .claude/docs/stacks.md and kn-binary.md: the dev stack runs the all-in-one
+// `kn` binary on Postgres and NATS; `kn-migrate` and `kn-bootstrap` are one-shot services.
+const quickstart = [
+  '# the all-in-one kn binary on Postgres and NATS',
+  'docker compose up --build --wait',
+  '',
+  '# the same platform, one service per binary',
+  'docker compose -f compose.split.yaml up --wait',
+];
+
+const howItWorks = [
+  { step: '1', title: 'Describe it as metadata', description: 'Collections, fields, flows, routes, views and settings are config items with a natural key — edited in setup, the CLI, an agent, or a file.' },
+  { step: '2', title: 'Plan before you apply', description: 'The plan shows every create, update, delete and destructive DDL. Apply runs the same validators and pipeline as the UI.' },
+  { step: '3', title: 'Every pod refreshes', description: 'A committed change writes an outbox row; JetStream delivers it and every pod reloads. No one-pod refresh can compile.' },
+  { step: '4', title: 'Undo anything', description: 'Every config type keeps versions, a diff and one-click revert, and the setup audit trail shows who changed what.' },
+];
+---
+
+<KnLayout title={knOneLiner} description={knIntro}>
+  <section class="relative overflow-hidden bg-linear-to-b from-kelta-50 to-white">
+    <div class="mx-auto max-w-7xl px-6 py-24 text-center md:py-32">
+      <div class="mx-auto max-w-3xl">
+        <p class="mb-4 inline-block rounded-full border border-kelta-200 bg-white px-4 py-1 text-sm font-semibold text-cyan">Kelta Next · in development</p>
+        <h1 class="text-4xl font-extrabold tracking-tight text-navy md:text-6xl">
+          Kelta, rebuilt as a
+          <span class="bg-linear-to-r from-cyan to-blue bg-clip-text text-transparent">small Rust core plus modules</span>
+          <span class="mt-4 block text-xl font-semibold tracking-normal text-kelta-700 md:text-2xl">— where every route, view, setting and catalog is runtime metadata.</span>
+        </h1>
+        <p class="mt-6 text-lg leading-relaxed text-kelta-700 md:text-xl">{knIntro}</p>
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a href="/kn/features" class="rounded-lg bg-navy px-8 py-3 text-base font-semibold text-white shadow-lg transition-all hover:bg-kelta-800 hover:shadow-xl">
+            Explore the features
+          </a>
+          <a href="/kn/roadmap" class="rounded-lg border border-gray-200 bg-white px-8 py-3 text-base font-semibold text-kelta-700 transition-colors hover:border-cyan hover:text-cyan">
+            See where it stands
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-gray-100 bg-white">
+    <div class="mx-auto max-w-7xl px-6 py-12">
+      <div class="grid grid-cols-2 gap-8 md:grid-cols-4">
+        {knStats.map((stat) => (
+          <div class="text-center">
+            <div class="text-3xl font-bold text-cyan">{stat.value}</div>
+            <div class="mt-1 text-sm text-kelta-700">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+      <p class="mt-6 text-center text-xs text-gray-400">Counted from the metadata package kn-core seeds into every new platform.</p>
+    </div>
+  </section>
+
+  <section class="bg-kelta-50 py-24">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="mb-16 text-center">
+        <h2 class="text-3xl font-bold text-navy md:text-4xl">Code is mechanism. Everything else is data.</h2>
+        <p class="mx-auto mt-4 max-w-3xl text-lg text-kelta-700">
+          The test for every change: could two tenants want this different, or an operator want it changed without a deploy?
+          If yes, it is metadata with a seeded default.
+        </p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {knHighlights.map((feature) => (
+          <FeatureCard title={feature.title} description={feature.summary} icon={feature.icon} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="mb-16 text-center">
+        <h2 class="text-3xl font-bold text-navy md:text-4xl">How a change flows</h2>
+      </div>
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+        {howItWorks.map((item) => (
+          <div>
+            <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-br from-cyan to-blue text-sm font-bold text-white">{item.step}</div>
+            <h3 class="mb-2 text-lg font-semibold text-navy">{item.title}</h3>
+            <p class="text-sm leading-relaxed text-kelta-700">{item.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-navy py-24 text-white">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="grid items-center gap-12 lg:grid-cols-2">
+        <div>
+          <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-cyan">kn-mcp</p>
+          <h2 class="text-3xl font-bold md:text-4xl">Tools generated from the tenant, not written by hand</h2>
+          <p class="mt-4 text-lg leading-relaxed text-gray-300">
+            The MCP server builds its tools and collection resources from what the signed-in caller can see. A new collection,
+            flow or config type is agent-operable the day it exists.
+          </p>
+          <ul class="mt-6 space-y-3 text-sm text-gray-300">
+            <li class="flex items-start gap-3"><span class="mt-0.5 text-cyan">&#10003;</span><span><strong class="text-white">Acts as the user</strong> — the agent holds the person's permissions, never more.</span></li>
+            <li class="flex items-start gap-3"><span class="mt-0.5 text-cyan">&#10003;</span><span><strong class="text-white">Plans before it applies</strong> — configuration goes through the same plan/apply engine as a person's change.</span></li>
+            <li class="flex items-start gap-3"><span class="mt-0.5 text-cyan">&#10003;</span><span><strong class="text-white">Destructive changes wait</strong> — they need the person's own approval, and scheduled jobs an agent saves stay inactive until a person activates them.</span></li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-gray-700 bg-kelta-950 p-6 font-mono text-xs shadow-2xl md:text-sm">
+          {knMcpTools.map((group) => (
+            <div class="mb-4 last:mb-0">
+              <p class="mb-2 text-gray-500"># {group.group.toLowerCase()}</p>
+              <p class="leading-relaxed text-gray-300">
+                {group.tools.map((tool) => (
+                  <span class="mr-3 inline-block"><span class="text-success">&#10003;</span> {tool}</span>
+                ))}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24">
+    <div class="mx-auto max-w-3xl px-6">
+      <h2 class="mb-4 text-center text-2xl font-bold text-navy">One platform, two topologies</h2>
+      <p class="mb-6 text-center text-kelta-700">
+        Every service is a crate exposing a manifest, a router and background tasks. Run them all in one process for
+        development, CI and small installs, or one pod per service in production — the acceptance suites run on both.
+      </p>
+      <pre class="overflow-x-auto rounded-xl bg-navy p-6 text-left font-mono text-sm leading-relaxed text-white"><code>{quickstart.join('\n')}</code></pre>
+      <p class="mt-4 text-center text-sm text-kelta-700">
+        Postgres and NATS are the only stateful services the core needs.
+        <a href="/kn/architecture" class="font-semibold text-cyan hover:underline">Read the architecture →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-navy py-20">
+    <div class="mx-auto max-w-3xl px-6 text-center">
+      <h2 class="text-3xl font-bold text-white md:text-4xl">Built alongside today's Kelta</h2>
+      <p class="mt-4 text-lg text-gray-300">
+        Today's Kelta keeps serving every tenant. Each tenant moves only when every feature it uses exists in Kelta Next,
+        and the move can be reversed.
+      </p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a href="/kn/roadmap" class="rounded-lg bg-linear-to-r from-cyan to-blue px-8 py-3 text-base font-semibold text-white transition-all hover:shadow-lg">View the roadmap</a>
+        <a href="/" class="rounded-lg border border-gray-600 px-8 py-3 text-base font-semibold text-white transition-colors hover:border-cyan hover:text-cyan">Kelta today</a>
+      </div>
+    </div>
+  </section>
+</KnLayout>

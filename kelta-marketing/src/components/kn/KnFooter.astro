@@ -1,0 +1,48 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-gray-100 bg-kelta-50">
+  <div class="mx-auto max-w-7xl px-6 py-12">
+    <div class="grid gap-8 md:grid-cols-4">
+      <div>
+        <a href="/kn/" class="flex items-center gap-3">
+          <img src="/logo-primary.svg" alt="Kelta" class="h-7" />
+          <span class="rounded-md bg-navy px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-white">Next</span>
+        </a>
+        <p class="mt-3 text-sm text-kelta-700">
+          Kelta rebuilt as a small Rust core plus modules, built alongside today's Kelta.
+        </p>
+      </div>
+      <div>
+        <h3 class="mb-3 text-sm font-semibold text-navy">Kelta Next</h3>
+        <ul class="space-y-2 text-sm text-kelta-700">
+          <li><a href="/kn/" class="hover:text-cyan">Overview</a></li>
+          <li><a href="/kn/features" class="hover:text-cyan">Features</a></li>
+          <li><a href="/kn/console" class="hover:text-cyan">Console &amp; shell</a></li>
+          <li><a href="/kn/architecture" class="hover:text-cyan">Architecture</a></li>
+          <li><a href="/kn/roadmap" class="hover:text-cyan">Roadmap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-3 text-sm font-semibold text-navy">Kelta today</h3>
+        <ul class="space-y-2 text-sm text-kelta-700">
+          <li><a href="/" class="hover:text-cyan">Kelta home</a></li>
+          <li><a href="/features" class="hover:text-cyan">Features</a></li>
+          <li><a href="/docs/" class="hover:text-cyan">Documentation</a></li>
+          <li><a href="/roadmap" class="hover:text-cyan">Roadmap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-3 text-sm font-semibold text-navy">Status</h3>
+        <p class="text-sm text-kelta-700">
+          Kelta Next is in development. Today's Kelta keeps running production; tenants move one at a time,
+          each once its own migration gate passes.
+        </p>
+      </div>
+    </div>
+    <div class="mt-10 border-t border-gray-200 pt-6 text-center text-sm text-gray-400">
+      &copy; {currentYear} Kelta. All rights reserved.
+    </div>
+  </div>
+</footer>

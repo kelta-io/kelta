@@ -1,0 +1,130 @@
+---
+import KnLayout from '../../layouts/KnLayout.astro';
+import { knSetupAreas, knUiStats } from '../../data/kn';
+
+// kn-dev ROADMAP.md → UI: shell + micro-frontends; kn-shell, kn-sdk-web/packages.
+const buildKinds = [
+  { kind: 'Declarative view', what: 'A JSON tree of catalog components with data sources, bindings and actions. Any module or tenant admin can ship one; it runs no module code.' },
+  { kind: 'Catalog component', what: 'A component with a descriptor — props schema, slots, events — that the view builder, server-side validation and agents all read.' },
+  { kind: 'Custom screen', what: 'A first-party escape hatch bound to a route, for the rare page the catalog cannot express.' },
+];
+
+const packages = [
+  { name: '@kn/ui', what: 'Design tokens, primitives and layout' },
+  { name: '@kn/blocks', what: 'Record list, detail and form, related lists, filter builder, charts, dashboards' },
+  { name: '@kn/sdk', what: 'The JSON:API client and React Query hooks' },
+  { name: '@kn/formula', what: 'The server\'s formula engine, compiled to WebAssembly' },
+  { name: '@kn/shell-api', what: 'Navigate by route id, permissions, i18n, theme, realtime' },
+];
+---
+
+<KnLayout title="Console & shell" description="Kelta Next's UI is data: routes, menus, views, themes and record pages are tenant metadata, rendered by a shell with no hardcoded feature pages.">
+  <section class="bg-linear-to-b from-kelta-50 to-white py-20">
+    <div class="mx-auto max-w-7xl px-6 text-center">
+      <h1 class="text-4xl font-extrabold text-navy md:text-5xl">The whole UI is data</h1>
+      <p class="mx-auto mt-4 max-w-3xl text-lg text-kelta-700">
+        Routes, navigation, pages, record pages, slots and theme are tenant metadata. Modules supply defaults and
+        components; the tenant decides what renders where, and an admin can change it at runtime with no deploy.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-y border-gray-100 bg-white">
+    <div class="mx-auto max-w-7xl px-6 py-12">
+      <div class="grid grid-cols-2 gap-8 md:grid-cols-4">
+        {knUiStats.map((stat) => (
+          <div class="text-center">
+            <div class="text-3xl font-bold text-cyan">{stat.value}</div>
+            <div class="mt-1 text-sm text-kelta-700">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="grid gap-12 lg:grid-cols-2">
+        <div>
+          <h2 class="text-3xl font-bold text-navy">Routes are tenant metadata</h2>
+          <ul class="mt-6 space-y-3 text-sm text-kelta-700">
+            <li class="flex items-start gap-2"><span class="mt-0.5 text-cyan">&#10003;</span><span>Each route is a <code>ui-routes</code> record: a path, an area (setup, app or portal), a target view, a permission and profiles.</span></li>
+            <li class="flex items-start gap-2"><span class="mt-0.5 text-cyan">&#10003;</span><span>Rename a path, add a redirect, point a route at a tenant-built view, or restrict it by profile — validated on save for grammar, reserved prefixes and collisions.</span></li>
+            <li class="flex items-start gap-2"><span class="mt-0.5 text-cyan">&#10003;</span><span>Menus reference routes by id, so renaming a path never breaks navigation.</span></li>
+            <li class="flex items-start gap-2"><span class="mt-0.5 text-cyan">&#10003;</span><span>A saved change reaches connected shells over the realtime socket; the route tree rebuilds in place, no reload.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-3xl font-bold text-navy">Three ways to build UI</h2>
+          <div class="mt-6 space-y-4">
+            {buildKinds.map((k) => (
+              <div class="rounded-xl border border-gray-100 bg-white p-5 shadow-xs">
+                <h3 class="font-semibold text-navy">{k.kind}</h3>
+                <p class="mt-1 text-sm text-kelta-700">{k.what}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-kelta-50 py-20">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="mb-12 text-center">
+        <h2 class="text-3xl font-bold text-navy md:text-4xl">The setup console</h2>
+        <p class="mx-auto mt-4 max-w-3xl text-kelta-700">
+          The setup UI is itself a set of views over catalog components — every admin screen, route, menu and string is a
+          row the view builder can edit. Its areas, from the seeded setup categories:
+        </p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {knSetupAreas.map((area) => (
+          <div class="rounded-xl border border-gray-100 bg-white p-6 shadow-xs">
+            <div class="mb-3 flex items-center gap-3">
+              <span class="text-2xl">{area.icon}</span>
+              <h3 class="text-lg font-semibold text-navy">{area.title}</h3>
+            </div>
+            <ul class="space-y-2">
+              {area.items.map((item) => (
+                <li class="flex items-start gap-2 text-sm text-kelta-700"><span class="mt-0.5 text-cyan">&#10003;</span><span>{item}</span></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="mx-auto max-w-5xl px-6">
+      <h2 class="mb-3 text-center text-3xl font-bold text-navy">The web SDK</h2>
+      <p class="mx-auto mb-10 max-w-2xl text-center text-kelta-700">
+        The shell loads first-party bundles as ES modules with an import map of shared singletons — a web standard, no
+        bundler runtime — under a strict Content Security Policy.
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <tbody>
+            {packages.map((p) => (
+              <tr class="border-b border-gray-100">
+                <td class="py-3 pr-6 font-mono text-xs text-cyan">{p.name}</td>
+                <td class="py-3 text-kelta-700">{p.what}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-navy py-20">
+    <div class="mx-auto max-w-3xl px-6 text-center">
+      <h2 class="text-3xl font-bold text-white">Native, not wrapped</h2>
+      <p class="mt-4 text-lg text-gray-300">
+        The same view metadata is headed for fully native apps over a shared Rust UI core — no WebView shell. The first is
+        a SwiftUI app for iPhone, iPad and Mac, in progress now.
+      </p>
+    </div>
+  </section>
+</KnLayout>

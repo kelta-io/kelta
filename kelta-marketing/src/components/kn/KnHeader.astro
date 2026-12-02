@@ -1,0 +1,56 @@
+---
+// Navigation for the Kelta Next section (/kn/). The rest of the site keeps
+// components/Header.astro; nothing here links into it except "Kelta today".
+const navLinks = [
+  { label: 'Overview', href: '/kn/' },
+  { label: 'Features', href: '/kn/features' },
+  { label: 'Console', href: '/kn/console' },
+  { label: 'Architecture', href: '/kn/architecture' },
+  { label: 'Roadmap', href: '/kn/roadmap' },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-gray-100 bg-white/80 backdrop-blur-lg">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+    <a href="/kn/" class="flex items-center gap-3">
+      <img src="/logo-primary.svg" alt="Kelta" class="h-8" />
+      <span class="rounded-md bg-navy px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-white">Next</span>
+    </a>
+    <div class="hidden items-center gap-8 md:flex">
+      {navLinks.map((link) => (
+        <a href={link.href} class="text-sm font-medium text-gray-600 transition-colors hover:text-cyan">
+          {link.label}
+        </a>
+      ))}
+      <a
+        href="/"
+        class="rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-kelta-700 transition-colors hover:border-cyan hover:text-cyan"
+      >
+        Kelta today
+      </a>
+    </div>
+    <button
+      id="kn-mobile-menu-btn"
+      class="flex h-10 w-10 items-center justify-center rounded-lg text-gray-600 hover:bg-gray-100 md:hidden"
+      aria-label="Toggle menu"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </nav>
+  <div id="kn-mobile-menu" class="hidden border-t border-gray-100 bg-white px-6 py-4 md:hidden">
+    {navLinks.map((link) => (
+      <a href={link.href} class="block py-2 text-sm font-medium text-gray-600 hover:text-cyan">{link.label}</a>
+    ))}
+    <a href="/" class="mt-2 block rounded-lg border border-gray-200 px-4 py-2 text-center text-sm font-medium text-kelta-700 hover:text-cyan">
+      Kelta today
+    </a>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('kn-mobile-menu-btn');
+  const menu = document.getElementById('kn-mobile-menu');
+  btn?.addEventListener('click', () => menu?.classList.toggle('hidden'));
+</script>

@@ -1,0 +1,38 @@
+---
+// Layout of the Kelta Next section (/kn/): the site's styles with its own header
+// and footer, so the Kelta pages (BaseLayout) stay as they are.
+import '../styles/global.css';
+import KnHeader from '../components/kn/KnHeader.astro';
+import KnFooter from '../components/kn/KnFooter.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Kelta Next — the Kelta platform rebuilt as a small Rust core plus modules, where every route, view, setting and catalog is runtime metadata.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <title>{title} | Kelta Next</title>
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <KnHeader />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <KnFooter />
+  </body>
+</html>
