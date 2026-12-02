@@ -657,9 +657,9 @@ jobs:
       # call in this job, so `up --wait` waits for it too. Only this job sets it: the
       # quickstart, templates and upgrade stacks never see kelta-mcp.
       COMPOSE_PROFILES: mcp
-      # docker compose builds a service whose image it cannot find (the bake step's
-      # --load images are not tagged with compose's <project>-<service> names), and it
-      # builds with the CURRENT builder. setup-buildx-action used to make its builder
+      # docker compose builds a service whose image it cannot find (the bake step tags its
+      # --load images with compose's <project>-<service> names, so normally it finds them),
+      # and it builds with the CURRENT builder. setup-buildx-action used to make its builder
       # current; the persistent kelta-ci builder must be selected explicitly, or `up`
       # rebuilds cold on the default builder — which blew the Quickstart 300s budget.
       BUILDX_BUILDER: kelta-ci
@@ -713,13 +713,21 @@ jobs:
           # The label is when this job loaded the image. ci/docker-reclaim.sh ages labelled
           # images by it, not by `Created`, which a cache-served build inherits from the
           # original build and so can already be past the prune age the moment it is loaded.
+          # The tags are the <project>-<service> names `docker compose up` looks for. Without
+          # them bake loaded untagged images and `up` rebuilt every service from cache under
+          # its own name, unlabelled and with the original build's old `Created`, so a
+          # concurrent job's docker-reclaim removed it between `up`'s build and its container
+          # create ("No such image: ci-<run>-e2e1-kelta-worker:latest", PLT-1030).
           set -o pipefail
+          SERVICES=(kelta-auth kelta-worker kelta-gateway kelta-ui kelta-mcp)
+          TAGS=()
+          for s in "${SERVICES[@]}"; do TAGS+=(--set "${s}.tags=${COMPOSE_PROJECT_NAME}-${s}"); done
           bake() {
             docker buildx bake --builder kelta-ci \
               -f docker-compose.yml -f docker-compose.build.yml \
               -f docker-compose.ci.yml -f docker-compose.ci-build.yml \
-              --load --set "*.labels.io.kelta.ci.loaded-at=$(date +%s)" \
-              kelta-auth kelta-worker kelta-gateway kelta-ui kelta-mcp cerbos
+              --load --set "*.labels.io.kelta.ci.loaded-at=$(date +%s)" "${TAGS[@]}" \
+              "${SERVICES[@]}" cerbos
           }
           bake 2>&1 | tee "$RUNNER_TEMP/bake.log" && exit 0
           # One retry, for one signature only. Maven records a dependency the mirror did not
@@ -1161,12 +1169,17 @@ jobs:
       - name: Build service images (JVM, persistent builder cache)
         run: |
           set -o pipefail
+          # Tagged with compose's <project>-<service> names so `up` starts these labelled
+          # images instead of rebuilding unlabelled ones — see the e2e job's step.
+          SERVICES=(kelta-auth kelta-worker kelta-gateway kelta-ui)
+          TAGS=()
+          for s in "${SERVICES[@]}"; do TAGS+=(--set "${s}.tags=${COMPOSE_PROJECT_NAME}-${s}"); done
           bake() {
             docker buildx bake --builder kelta-ci \
               -f docker-compose.yml -f docker-compose.build.yml \
               -f docker-compose.ci.yml -f docker-compose.ci-build.yml \
-              --load --set "*.labels.io.kelta.ci.loaded-at=$(date +%s)" \
-              kelta-auth kelta-worker kelta-gateway kelta-ui cerbos
+              --load --set "*.labels.io.kelta.ci.loaded-at=$(date +%s)" "${TAGS[@]}" \
+              "${SERVICES[@]}" cerbos
           }
           bake 2>&1 | tee "$RUNNER_TEMP/bake.log" && exit 0
           # One retry on a cached Maven "not found" only — see the e2e job's step.
@@ -1316,12 +1329,17 @@ jobs:
       - name: Build service images (JVM, persistent builder cache)
         run: |
           set -o pipefail
+          # Tagged with compose's <project>-<service> names so `up` starts these labelled
+          # images instead of rebuilding unlabelled ones — see the e2e job's step.
+          SERVICES=(kelta-auth kelta-worker kelta-gateway kelta-ui kelta-mcp)
+          TAGS=()
+          for s in "${SERVICES[@]}"; do TAGS+=(--set "${s}.tags=${COMPOSE_PROJECT_NAME}-${s}"); done
           bake() {
             docker buildx bake --builder kelta-ci \
               -f docker-compose.yml -f docker-compose.build.yml \
               -f docker-compose.ci.yml -f docker-compose.ci-build.yml \
-              --load --set "*.labels.io.kelta.ci.loaded-at=$(date +%s)" \
-              kelta-auth kelta-worker kelta-gateway kelta-ui kelta-mcp cerbos
+              --load --set "*.labels.io.kelta.ci.loaded-at=$(date +%s)" "${TAGS[@]}" \
+              "${SERVICES[@]}" cerbos
           }
           bake 2>&1 | tee "$RUNNER_TEMP/bake.log" && exit 0
           # One retry on a cached Maven "not found" only — see the e2e job's step.
@@ -1514,11 +1532,17 @@ jobs:
       - name: Build HEAD service images (JVM, persistent builder cache)
         timeout-minutes: 15
         run: |
+          # Tagged with compose's <project>-<service> names so HEAD's `up` starts these labelled
+          # images instead of rebuilding unlabelled ones — see the e2e job's step. The release
+          # stack names the ghcr images, so it never picks these up.
+          SERVICES=(kelta-auth kelta-worker kelta-gateway kelta-ui)
+          TAGS=()
+          for s in "${SERVICES[@]}"; do TAGS+=(--set "${s}.tags=${COMPOSE_PROJECT_NAME}-${s}"); done
           docker buildx bake --builder kelta-ci \
             -f docker-compose.yml -f docker-compose.build.yml \
             -f docker-compose.ci.yml -f docker-compose.ci-build.yml \
-            --load --set "*.labels.io.kelta.ci.loaded-at=$(date +%s)" \
-            kelta-auth kelta-worker kelta-gateway kelta-ui cerbos
+            --load --set "*.labels.io.kelta.ci.loaded-at=$(date +%s)" "${TAGS[@]}" \
+            "${SERVICES[@]}" cerbos
 
       - name: Pull release ${{ steps.release.outputs.tag }} images
         timeout-minutes: 6
