@@ -63,10 +63,21 @@ re-registers it and attaches to the existing `buildx_buildkit_kelta-ci0` contain
 (`id=kelta-m2-<service>`) therefore persist across runs. The Dockerfiles bind-mount the
 freshly installed runtime jars into the builder stage rather than `COPY`ing them, so a runtime
 source change no longer invalidates dependency resolution.
-Both jobs also set `BUILDX_BUILDER: kelta-ci`: the e2e bake `--load` images aren't tagged with
-compose's `<project>-<service>` names, so `docker compose up` builds them again, with the
-**current** builder. Without the variable, that is the cold default builder, and Quickstart's
+The `e2e`/`templates`/`mcp-replay` bakes and `upgrade`'s HEAD bake tag their `--load` images with
+compose's `<project>-<service>` names (`--set <service>.tags=${COMPOSE_PROJECT_NAME}-<service>`),
+so `docker compose up` starts the bake's labelled images instead of building its own. Before
+PLT-1064 (which re-landed the unmerged PLT-1030/PLT-1056 fixes) they were untagged and `up`
+rebuilt every service from cache: unlabelled, with the original build's old `Created`, so a
+concurrent job's `ci/docker-reclaim.sh` removed them between `up`'s build and its container create
+("No such image: ci-<run>-e2e1-kelta-worker:latest").
+The jobs still set `BUILDX_BUILDER: kelta-ci` because any build `up` does run uses the
+**current** builder; without the variable that is the cold default builder, and Quickstart's
 300 s window ran out mid-build.
+The `e2e`/`templates`/`mcp-replay` bakes retry once, and only on Maven's negative-cache line
+("This failure was cached in the local repository"), after pruning the builder's `exec.cachemount`
+records. A dependency the mirror itself does not serve yet ("Could not find artifact … in
+nexus-maven-public", e.g. an AWS SDK release Dependabot bumps to the same day) is not retried: the
+rebuild gets the same 404 (run 47551427478), and the host-Maven `Test worker` job fails on it too.
 
 **Before 2026-10-06 every build here ran cold.** `setup-buildx-action` made a throwaway
 builder per job, and the `--set *.cache-from/to=type=gha` flags were a silent no-op: buildx drops
