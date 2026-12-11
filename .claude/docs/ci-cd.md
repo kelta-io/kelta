@@ -66,9 +66,10 @@ source change no longer invalidates dependency resolution.
 The `e2e`/`templates`/`mcp-replay` bakes and `upgrade`'s HEAD bake tag their `--load` images with
 compose's `<project>-<service>` names (`--set <service>.tags=${COMPOSE_PROJECT_NAME}-<service>`),
 so `docker compose up` starts the bake's labelled images instead of building its own. Before
-PLT-1056 (PLT-1030's unmerged fix) they were untagged and `up` rebuilt every service from cache: unlabelled, with the
-original build's old `Created`, so a concurrent job's `ci/docker-reclaim.sh` removed them between
-`up`'s build and its container create ("No such image: ci-<run>-e2e1-kelta-worker:latest").
+PLT-1064 (which re-landed the unmerged PLT-1030/PLT-1056 fixes) they were untagged and `up`
+rebuilt every service from cache: unlabelled, with the original build's old `Created`, so a
+concurrent job's `ci/docker-reclaim.sh` removed them between `up`'s build and its container create
+("No such image: ci-<run>-e2e1-kelta-worker:latest").
 The jobs still set `BUILDX_BUILDER: kelta-ci` because any build `up` does run uses the
 **current** builder; without the variable that is the cold default builder, and Quickstart's
 300 s window ran out mid-build.
