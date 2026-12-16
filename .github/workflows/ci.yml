@@ -699,6 +699,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
 
       - name: Build kelta CLI (agent-authoring benchmark + MCP smoke drive it)
+        timeout-minutes: 10
         working-directory: kelta-web
         run: |
           npm ci --no-audit --no-fund
