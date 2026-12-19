@@ -24,9 +24,9 @@
         <maven.compiler.source>${java.version}</maven.compiler.source>
         <maven.compiler.target>${java.version}</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <protobuf.version>4.37.0</protobuf.version>
+        <protobuf.version>4.37.1</protobuf.version>
         <guava.version>33.8.0-jre</guava.version>
-        <aws.sdk.version>2.60.4</aws.sdk.version>
+        <aws.sdk.version>2.61.4</aws.sdk.version>
         <testcontainers.version>2.0.5</testcontainers.version>
     </properties>
 
@@ -242,7 +242,7 @@
         <dependency>
             <groupId>dev.cel</groupId>
             <artifactId>cel</artifactId>
-            <version>0.15.0</version>
+            <version>0.16.0</version>
         </dependency>
 
         <!-- In-memory caching for Cerbos authorization results -->

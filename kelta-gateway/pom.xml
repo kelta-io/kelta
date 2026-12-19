@@ -21,7 +21,7 @@
     <properties>
         <java.version>25</java.version>
         <spring-cloud.version>2025.1.4</spring-cloud.version>
-        <protobuf.version>4.36.2</protobuf.version>
+        <protobuf.version>4.37.1</protobuf.version>
         <guava.version>33.8.0-jre</guava.version>
         <!-- Same version as the other modules (2.0.3+ = Docker Engine 29 support); see testing.md. -->
         <testcontainers.version>2.0.5</testcontainers.version>
@@ -135,7 +135,7 @@
         <dependency>
             <groupId>io.grpc</groupId>
             <artifactId>grpc-netty</artifactId>
-            <version>1.85.1</version>
+            <version>1.86.0</version>
         </dependency>
 
         <!-- Caffeine for in-memory caching -->
@@ -304,7 +304,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.6.1</version>
+                <version>3.7.0</version>
                 <configuration>
                     <!-- Generate XML reports for CI/CD -->
                     <useFile>true</useFile>
@@ -337,7 +337,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-failsafe-plugin</artifactId>
-                <version>3.6.1</version>
+                <version>3.7.0</version>
                 <configuration>
                     <!-- Selected by name. (A former <groups>integration</groups> filter also required
                          @Tag("integration"), which the self-contained @SpringBootTest suites never
@@ -367,7 +367,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-report-plugin</artifactId>
-                <version>3.6.1</version>
+                <version>3.7.0</version>
                 <executions>
                     <execution>
                         <id>generate-test-report</id>
@@ -490,7 +490,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-report-plugin</artifactId>
-                <version>3.6.1</version>
+                <version>3.7.0</version>
             </plugin>
             
             <plugin>
