@@ -92,6 +92,12 @@ java_audit:
   - 'ci/java-dependency-audit.mjs'
   - 'ci/java-audit-baseline.json'
 
+# npm dependency audit (job "dependency-audit"): its script and baseline. The four audited trees'
+# lockfiles are covered by web, ui, marketing and e2e, which the job also accepts.
+npm_audit:
+  - 'ci/dependency-audit.mjs'
+  - 'ci/npm-audit-baseline.json'
+
 # Cross-service integration tests (kelta-test-harness, job "integration-tests") and the
 # test-java job it needs. Everything any_java matches (repeated, not spliced: the filter action
 # flattens only one level of anchors), plus the harness itself and the Maven settings. Kept apart

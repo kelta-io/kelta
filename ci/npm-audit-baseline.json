@@ -1,8 +1,10 @@
 {
   "_comment": "Known high/critical advisories in PRODUCTION npm deps, accepted as a backlog so CI can gate NEW ones. This is debt to burn down, not an allowlist to grow. Regenerate with: node ci/dependency-audit.mjs --update",
-  "_generated": "2026-10-27",
+  "_generated": "2026-12-22",
   "packages": {
     "kelta-web": {},
-    "kelta-ui/app": {}
+    "kelta-ui/app": {},
+    "kelta-marketing": {},
+    "e2e-tests": {}
   }
 }

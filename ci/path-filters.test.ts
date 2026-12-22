@@ -209,8 +209,27 @@ describe('frontend and other test jobs', () => {
     // ...and the Dockerfiles that pin the OpenTelemetry Java agent it scans.
     ['dependency-audit-java', 'kelta-ai/Dockerfile'],
     ['dependency-audit-java', 'kelta-mcp/Dockerfile'],
+    // The npm dependency audit reads the lockfile of each tree in its PACKAGES, and its own
+    // script/baseline.
+    ['dependency-audit', 'kelta-web/package-lock.json'],
+    ['dependency-audit', 'kelta-ui/app/package-lock.json'],
+    ['dependency-audit', 'kelta-marketing/package-lock.json'],
+    ['dependency-audit', 'e2e-tests/package-lock.json'],
+    ['dependency-audit', 'ci/dependency-audit.mjs'],
+    ['dependency-audit', 'ci/npm-audit-baseline.json'],
   ];
   for (const [job, path] of ownBuildFiles) {
     it(`${path} runs ${job}`, () => assert.ok(triggers(path, job)));
   }
+
+  it('every tree in ci/dependency-audit.mjs PACKAGES has its lockfile run dependency-audit', () => {
+    const script = readFileSync(join(ROOT, 'ci/dependency-audit.mjs'), 'utf8');
+    const list = /const PACKAGES = \[([^\]]*)\]/.exec(script);
+    assert.ok(list, 'no PACKAGES list in ci/dependency-audit.mjs');
+    const trees = [...list[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+    assert.ok(trees.length >= 4, `PACKAGES: ${trees.join(', ')}`);
+    for (const tree of trees) {
+      assert.ok(triggers(`${tree}/package-lock.json`, 'dependency-audit'), `${tree}/package-lock.json`);
+    }
+  });
 });

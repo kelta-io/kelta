@@ -79,6 +79,7 @@ jobs:
       integration: ${{ steps.filter.outputs.integration }}
       maven_build: ${{ steps.filter.outputs.maven_build }}
       java_audit: ${{ steps.filter.outputs.java_audit }}
+      npm_audit: ${{ steps.filter.outputs.npm_audit }}
       e2e: ${{ steps.filter.outputs.e2e }}
       rust_modules: ${{ steps.filter.outputs.rust_modules }}
       quickstart: ${{ steps.filter.outputs.quickstart }}
@@ -1703,12 +1704,19 @@ jobs:
   # advisories; a threshold gate would fail on day one and a red main is a deploy
   # outage, not a signal. Every NEW advisory blocks; the backlog stays listed and
   # burn-down-able instead of silently tolerated.
+  #
+  # Audits kelta-web, kelta-ui/app, kelta-marketing and e2e-tests (PACKAGES in the
+  # script). Runs when any of those trees changes, or the script or its baseline does.
   # ===========================================================================
   dependency-audit:
     name: Dependency Audit (npm)
     needs: changes
     runs-on: kelta-small
-    if: (needs.changes.outputs.web == 'true' || needs.changes.outputs.ui == 'true' || needs.changes.outputs.workflows == 'true') && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: >-
+      (needs.changes.outputs.web == 'true' || needs.changes.outputs.ui == 'true'
+      || needs.changes.outputs.marketing == 'true' || needs.changes.outputs.e2e == 'true'
+      || needs.changes.outputs.npm_audit == 'true' || needs.changes.outputs.workflows == 'true')
+      && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
