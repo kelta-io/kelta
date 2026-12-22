@@ -28,6 +28,14 @@
         <guava.version>33.8.0-jre</guava.version>
         <aws.sdk.version>2.60.4</aws.sdk.version>
         <testcontainers.version>2.0.5</testcontainers.version>
+        <!-- Override Boot 4.0.9's Tomcat 11.0.27 to clear GHSA-hjgg-fgrg-v37h (fixed in 11.0.29). -->
+        <tomcat.version>11.0.30</tomcat.version>
+        <!-- Override Boot 4.0.9's httpclient5 5.5.2 / httpcore5 5.3.6 to clear GHSA-72q8-9rgw-5g6j
+             (fixed in httpclient5 5.6.4) and GHSA-hf6x-8p5f-cgmf / GHSA-v3jc-474w-2wm6 (fixed in
+             httpcore5 5.4.3); httpclient5 5.6.6 is built against httpcore5 5.4.4. The properties
+             also move the Boot-managed siblings (httpclient5-cache, httpcore5-reactive). -->
+        <httpclient5.version>5.6.6</httpclient5.version>
+        <httpcore5.version>5.4.4</httpcore5.version>
     </properties>
 
     <dependencyManagement>
@@ -82,6 +90,21 @@
                 <groupId>com.google.guava</groupId>
                 <artifactId>guava</artifactId>
                 <version>${guava.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.httpcomponents.client5</groupId>
+                <artifactId>httpclient5</artifactId>
+                <version>${httpclient5.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.httpcomponents.core5</groupId>
+                <artifactId>httpcore5</artifactId>
+                <version>${httpcore5.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.httpcomponents.core5</groupId>
+                <artifactId>httpcore5-h2</artifactId>
+                <version>${httpcore5.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
