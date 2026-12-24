@@ -83,3 +83,53 @@ outside this task's scope (`touches` is `.github/dependabot.yml` only):
 Observation, not a failure in the window: the npm entry lists `/kelta-ui`, which has a
 `package-lock.json` but no `package.json` (the app is `/kelta-ui/app`). The npm version-update
 runs in the window still succeeded, so it is not one of the 7 failures and is left unchanged here.
+
+# Window 2026-12-10..2026-12-24 (PLT-1111)
+
+ci-health (2026-12-24T12:20Z, window 2026-12-10..2026-12-24) counted 9 failed runs of 84 on
+`main`, 8 of them "Dependabot Updates" (of 31), step `Dependabot / Run Dependabot`. This section
+classifies those 8 and records the in-repo fix for each.
+
+Source: `ci-log.sh emf runs --workflow 'Dependabot Updates' --failed --limit 30`, keeping `main`
+runs created 2026-12-10..2026-12-24, then `ci-log.sh emf <run-id> --failed` (with `--grep` /
+`--tail`) for each run. Classes: **config** (caused by `.github/dependabot.yml`), **dependency**
+(the resolver cannot reach a patched version; the earlier section's "external"), **infra**
+(GitHub outage or timeout).
+
+Every run is a security update job (`"command":"security"`) and ended in
+`security_update_not_possible`; no run was a `version-update` job, a timeout or a registry error.
+
+| Run id | Date (UTC) | Command | Ecosystem / directory | Dependency (locked → lowest non-vulnerable) | Quoted error line | Class |
+|--------|------------|---------|-----------------------|---------------------------------------------|-------------------|-------|
+| [51507983005](https://github.com/kelta-io/kelta/actions/runs/51507983005) | 2026-12-24 04:19 | `security` | npm `/kelta-marketing` | postcss-selector-parser 6.0.10 → 6.1.6 | `"explanation": "@tailwindcss/typography@0.5.20 requires postcss-selector-parser@6.0.10"` | dependency |
+| [51403158226](https://github.com/kelta-io/kelta/actions/runs/51403158226) | 2026-12-23 18:10 | `security` | npm `/kelta-marketing` | domutils 3.2.2 → 4.1.0 | `"explanation": "astro@7.4.12 requires domutils@^3.2.2 via a transitive dependency on css-select@6.0.0"` | dependency |
+| [49018393660](https://github.com/kelta-io/kelta/actions/runs/49018393660) | 2026-12-12 19:48 | `security` | npm `/kelta-marketing` | css-what 7.0.0 → 8.1.0 | `"explanation": "astro@7.4.12 requires css-what@^7.0.0 via a transitive dependency on css-select@6.0.0"` | dependency |
+| [48862142263](https://github.com/kelta-io/kelta/actions/runs/48862142263) | 2026-12-11 19:48 | `security` | cargo `/kelta-modules` | rsa 0.9.10 → 0.10.0 | `security_update_not_possible` — `"latest-resolvable-version": "0.9.10"`, `"lowest-non-vulnerable-version": "0.10.0"` | dependency |
+| [48862141544](https://github.com/kelta-io/kelta/actions/runs/48862141544) | 2026-12-11 19:48 | `security` | npm `/kelta-marketing` | css-what 7.0.0 → 8.1.0 | `"explanation": "astro@7.4.12 requires css-what@^7.0.0 via a transitive dependency on css-select@6.0.0"` | dependency |
+| [48798866589](https://github.com/kelta-io/kelta/actions/runs/48798866589) | 2026-12-11 14:06 | `security` | npm `/kelta-marketing` | postcss-selector-parser 6.0.10 → 6.1.5 | `"explanation": "@tailwindcss/typography@0.5.20 requires postcss-selector-parser@6.0.10"` | dependency |
+| [48798864074](https://github.com/kelta-io/kelta/actions/runs/48798864074) | 2026-12-11 14:06 | `security` | cargo `/kelta-modules` | rsa 0.9.10 → 0.10.0 | `security_update_not_possible` — `"latest-resolvable-version": "0.9.10"`, `"lowest-non-vulnerable-version": "0.10.0"` | dependency |
+| [48798863769](https://github.com/kelta-io/kelta/actions/runs/48798863769) | 2026-12-11 14:06 | `security` | npm `/kelta-marketing` | css-what 7.0.0 → 8.1.0 | `"explanation": "astro@7.4.12 requires css-what@^7.0.0 via a transitive dependency on css-select@6.0.0"` | dependency |
+
+The two newest runs (since 2026-12-23T18:10Z) brought two changes: a new alert, domutils
+3.2.2 (also pulled in by css-select 6.0.0 under astro and svgo; patched 4.1.0), and a raised
+patched version for postcss-selector-parser (6.1.6, was 6.1.5). Each run then logs
+`##[error]Dependabot encountered an error performing the update`.
+
+No row is `config`: every job fetched its manifests and reached the registries, and no
+`ignore`, group or cooldown names any of these packages. `.github/dependabot.yml` is unchanged.
+
+## What was done (PLT-1111)
+
+- **`/kelta-marketing`** (runs 51507983005, 51403158226, 49018393660, 48862141544,
+  48798866589, 48798863769): `kelta-marketing/package.json` gained npm `overrides`
+  `"css-what": "^8.1.0"`, `"domutils": "^4.1.0"` and `"postcss-selector-parser": "^6.1.6"`. The
+  lockfile now resolves css-what 8.1.0, domutils 4.1.2 and postcss-selector-parser 6.1.6. astro,
+  @tailwindcss/typography and every other direct version are unchanged. `npm ci && npm run build`
+  passes (104 pages indexed by pagefind) and `npm test` passes (92 tests).
+- **`/kelta-modules`** (runs 48862142263, 48798864074): `jsonwebtoken` 12.0.0 (2026-11-13)
+  requires `rsa ^0.10`. The workspace dependency moved from `11.1` to `12.0`, and `cargo update -p
+  jsonwebtoken` now locks rsa 0.10.0. The only API break that reached this code is
+  `EncodingKey::from_secret` returning a `Result` (12.0 rejects empty HMAC keys), in one test in
+  `sdk-rust/tests/assertion.rs`. `cargo fmt --all --check`, `cargo clippy --workspace
+  --all-targets --locked -- -D warnings` and `cargo test --workspace --locked` pass on toolchain
+  1.99.1.

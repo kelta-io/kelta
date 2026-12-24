@@ -109,7 +109,8 @@ async fn refuses_any_algorithm_but_es256() {
     let mut header = Header::new(Algorithm::HS256);
     header.kid = Some("k1".into());
     let token =
-        jsonwebtoken::encode(&header, &claims("POST", PATH, BODY), &EncodingKey::from_secret(b"guess")).unwrap();
+        jsonwebtoken::encode(&header, &claims("POST", PATH, BODY), &EncodingKey::from_secret(b"guess").unwrap())
+            .unwrap();
     assert!(matches!(verifier.verify(request(Some(&bearer(&token)))).await, Err(VerifyError::UnsupportedAlgorithm(_))));
     // `alg: none` never reaches signature checking either.
     let none = format!(
