@@ -1,11 +1,11 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { knCapabilities, knRoadmap, knStats } from '../src/data/kn';
+import { knCapabilities, knRoadmap, knStats, knProject } from '../src/data/kn';
 
 const marketingRoot = join(import.meta.dirname, '..');
 const read = (...parts: string[]) => readFileSync(join(marketingRoot, ...parts), 'utf8');
-const pages = ['index', 'features', 'console', 'architecture', 'roadmap'];
+const pages = ['index', 'features', 'console', 'architecture', 'roadmap', 'project'];
 
 describe('Kelta Next section (/kn/)', () => {
   it.each(pages)('has a %s page on its own layout', (page) => {
@@ -37,8 +37,17 @@ describe('Kelta Next section (/kn/)', () => {
     }
   });
 
-  it('lists every phase from 0 to 8 with an ISO update date', () => {
-    expect(knRoadmap.phases.map((p) => p.phase)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8].map((n) => `Phase ${n}`));
+  it('derives current metadata from a committed revision', () => {
+    expect(knProject.commit).toMatch(/^[a-f0-9]{40}$/);
+    expect(knStats[0].value).toBe(String(knProject.catalogs.find(c => c.name === 'field-types')?.count));
+    expect(knProject.documents.length).toBeGreaterThan(100);
+    expect(knProject.features.length).toBeGreaterThan(100);
+    expect(knProject.api.length).toBeGreaterThan(100);
+    expect(knProject.cli.length).toBeGreaterThan(20);
+  });
+
+  it('lists every phase from 0 to 10 with an ISO update date', () => {
+    expect(knRoadmap.phases.map((p) => p.phase)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `Phase ${n}`));
     expect(knRoadmap.updated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });

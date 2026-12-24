@@ -1,8 +1,12 @@
-// Content of the Kelta Next section (/kn/). Every claim here comes from the kn-dev
-// repository (kelta-io/kn-dev): counts from kn-core's seeded metadata package
-// (kn-core/metadata/system/), names from the crates and module manifests, status
-// from ROADMAP.md and specs/<phase>/README.md. Keep it honest: when kn-dev changes,
-// re-read the source named on each entry and update the entry, never the other way.
+// Editorial overview. Revision-specific counts and status come from the KN catalog.
+import knProject from './kn-project.json';
+export { knProject };
+
+function catalogCount(name: string): string {
+  const catalog = knProject.catalogs.find((entry) => entry.name === name);
+  if (!catalog) throw new Error(`Missing KN catalog: ${name}`);
+  return String(catalog.count);
+}
 
 export interface Capability {
   title: string;
@@ -21,10 +25,10 @@ export const knIntro =
 
 /** Counted from kn-core/metadata/system/ (records/*.json, platform/*.json). */
 export const knStats = [
-  { value: '28', label: 'Field types in the catalog', source: 'records/field-types.json' },
-  { value: '175', label: 'UI catalog components', source: 'records/components.json' },
-  { value: '124', label: 'Typed event types', source: 'records/event-types.json' },
-  { value: '402', label: 'Runtime setting definitions', source: 'platform/setting-definitions.json' },
+  { value: catalogCount('field-types'), label: 'Field types in the catalog', source: 'records/field-types.json' },
+  { value: catalogCount('components'), label: 'UI catalog components', source: 'records/components.json' },
+  { value: catalogCount('event-types'), label: 'Typed event types', source: 'records/event-types.json' },
+  { value: catalogCount('setting-definitions'), label: 'Runtime setting definitions', source: 'platform/setting-definitions.json' },
 ];
 
 export const knHighlights: Capability[] = [
@@ -84,7 +88,7 @@ export const knCapabilities: Capability[] = [
     icon: '🗃️',
     summary: 'Runtime-defined collections, each a physical PostgreSQL table, served as JSON:API 1.1.',
     items: [
-      '28 field types in the field-types catalog — picklists, formulas, rollups, auto-numbers, lookups, master-detail, currency, rich text, geolocation and more — over a closed set of storage types',
+      'Field types in the catalog — picklists, formulas, rollups, auto-numbers, lookups, master-detail, currency, rich text, geolocation and more — over a closed set of storage types',
       'Tenants can add their own field types to the catalog (a storage type plus validation and formatting)',
       'Dynamic DDL with a reconcile step run by the migrate job, never by serving pods',
       'Validation rules and composite unique constraints; a field a constraint names cannot be deleted',
@@ -151,7 +155,7 @@ export const knCapabilities: Capability[] = [
     summary: 'Tenant isolation enforced by PostgreSQL row-level security through a typed transaction.',
     items: [
       'Tenant database access needs a TenantTx that bound the tenant; platform paths take a distinct PlatformTx',
-      'One settings mechanism: 402 setting definitions resolved platform → tier → tenant → profile → user',
+      'One settings mechanism: Runtime settings resolved platform → tier → tenant → profile → user',
       'Tiers and quotas as data: an operator edits tiers without a deploy',
       'Sandboxes — child tenants that copy this tenant\'s configuration',
     ],
@@ -289,10 +293,10 @@ export const knSetupAreas = [
 
 /** kn-core/metadata/system/records/ui-routes.json, components.json, ui-views.json. */
 export const knUiStats = [
-  { value: '111', label: 'Seeded routes — all editable' },
-  { value: '94', label: 'Seeded views' },
-  { value: '175', label: 'Catalog components' },
-  { value: '6', label: 'Setup areas, themselves views' },
+  { value: catalogCount('ui-routes'), label: 'Seeded routes — all editable' },
+  { value: catalogCount('ui-views'), label: 'Seeded views' },
+  { value: catalogCount('components'), label: 'Catalog components' },
+  { value: catalogCount('ui-setup-categories'), label: 'Setup areas, themselves views' },
 ];
 
 export const knArchitecture = [
@@ -312,7 +316,7 @@ export const knStack = [
   { layer: 'Services', tech: 'Rust (edition 2024), axum 0.8, tokio, sqlx' },
   { layer: 'Edge proxy', tech: 'Pingora' },
   { layer: 'Authorization', tech: 'Cedar (cedar-policy), in-process' },
-  { layer: 'Sandbox', tech: 'wasmtime components, QuickJS via javy' },
+  { layer: 'Sandbox', tech: 'wasmtime components, QuickJS via rquickjs' },
   { layer: 'Documents', tech: 'Typst, in the Wasm sandbox' },
   { layer: 'Data', tech: 'PostgreSQL with row-level security' },
   { layer: 'Events', tech: 'NATS JetStream with a transactional outbox' },
@@ -340,72 +344,18 @@ export interface KnPhase {
   summary: string;
 }
 
-/** ROADMAP.md → Phases; README.md → Status; specs/p4, p5, p6, p8 README status lines. */
+/** Every phase and its evidence is derived from the same revision as the catalog. */
 export const knRoadmap: { updated: string; phases: KnPhase[] } = {
-  updated: '2026-12-02',
-  phases: [
-    {
-      phase: 'Phase 0',
-      title: 'Foundations and contracts',
-      status: 'done',
-      statusLabel: 'Done',
-      summary: 'The protocol, the feature inventory decided by production usage, and twelve spikes — Cedar, wasmtime, Pingora, the outbox, NATS KV in place of Redis — each answered before any code.',
-    },
-    {
-      phase: 'Phase 1',
-      title: 'Walking skeleton',
-      status: 'done',
-      statusLabel: 'Gate passed 2026-11-02',
-      summary: 'Core, identity, the edge, the outbox and the shell with its runtime router — on the all-in-one and split topologies from day one.',
-    },
-    {
-      phase: 'Phase 2',
-      title: 'Core breadth',
-      status: 'done',
-      statusLabel: 'Gate passed 2026-11-11',
-      summary: 'All field types, formulas in one Rust engine built to Wasm, the per-tenant Cedar compiler, field-level security, PATs, realtime, search, the view builder, Routes & Navigation, and tenant config as code.',
-    },
-    {
-      phase: 'Phase 3',
-      title: 'Automation',
-      status: 'done',
-      statusLabel: 'Closed 2026-11-12',
-      summary: 'The flow engine, scheduled jobs, inbound webhooks, wait/resume, approvals with an inbox, and the git connector for tenant config.',
-    },
-    {
-      phase: 'Phase 4',
-      title: 'Module host and SDKs',
-      status: 'building',
-      statusLabel: 'Building',
-      summary: 'Protocol v2: manifests, install by URL with consent, service principals, module events and routes, the Wasm runtime mode, the Rust module SDK, and billing as the first tenant module.',
-    },
-    {
-      phase: 'Phase 5',
-      title: 'Platform modules',
-      status: 'building',
-      statusLabel: 'Building',
-      summary: 'Identity complete (MFA, recovery, federation, consent, portal sign-in), kn-mcp, kn-observability, kn-notify and the kelta CLI against the new stack.',
-    },
-    {
-      phase: 'Phase 6',
-      title: 'Tenant capabilities',
-      status: 'building',
-      statusLabel: 'Building',
-      summary: 'Sandboxes, attachments, bulk jobs, API operations and document templates in core; alerting, support and campaigns as tenant modules.',
-    },
-    {
-      phase: 'Phase 7',
-      title: 'Tenant migration',
-      status: 'next',
-      statusLabel: 'Next',
-      summary: 'Tenants move one at a time, smallest first: rehearsed on a restored copy, checked by counts, checksums and the tenant\'s own tests, and reversible by routing the tenant back.',
-    },
-    {
-      phase: 'Phase 8',
-      title: 'Enhancements',
-      status: 'building',
-      statusLabel: 'Started',
-      summary: 'Native apps over a shared Rust UI core (SwiftUI first), a permission simulator, record lifecycles, criteria sharing, custom API endpoints and a tenant\'s own database.',
-    },
-  ],
+  updated: knProject.date,
+  phases: knProject.phases.map((phase) => {
+    const passed = phase.gates.some((gate) => gate.passed && gate.path === `reports/p${phase.number}-gate.json`);
+    const planned = phase.slices.length === 0 && phase.number === 7;
+    return {
+      phase: `Phase ${phase.number}`,
+      title: phase.title.replace(/^Phase \d+ — /, ''),
+      status: passed ? 'done' : planned ? 'next' : 'building',
+      statusLabel: passed ? 'Passing evidence recorded' : phase.number === 3 ? 'Closed by decision' : planned ? 'Migration plan' : 'See slice status',
+      summary: `${phase.slices.length} slice documents. ${passed ? 'Committed passing gate evidence exists for a recorded revision.' : 'No committed passing phase gate at this source revision.'}`,
+    };
+  }),
 };
