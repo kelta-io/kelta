@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "commit": "f8e8d9a66468c84fdca37eeeb880837a8bd544a0",
-  "date": "2026-12-23",
+  "commit": "6ab9729a688fce18e6b16c23741562163a60cbd6",
+  "date": "2026-12-24",
   "repository": "https://github.com/kelta-io/kn-dev",
   "phases": [
     {
@@ -5799,6 +5799,60 @@
   ],
   "api": [
     {
+      "method": "POST",
+      "route": "/lifecycle",
+      "path": "kn-protocol/module/openapi.yaml",
+      "operation": "receiveLifecycleNotice"
+    },
+    {
+      "method": "POST",
+      "route": "/actions/{key}",
+      "path": "kn-protocol/module/openapi.yaml",
+      "operation": "callAction"
+    },
+    {
+      "method": "POST",
+      "route": "/jobs/{key}",
+      "path": "kn-protocol/module/openapi.yaml",
+      "operation": "runJob"
+    },
+    {
+      "method": "POST",
+      "route": "/events/{key}",
+      "path": "kn-protocol/module/openapi.yaml",
+      "operation": "deliverEvent"
+    },
+    {
+      "method": "GET",
+      "route": "/health",
+      "path": "kn-protocol/module/openapi.yaml",
+      "operation": "getHealth"
+    },
+    {
+      "method": "POST",
+      "route": "/ports/{port}/{op}",
+      "path": "kn-protocol/module/openapi.yaml",
+      "operation": "callPortOperation"
+    },
+    {
+      "method": "POST",
+      "route": "/credential-tests/{type}",
+      "path": "kn-protocol/module/openapi.yaml",
+      "operation": "testCredential"
+    },
+    {
+      "method": "GET",
+      "route": "/routes/{rest}",
+      "path": "kn-protocol/module/openapi.yaml",
+      "operation": "receiveRouteCall"
+    },
+    {
+      "method": "POST",
+      "route": "/routes/{rest}",
+      "path": "kn-protocol/module/openapi.yaml",
+      "operation": "receiveRouteCallWithBody"
+    },
+    {
       "method": "GET",
       "route": "/api/llm-calls",
       "path": "kn-protocol/openapi/collections/llm-calls.yaml",
@@ -8979,9 +9033,7 @@
       "operation": "getPushMessage"
     }
   ],
-  "unparsedApi": [
-    "kn-protocol/module/openapi.yaml"
-  ],
+  "unparsedApi": [],
   "cli": [
     {
       "command": "kelta auth login",
@@ -16302,7 +16354,9 @@
     "acceptance/ui-runtime/README.md",
     "acceptance/ui/README.md",
     "clock-provider/README.md",
+    "docs/README.md",
     "docs/config-repo.md",
+    "docs/documentation-workflow.md",
     "docs/history.md",
     "github-stand-in/README.md",
     "inventory/README.md",
