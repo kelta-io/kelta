@@ -465,17 +465,23 @@ and are merged by a human, like any other PR. Security updates (Dependabot alert
 repository setting, not part of this file.
 
 Security update jobs also run as "Dependabot Updates" workflow runs on `main` (job definition
-`"command":"security"`), and they fail the run when no patched version can be resolved. All 7
-failed runs in 2026-12-06..2026-12-20 (of 29) were of this kind and ended in
-`security_update_not_possible`. None was a timeout or registry error, and none was caused by
-this file: css-what 7.0.0 in `/kelta-marketing` (astro 7.4.12 requires `^7.0.0`; runs
-49018393660, 48862141544, 48798863769), postcss-selector-parser 6.0.10 in `/kelta-marketing`
-(@tailwindcss/typography 0.5.20 pins it; run 48798866589) and rsa 0.9.10 in `/kelta-modules`
-(via jsonwebtoken 11.1; the fix is 0.10.0; runs 48862142263, 48798864074, 47667907402). These
-jobs re-run while the alerts stay open, so the failures recur until the manifests change (an npm
-`overrides` entry in `kelta-marketing`, a jsonwebtoken release on rsa 0.10) or an alert is
-dismissed. An `ignore` here would only hide the alert. Per-run evidence:
-`docs/ci/dependabot-failures-2026-12.md` (PLT-1090, PLT-1102).
+`"command":"security"`), and they fail the run when no patched version can be resolved. Every
+failed run from 2026-12-06 to 2026-12-24 was of this kind and ended in `security_update_not_possible`.
+None was a timeout or registry error, and none was caused by this file. The failures recur while
+an alert stays open, so they are fixed in the manifests (PLT-1111):
+
+- `kelta-marketing/package.json` has npm `overrides` (package.json cannot hold the comment, so
+  it is here). Each pins a transitive package to its patched line, because the direct dependency
+  pins the vulnerable range: `css-what` `^8.1.0` and `domutils` `^4.1.0` (astro 7.4.12 pulls in
+  css-what `^7.0.0` and domutils `^3.2.2` through css-select 6.0.0 / svgo), and
+  `postcss-selector-parser` `^6.1.6` (@tailwindcss/typography 0.5.20 pins `6.0.10` exactly).
+  The marketing build passes with them. Drop an override once astro or
+  @tailwindcss/typography requires the patched version itself.
+- `kelta-modules` uses `jsonwebtoken` 12, the first line on `rsa` 0.10 (rsa 0.9.10 was vulnerable,
+  and jsonwebtoken 11.1 required `rsa ^0.9.6`).
+
+An `ignore` here would only hide the alert. Per-run evidence:
+`docs/ci/dependabot-failures-2026-12.md` (PLT-1090, PLT-1102, PLT-1111).
 
 ## Other workflows
 

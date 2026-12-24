@@ -27,5 +27,10 @@
   "devDependencies": {
     "pagefind": "^1.6.0",
     "vitest": "^5.1.0"
+  },
+  "overrides": {
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.0",
+    "postcss-selector-parser": "^6.1.6"
   }
 }
