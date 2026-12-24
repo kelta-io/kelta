@@ -1,7 +1,7 @@
 ---
 import KnLayout from '../../layouts/KnLayout.astro';
 import FeatureCard from '../../components/FeatureCard.astro';
-import { knHighlights, knIntro, knMcpTools, knOneLiner, knStats } from '../../data/kn';
+import { knHighlights, knIntro, knMcpTools, knOneLiner, knStats, knProject } from '../../data/kn';
 
 // kn-dev .claude/docs/stacks.md and kn-binary.md: the dev stack runs the all-in-one
 // `kn` binary on Postgres and NATS; `kn-migrate` and `kn-bootstrap` are one-shot services.
@@ -54,7 +54,7 @@ const howItWorks = [
           </div>
         ))}
       </div>
-      <p class="mt-6 text-center text-xs text-gray-400">Counted from the metadata package kn-core seeds into every new platform.</p>
+      <p class="mt-6 text-center text-xs text-gray-400">Counted from the seeded metadata at revision {knProject.commit.slice(0, 12)} ({knProject.date}). <a href="/kn/project" class="font-semibold underline">Browse the full project catalog.</a></p>
     </div>
   </section>
 

@@ -1,0 +1,82 @@
+---
+import KnLayout from '../../layouts/KnLayout.astro';
+import { knProject } from '../../data/kn';
+
+const source = (path: string, directory = false) => `${knProject.repository}/${directory ? 'tree' : 'blob'}/${knProject.commit}/${path}`;
+const areas = [...new Set(knProject.features.map(row => row.area))].sort();
+const sections = [
+  { title: 'Protocol contracts', id: 'contracts', paths: knProject.contracts },
+  { title: 'Acceptance tests', id: 'acceptance', paths: knProject.acceptance },
+  { title: 'Documentation directory', id: 'documents', paths: knProject.documents },
+];
+---
+<KnLayout title="Project catalog" description="Revision-pinned Kelta Next project inventory, implementation status, metadata, contracts and acceptance evidence.">
+  <section class="bg-kelta-50 py-16">
+    <div class="mx-auto max-w-7xl px-6">
+      <h1 class="text-4xl font-extrabold text-navy md:text-5xl">Kelta Next project catalog</h1>
+      <p class="mt-4 max-w-3xl text-lg text-kelta-700">Source revision <a class="font-mono underline" href={`${knProject.repository}/commit/${knProject.commit}`}>{knProject.commit.slice(0, 12)}</a> · {knProject.date}. Pre-1.0, in active development.</p>
+      <p class="mt-3 max-w-3xl text-kelta-700">The catalog is built from the KN source tree. Slice status reflects each spec's declaration. Source links may require repository access. The lists below are available directly on this page. A listed contract or acceptance test does not establish release readiness. Committed gate results apply to the revision recorded in their evidence.</p>
+      <nav class="mt-8 flex flex-wrap gap-3" aria-label="Project sections">
+        {[['phases', 'Phases'], ['features', 'Feature inventory'], ['operations', 'Operations'], ['components', 'Components'], ['catalogs', 'Metadata'], ['api', 'API and CLI'], ...sections.map(s => [s.id, s.title])].map(([id, title]) => <a class="rounded border border-kelta-200 bg-white px-3 py-2 text-sm font-semibold text-navy hover:underline" href={`#${id}`}>{title}</a>)}
+      </nav>
+    </div>
+  </section>
+  <div class="mx-auto max-w-7xl space-y-12 px-6 py-12">
+    <section id="phases" class="scroll-mt-24">
+      <h2 class="mb-4 text-3xl font-bold text-navy">Phases and implementation</h2>
+      {knProject.phases.map(phase => <details class="mb-3 rounded-lg border border-gray-200 bg-white p-4" open={phase.number >= 8}>
+        <summary class="cursor-pointer font-bold text-navy">{phase.title} · {phase.slices.length} slices</summary>
+        <p class="my-3 text-sm text-kelta-700">{phase.gates.length ? 'Committed gate evidence:' : phase.number === 3 ? 'Closed by maintainer decision without a passing gate.' : 'No committed gate result.'}</p>
+        {phase.gates.map(g => <p class="text-sm"><a class="text-blue underline" href={source(g.path)}>{g.path}</a> · {g.passed ? 'Passed' : 'Did not pass'}</p>)}
+        <ul class="mt-3 divide-y divide-gray-100">
+          {phase.slices.map(slice => <li class="flex flex-wrap items-baseline justify-between gap-2 py-2 text-sm"><a class="text-blue underline" href={source(slice.path)}>{slice.title}</a><span class="rounded bg-kelta-50 px-2 py-1 font-medium text-kelta-700">{slice.status}</span></li>)}
+        </ul>
+      </details>)}
+    </section>
+    <section id="features" class="scroll-mt-24">
+      <h2 class="mb-4 text-3xl font-bold text-navy">Feature inventory ({knProject.features.length} recorded rows)</h2>
+      <p class="mb-4 text-kelta-700">The inventory tracks each capability's recorded implementation status and product decision. Historical duplicate rows can have different statuses. <a class="text-blue underline" href={source('inventory/features.yaml')}>Read the source inventory.</a></p>
+      {areas.map(area => <details class="mb-3 rounded-lg border border-gray-200 p-4">
+        <summary class="cursor-pointer font-bold text-navy">{area} · {knProject.features.filter(row => row.area === area).length}</summary>
+        <ul class="mt-3 divide-y divide-gray-100">{knProject.features.filter(row => row.area === area).map(row => <li class="grid gap-1 py-3 text-sm sm:grid-cols-[1fr_auto]">
+          <div><strong class="text-navy">{row.name}</strong><p class="break-all font-mono text-xs text-kelta-700">{row.id}</p></div>
+          <div class="text-kelta-700">{row.status} · {row.decision}{row.target.phase != null && ` · Phase ${row.target.phase}`}</div>
+        </li>)}</ul>
+      </details>)}
+      <h3 class="mt-8 mb-3 text-xl font-bold text-navy">Pinned distribution</h3>
+      <p class="text-kelta-700"><a class="text-blue underline" href={source('distribution.yaml')}>{knProject.distribution.name}</a> · Phase {knProject.distribution.phase} · platform commit <code class="break-all">{knProject.distribution.platformCommit}</code></p>
+      <ul class="mt-3 space-y-1 text-sm text-kelta-700">{knProject.distribution.modules.map(module => <li>{module.name} · {module.tag}</li>)}</ul>
+    </section>
+    <section id="operations" class="scroll-mt-24">
+      <h2 class="mb-4 text-3xl font-bold text-navy">Operations and engineering</h2>
+      <ul class="space-y-2">{knProject.operations.map(spec => <li><a href={source(spec.path)} class="text-blue underline">{spec.title}</a> · <span class="text-sm text-kelta-700">{spec.status}</span></li>)}</ul>
+    </section>
+    <section id="components" class="scroll-mt-24">
+      <h2 class="mb-4 text-3xl font-bold text-navy">Components and packages</h2>
+      {knProject.components.map(component => <details class="mb-3 rounded-lg border border-gray-200 p-4">
+        <summary class="cursor-pointer font-bold text-navy">{component.name} · {component.packages.length} manifests · {component.documents.length} documents</summary>
+        <a class="mt-3 inline-block text-blue underline" href={source(component.path, true)}>Source directory</a>
+        <ul class="mt-3 space-y-2 break-all text-sm">{[...component.packages, ...component.documents].map(path => <li><a href={source(path)} class="text-blue underline">{path}</a></li>)}</ul>
+      </details>)}
+    </section>
+    <section id="catalogs" class="scroll-mt-24">
+      <h2 class="mb-4 text-3xl font-bold text-navy">Seeded metadata</h2>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{knProject.catalogs.map(entry => <a href={source(entry.path)} class="flex justify-between rounded-lg border border-gray-200 p-3 text-sm text-navy hover:underline"><span>{entry.name}</span><strong>{entry.count}</strong></a>)}</div>
+      {knProject.catalogs.filter(entry => entry.entries.length).map(catalog => <details class="mt-3 rounded-lg border border-gray-200 p-4"><summary class="cursor-pointer font-semibold text-navy">{catalog.name} reference · {catalog.entries.length}</summary><ul class="mt-3 grid gap-2 break-all text-sm sm:grid-cols-2">{catalog.entries.map(entry => <li><code class="text-navy">{entry.key}</code> · {entry.label}</li>)}</ul></details>)}
+      <h3 class="mt-8 mb-4 text-xl font-bold text-navy">System collections ({knProject.collections.length})</h3>
+      <ul class="grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-3">{knProject.collections.map(name => <li><a class="text-blue underline" href={source(`kn-core/metadata/system/collections/${name}.json`)}>{name}</a></li>)}</ul>
+    </section>
+    <section id="api" class="scroll-mt-24">
+      <h2 class="mb-4 text-3xl font-bold text-navy">API and CLI reference</h2>
+      <details class="rounded-lg border border-gray-200 p-4"><summary class="cursor-pointer font-semibold text-navy">OpenAPI operations ({knProject.api.length})</summary>
+        {knProject.unparsedApi.length > 0 && <p class="my-3 text-sm text-kelta-700">Contract YAML with parse errors: {knProject.unparsedApi.map(path => <a class="text-blue underline" href={source(path)}>{path}</a>)}</p>}
+        <ul class="mt-3 space-y-2 break-all text-sm">{knProject.api.map(op => <li><a href={source(op.path)} class="text-blue underline"><code>{op.method} {op.route}</code></a> {op.operation}</li>)}</ul>
+      </details>
+      <details class="mt-3 rounded-lg border border-gray-200 p-4"><summary class="cursor-pointer font-semibold text-navy">CLI commands ({knProject.cli.length})</summary><ul class="mt-3 space-y-2 text-sm">{knProject.cli.map(command => <li><a href={source(command.path)} class="text-blue underline"><code>{command.command}</code></a></li>)}</ul></details>
+    </section>
+    {sections.map(section => <section id={section.id} class="scroll-mt-24">
+      <h2 class="mb-4 text-3xl font-bold text-navy">{section.title} ({section.paths.length})</h2>
+      <details class="rounded-lg border border-gray-200 p-4"><summary class="cursor-pointer font-semibold text-navy">Browse the full source list</summary><ul class="mt-4 space-y-2 break-all text-sm">{section.paths.map(path => <li><a class="text-blue underline" href={source(path)}>{path}</a></li>)}</ul></details>
+    </section>)}
+  </div>
+</KnLayout>
