@@ -46,6 +46,16 @@ describe('Kelta Next section (/kn/)', () => {
     expect(knProject.cli.length).toBeGreaterThan(20);
   });
 
+  it('distinguishes closed phases with passing gates from closure decisions', () => {
+    expect(knRoadmap.phases[1].statusLabel).toBe('Closed · passing gate');
+    expect(knRoadmap.phases[2].statusLabel).toBe('Closed · passing gate');
+    expect(knRoadmap.phases[3].statusLabel).toBe('Closed by decision');
+    expect(knRoadmap.phases[4].statusLabel).toBe('Closed by decision');
+    for (const phase of knProject.phases) {
+      expect(knRoadmap.phases[phase.number].status === 'done').toBe(Boolean(phase.closure));
+    }
+  });
+
   it('lists every phase from 0 to 10 with an ISO update date', () => {
     expect(knRoadmap.phases.map((p) => p.phase)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `Phase ${n}`));
     expect(knRoadmap.updated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
