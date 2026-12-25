@@ -348,14 +348,14 @@ export interface KnPhase {
 export const knRoadmap: { updated: string; phases: KnPhase[] } = {
   updated: knProject.date,
   phases: knProject.phases.map((phase) => {
-    const passed = phase.gates.some((gate) => gate.passed && gate.path === `reports/p${phase.number}-gate.json`);
+    const closure = phase.closure;
     const planned = phase.slices.length === 0 && phase.number === 7;
     return {
       phase: `Phase ${phase.number}`,
       title: phase.title.replace(/^Phase \d+ — /, ''),
-      status: passed ? 'done' : planned ? 'next' : 'building',
-      statusLabel: passed ? 'Passing evidence recorded' : phase.number === 3 ? 'Closed by decision' : planned ? 'Migration plan' : 'See slice status',
-      summary: `${phase.slices.length} slice documents. ${passed ? 'Committed passing gate evidence exists for a recorded revision.' : 'No committed passing phase gate at this source revision.'}`,
+      status: closure ? 'done' : planned ? 'next' : 'building',
+      statusLabel: closure?.kind === 'gate' ? 'Closed · passing gate' : closure?.kind === 'decision' ? 'Closed by decision' : planned ? 'Migration plan' : 'See slice status',
+      summary: `${phase.slices.length} slice documents. ${closure?.summary ?? 'No recorded phase exit at this source revision.'}`,
     };
   }),
 };

@@ -1,14 +1,15 @@
 {
   "schema": 1,
-  "commit": "6ab9729a688fce18e6b16c23741562163a60cbd6",
-  "date": "2026-12-24",
+  "commit": "9423a9228efcff972c04a7c977bbcffa12cf86f5",
+  "date": "2026-12-25",
   "repository": "https://github.com/kelta-io/kn-dev",
   "phases": [
     {
       "number": 0,
       "title": "Phase 0 — Foundations + oracle",
       "slices": [],
-      "gates": []
+      "gates": [],
+      "closure": null
     },
     {
       "number": 1,
@@ -85,7 +86,12 @@
           "path": "reports/p1-gate.json",
           "passed": true
         }
-      ]
+      ],
+      "closure": {
+        "kind": "gate",
+        "evidence": "reports/p1-gate.json",
+        "summary": "Committed passing phase gate."
+      }
     },
     {
       "number": 2,
@@ -432,7 +438,12 @@
           "path": "reports/p2-gate.json",
           "passed": true
         }
-      ]
+      ],
+      "closure": {
+        "kind": "gate",
+        "evidence": "reports/p2-gate.json",
+        "summary": "Committed passing phase gate."
+      }
     },
     {
       "number": 3,
@@ -519,7 +530,13 @@
           "status": "See spec"
         }
       ],
-      "gates": []
+      "gates": [],
+      "closure": {
+        "kind": "decision",
+        "date": "2026-11-12",
+        "evidence": "docs/history.md#phase-3",
+        "summary": "Closed by Craig's decision. The cumulative gate proof belongs to Phase 5."
+      }
     },
     {
       "number": 4,
@@ -606,7 +623,13 @@
           "status": "Built (spec declaration)"
         }
       ],
-      "gates": []
+      "gates": [],
+      "closure": {
+        "kind": "decision",
+        "date": "2026-11-15",
+        "evidence": "docs/history.md#phase-4",
+        "summary": "Closed by Craig's decision after the final Phase 4 gate attempt. The cumulative gate proof belongs to Phase 5."
+      }
     },
     {
       "number": 5,
@@ -728,7 +751,8 @@
           "status": "See spec"
         }
       ],
-      "gates": []
+      "gates": [],
+      "closure": null
     },
     {
       "number": 6,
@@ -795,13 +819,15 @@
           "status": "See spec"
         }
       ],
-      "gates": []
+      "gates": [],
+      "closure": null
     },
     {
       "number": 7,
       "title": "Phase 7 — Tenant migration",
       "slices": [],
-      "gates": []
+      "gates": [],
+      "closure": null
     },
     {
       "number": 8,
@@ -983,7 +1009,8 @@
           "status": "See spec"
         }
       ],
-      "gates": []
+      "gates": [],
+      "closure": null
     },
     {
       "number": 9,
@@ -1065,7 +1092,8 @@
           "status": "See spec"
         }
       ],
-      "gates": []
+      "gates": [],
+      "closure": null
     },
     {
       "number": 10,
@@ -1172,7 +1200,8 @@
           "status": "See spec"
         }
       ],
-      "gates": []
+      "gates": [],
+      "closure": null
     }
   ],
   "features": [
@@ -9227,7 +9256,7 @@
   "distribution": {
     "phase": 9,
     "name": "phase-9",
-    "platformCommit": "9cc782b7345899ff5d23319ef186c61602aa6b12",
+    "platformCommit": "fd39cc7c120be4aa631b38600d9f09648469f2ca",
     "modules": [
       {
         "name": "kn-alerting",
