@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "commit": "0e3cb4ee71bcb9aba2a80f9f1c36584de97f61ea",
+  "commit": "5c462109a7c10b7eea0e1110db1924a5c18c19f9",
   "date": "2026-12-25",
   "repository": "https://github.com/kelta-io/kn-dev",
   "phases": [
@@ -14701,6 +14701,7 @@
         "acceptance/gate/README.md",
         "acceptance/identity/README.md",
         "acceptance/metadata-contract/README.md",
+        "acceptance/migration/README.md",
         "acceptance/milestones/README.md",
         "acceptance/modules/README.md",
         "acceptance/modules/fixtures/wasm/README.md",
@@ -14723,6 +14724,7 @@
         "acceptance/gate/package.json",
         "acceptance/identity/package.json",
         "acceptance/metadata-contract/package.json",
+        "acceptance/migration/package.json",
         "acceptance/modules/package.json",
         "acceptance/org-tree/package.json",
         "acceptance/platform-modules/package.json",
@@ -14812,6 +14814,8 @@
         "kn-core/crates/core-formula-wasm/README.md",
         "kn-core/crates/core-formula/README.md",
         "kn-core/crates/documents-render/BUILD.md",
+        "kn-core/crates/kn-migrate-from-kelta/README.md",
+        "kn-core/crates/kn-migrate-from-kelta/ops/restore-inspection.md",
         "kn-core/docs/audit.md",
         "kn-core/docs/authorization.md",
         "kn-core/docs/config-git.md",
@@ -14893,6 +14897,7 @@
         "kn-core/crates/documents-render/Cargo.toml",
         "kn-core/crates/documents-render/host/Cargo.toml",
         "kn-core/crates/kn-core/Cargo.toml",
+        "kn-core/crates/kn-migrate-from-kelta/Cargo.toml",
         "kn-core/crates/kn-rich-text/Cargo.toml",
         "kn-core/metadata/system/package.json"
       ]
@@ -16398,6 +16403,7 @@
     "acceptance/gate/README.md",
     "acceptance/identity/README.md",
     "acceptance/metadata-contract/README.md",
+    "acceptance/migration/README.md",
     "acceptance/milestones/README.md",
     "acceptance/modules/README.md",
     "acceptance/modules/fixtures/wasm/README.md",
@@ -16434,6 +16440,8 @@
     "kn-core/crates/core-formula-wasm/README.md",
     "kn-core/crates/core-formula/README.md",
     "kn-core/crates/documents-render/BUILD.md",
+    "kn-core/crates/kn-migrate-from-kelta/README.md",
+    "kn-core/crates/kn-migrate-from-kelta/ops/restore-inspection.md",
     "kn-core/docs/audit.md",
     "kn-core/docs/authorization.md",
     "kn-core/docs/config-git.md",
