@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "commit": "9423a9228efcff972c04a7c977bbcffa12cf86f5",
+  "commit": "0e3cb4ee71bcb9aba2a80f9f1c36584de97f61ea",
   "date": "2026-12-25",
   "repository": "https://github.com/kelta-io/kn-dev",
   "phases": [
@@ -817,6 +817,26 @@
           "title": "P6.12 — Documents: PDF templates, generation and the template editor (security)",
           "path": "specs/p6/12-documents.md",
           "status": "See spec"
+        },
+        {
+          "title": "P6.13 — Alerting wins, public ticker and catalog-backed target resolution (security)",
+          "path": "specs/p6/13-alerting-wins-target-resolution.md",
+          "status": "See spec"
+        },
+        {
+          "title": "P6.14 — Browser Web Push and consented alert delivery (security)",
+          "path": "specs/p6/14-browser-push-alerting.md",
+          "status": "See spec"
+        },
+        {
+          "title": "P6.15 — Published data projections and public media attachments (security)",
+          "path": "specs/p6/15-privacy-projections-public-media.md",
+          "status": "See spec"
+        },
+        {
+          "title": "P6.16 — Billing checkout and portal return to an approved customer app (security)",
+          "path": "specs/p6/16-billing-external-return.md",
+          "status": "See spec"
         }
       ],
       "gates": [],
@@ -825,7 +845,13 @@
     {
       "number": 7,
       "title": "Phase 7 — Tenant migration",
-      "slices": [],
+      "slices": [
+        {
+          "title": "P7.01 — Tenant migration converter and acceptance gate",
+          "path": "specs/p7/01-tenant-converter.md",
+          "status": "See spec"
+        }
+      ],
       "gates": [],
       "closure": null
     },
@@ -16539,6 +16565,8 @@
     "reports/p2-46-ui-core-performance.md",
     "reports/p2-parity.md",
     "reports/p8-02-tree-performance.md",
+    "reports/phase7-security-review-readiness-2026-12-25.md",
+    "reports/production-gate-readiness-2026-12-25.md",
     "reports/tree-parity.md",
     "samples/README.md",
     "specs/README.md",
@@ -16726,7 +16754,13 @@
     "specs/p6/10-api-operations.md",
     "specs/p6/11-module-gates.md",
     "specs/p6/12-documents.md",
+    "specs/p6/13-alerting-wins-target-resolution.md",
+    "specs/p6/14-browser-push-alerting.md",
+    "specs/p6/15-privacy-projections-public-media.md",
+    "specs/p6/16-billing-external-return.md",
     "specs/p6/README.md",
+    "specs/p7/01-tenant-converter.md",
+    "specs/p7/README.md",
     "specs/p8/01-tenant-database.md",
     "specs/p8/02-renderer-apple.md",
     "specs/p8/03-native-auth.md",
