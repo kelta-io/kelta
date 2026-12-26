@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "commit": "a513dd4d077ea94b53cb62df18476888571e41d9",
-  "date": "2026-12-25",
+  "commit": "8e6d19430abef21a13c329029459cfbdf4b3a0b8",
+  "date": "2026-12-26",
   "repository": "https://github.com/kelta-io/kn-dev",
   "phases": [
     {
@@ -9288,19 +9288,19 @@
   "distribution": {
     "phase": 9,
     "name": "phase-9",
-    "platformCommit": "ac0e17dc4acf7f3b660a0395f2714e80f0554e50",
+    "platformCommit": "8e6daabe52216d4baf6bd9969d109dae693f8f04",
     "modules": [
       {
         "name": "kn-alerting",
-        "tag": "v0.2.3"
+        "tag": "v0.3.0"
       },
       {
         "name": "kn-alerting-previous",
-        "tag": "v0.2.0"
+        "tag": "v0.2.3"
       },
       {
         "name": "kn-billing",
-        "tag": "v0.5.0"
+        "tag": "v0.6.0"
       },
       {
         "name": "kn-campaigns",
@@ -17040,6 +17040,7 @@
     "acceptance/metadata-contract/tests/schemas.spec.ts",
     "acceptance/metadata-contract/tests/validator.spec.ts",
     "acceptance/modules/tests/atomic-dry-run-hook.spec.ts",
+    "acceptance/modules/tests/billing-external-return.spec.ts",
     "acceptance/modules/tests/billing.spec.ts",
     "acceptance/modules/tests/calculation-upgrade.spec.ts",
     "acceptance/modules/tests/connector-modules.spec.ts",
@@ -17145,6 +17146,7 @@
     "acceptance/tenant-modules/kn-alerting/dispatch.spec.ts",
     "acceptance/tenant-modules/kn-alerting/ingest.spec.ts",
     "acceptance/tenant-modules/kn-alerting/watches.spec.ts",
+    "acceptance/tenant-modules/kn-alerting/wins-target-resolution.spec.ts",
     "acceptance/tenant-modules/kn-campaigns/campaigns.spec.ts",
     "acceptance/tenant-modules/kn-support/console.spec.ts",
     "acceptance/tenant-modules/kn-support/inbound.spec.ts",
