@@ -26,6 +26,8 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <mcp-sdk.version>2.2.1</mcp-sdk.version>
         <wiremock.version>3.13.2</wiremock.version>
+        <!-- Override Boot 4.0.9's Tomcat 11.0.27 to clear GHSA-hjgg-fgrg-v37h (fixed in 11.0.29). -->
+        <tomcat.version>11.0.30</tomcat.version>
     </properties>
 
     <dependencies>
