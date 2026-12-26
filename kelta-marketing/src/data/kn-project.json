@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "commit": "5c462109a7c10b7eea0e1110db1924a5c18c19f9",
+  "commit": "ffccf81155c10dfe2cda2c6fa6cc359a183a9ab8",
   "date": "2026-12-25",
   "repository": "https://github.com/kelta-io/kn-dev",
   "phases": [
@@ -9059,6 +9059,12 @@
     },
     {
       "method": "GET",
+      "route": "/api/notify/web-push-keys/{appId}",
+      "path": "kn-protocol/openapi/notify/push.yaml",
+      "operation": "getWebPushKey"
+    },
+    {
+      "method": "GET",
       "route": "/api/notify/push-devices",
       "path": "kn-protocol/openapi/notify/push.yaml",
       "operation": "listPushDevices"
@@ -9282,7 +9288,7 @@
   "distribution": {
     "phase": 9,
     "name": "phase-9",
-    "platformCommit": "fd39cc7c120be4aa631b38600d9f09648469f2ca",
+    "platformCommit": "ac0e17dc4acf7f3b660a0395f2714e80f0554e50",
     "modules": [
       {
         "name": "kn-alerting",
@@ -14815,6 +14821,7 @@
         "kn-core/crates/core-formula/README.md",
         "kn-core/crates/documents-render/BUILD.md",
         "kn-core/crates/kn-migrate-from-kelta/README.md",
+        "kn-core/crates/kn-migrate-from-kelta/mapping-coverage.md",
         "kn-core/crates/kn-migrate-from-kelta/ops/restore-inspection.md",
         "kn-core/docs/audit.md",
         "kn-core/docs/authorization.md",
@@ -16236,6 +16243,7 @@
     "kn-protocol/schemas/notify/notification.v1.schema.json",
     "kn-protocol/schemas/notify/push-device.v1.schema.json",
     "kn-protocol/schemas/notify/push-message.v1.schema.json",
+    "kn-protocol/schemas/notify/web-push-key.v1.schema.json",
     "kn-protocol/schemas/org-tree/export-manifest.v1.schema.json",
     "kn-protocol/schemas/platform/analytics-grants.v1.schema.json",
     "kn-protocol/schemas/ports/connector.v1.schema.json",
@@ -16441,6 +16449,7 @@
     "kn-core/crates/core-formula/README.md",
     "kn-core/crates/documents-render/BUILD.md",
     "kn-core/crates/kn-migrate-from-kelta/README.md",
+    "kn-core/crates/kn-migrate-from-kelta/mapping-coverage.md",
     "kn-core/crates/kn-migrate-from-kelta/ops/restore-inspection.md",
     "kn-core/docs/audit.md",
     "kn-core/docs/authorization.md",
