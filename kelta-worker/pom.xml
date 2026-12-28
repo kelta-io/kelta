@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.0.9</version>
+        <version>4.0.11</version>
         <relativePath/>
     </parent>
 
@@ -28,6 +28,11 @@
         <guava.version>33.8.0-jre</guava.version>
         <aws.sdk.version>2.60.4</aws.sdk.version>
         <testcontainers.version>2.0.5</testcontainers.version>
+        <!-- Override Boot 4.0.11's httpclient5 5.5.2 / httpcore5 5.3.6 to clear GHSA-72q8-9rgw-5g6j
+             (fixed in 5.6.4) and GHSA-hf6x-8p5f-cgmf / GHSA-v3jc-474w-2wm6 (fixed in 5.4.3);
+             httpclient5 5.6.4 is built against httpcore5 5.4.3. -->
+        <httpclient5.version>5.6.4</httpclient5.version>
+        <httpcore5.version>5.4.3</httpcore5.version>
     </properties>
 
     <dependencyManagement>
