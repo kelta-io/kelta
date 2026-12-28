@@ -35,6 +35,7 @@ public class AuthRuntimeHints implements RuntimeHintsRegistrar {
         registerOAuth2DomainTypes(hints);
         registerJdkPolymorphicTypes(hints);
         registerSerialization(hints);
+        registerSpringSessionSerialization(hints);
         registerHttpSessionSerialization(hints);
         registerResources(hints);
         // SAML federation (FederationConfig) initializes OpenSAML at startup.
@@ -302,10 +303,74 @@ public class AuthRuntimeHints implements RuntimeHintsRegistrar {
     }
 
     /**
+     * The session value types Spring Session's {@code org.springframework.session.aot.hint}
+     * registrars registered for Java serialization up to 4.0.5. Since 4.0.6 they register them
+     * for reflection only (no {@code serializable} flag in the native-image metadata), so the
+     * native image could no longer write or read the security context, saved request or CSRF
+     * token of a Redis-stored session.
+     */
+    private void registerSpringSessionSerialization(RuntimeHints hints) {
+        String[] types = {
+                // CommonSessionRuntimeHints
+                "java.lang.String",
+                "java.util.ArrayList",
+                "java.util.TreeSet",
+                "java.lang.Number",
+                "java.lang.Long",
+                "java.lang.Integer",
+                "java.lang.StackTraceElement",
+                "java.lang.Throwable",
+                "java.lang.Exception",
+                "java.lang.RuntimeException",
+                "java.util.Collections$UnmodifiableCollection",
+                "java.util.Collections$UnmodifiableList",
+                "java.util.Collections$EmptyList",
+                "java.util.Collections$UnmodifiableRandomAccessList",
+                "java.util.Collections$UnmodifiableSet",
+                // CommonSessionSecurityRuntimeHints
+                "org.springframework.security.core.context.SecurityContextImpl",
+                "org.springframework.security.core.authority.SimpleGrantedAuthority",
+                "org.springframework.security.core.userdetails.User",
+                "org.springframework.security.core.userdetails.User$AuthorityComparator",
+                "org.springframework.security.authentication.AbstractAuthenticationToken",
+                "org.springframework.security.authentication.UsernamePasswordAuthenticationToken",
+                "org.springframework.security.core.AuthenticationException",
+                "org.springframework.security.authentication.BadCredentialsException",
+                "org.springframework.security.core.userdetails.UsernameNotFoundException",
+                "org.springframework.security.authentication.AccountExpiredException",
+                "org.springframework.security.authentication.ProviderNotFoundException",
+                "org.springframework.security.authentication.DisabledException",
+                "org.springframework.security.authentication.LockedException",
+                "org.springframework.security.authentication.AuthenticationServiceException",
+                "org.springframework.security.authentication.CredentialsExpiredException",
+                "org.springframework.security.authentication.InsufficientAuthenticationException",
+                "org.springframework.security.web.authentication.session.SessionAuthenticationException",
+                "org.springframework.security.web.authentication.rememberme.RememberMeAuthenticationException",
+                "org.springframework.security.oauth2.server.resource.BearerTokenAuthenticationToken",
+                "org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken",
+                "org.springframework.security.oauth2.core.OAuth2AuthenticationException",
+                "org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken",
+                "org.springframework.security.oauth2.client.authentication.OAuth2LoginAuthenticationToken",
+                "org.springframework.security.oauth2.client.authentication.OAuth2AuthorizationCodeAuthenticationToken",
+                // servlet.HttpSessionSecurityRuntimeHints
+                "java.util.TreeMap",
+                "java.util.Locale",
+                "java.lang.String$CaseInsensitiveComparator",
+                "org.springframework.security.web.savedrequest.DefaultSavedRequest",
+                "org.springframework.security.web.savedrequest.SavedCookie",
+                "org.springframework.security.web.csrf.DefaultCsrfToken",
+                "org.springframework.security.web.authentication.WebAuthenticationDetails"
+        };
+        for (String name : types) {
+            hints.serialization().registerType(TypeReference.of(name));
+        }
+    }
+
+    /**
      * Every class Java serialization writes for an HTTP session value, now that sessions are
      * stored in Redis ({@code io.kelta.auth.session.SessionAttributeSerializer}). On top of
-     * Spring Session's own hints ({@code org.springframework.session.aot.hint}: the security
-     * context, username/password token, saved request, CSRF token, common JDK types).
+     * {@link #registerSpringSessionSerialization} (the security context, username/password token,
+     * saved request, CSRF token, common JDK types).
      * {@code SessionAttributeHintsTest} serializes one value of every kind the service keeps in a
      * session and fails on any class missing here; an unregistered class makes that value
      * unstorable in the native image (it is dropped with a warning, so the user signs in again).
