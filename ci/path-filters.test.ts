@@ -209,6 +209,13 @@ describe('frontend and other test jobs', () => {
     // ...and the Dockerfiles that pin the OpenTelemetry Java agent it scans.
     ['dependency-audit-java', 'kelta-ai/Dockerfile'],
     ['dependency-audit-java', 'kelta-mcp/Dockerfile'],
+    // The npm dependency audit reads each audited tree's lockfile and its own script/baseline.
+    ['dependency-audit', 'kelta-web/package-lock.json'],
+    ['dependency-audit', 'kelta-ui/app/package-lock.json'],
+    ['dependency-audit', 'kelta-marketing/package-lock.json'],
+    ['dependency-audit', 'e2e-tests/package-lock.json'],
+    ['dependency-audit', 'ci/dependency-audit.mjs'],
+    ['dependency-audit', 'ci/npm-audit-baseline.json'],
   ];
   for (const [job, path] of ownBuildFiles) {
     it(`${path} runs ${job}`, () => assert.ok(triggers(path, job)));
