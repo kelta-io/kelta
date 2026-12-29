@@ -6,7 +6,9 @@
     "kelta-ui/app": {
       "GHSA-mc5p-3gj7-h877": "high | es-toolkit | es-toolkit `compat` `template` compiles attacker-controlled options into executable source (three in"
     },
-    "kelta-marketing": {},
+    "kelta-marketing": {
+      "GHSA-wp8c-jm64-5g84": "high | parse5 | parse5: denial of service through incorrect low-surrogate pairing"
+    },
     "e2e-tests": {}
   }
 }
