@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "commit": "bc77c2960cdabac7bdbf4615676ed804e9bca641",
-  "date": "2026-12-26",
+  "commit": "8d07a1828132cd81a47600b3e7810289ffd8cf7d",
+  "date": "2026-12-30",
   "repository": "https://github.com/kelta-io/kn-dev",
   "phases": [
     {
@@ -535,7 +535,7 @@
         "kind": "decision",
         "date": "2026-11-12",
         "evidence": "docs/history.md#phase-3",
-        "summary": "Closed by Craig's decision. The cumulative gate proof belongs to Phase 5."
+        "summary": "Closed by Craig's decision. The cumulative Phase 5 gate passed on 2026-12-30 and supplies the paired proof."
       }
     },
     {
@@ -628,7 +628,7 @@
         "kind": "decision",
         "date": "2026-11-15",
         "evidence": "docs/history.md#phase-4",
-        "summary": "Closed by Craig's decision after the final Phase 4 gate attempt. The cumulative gate proof belongs to Phase 5."
+        "summary": "Closed by Craig's decision after the final Phase 4 gate attempt. The cumulative Phase 5 gate passed on 2026-12-30 and supplies the paired proof."
       }
     },
     {
@@ -748,11 +748,20 @@
         {
           "title": "P5.23 — The Phase 5 gate: the cumulative list, the Phase 5 stacks, OIDF, conformance and smoke probes, parity v5",
           "path": "specs/p5/23-gate-run.md",
-          "status": "See spec"
+          "status": "Built (spec declaration)"
         }
       ],
-      "gates": [],
-      "closure": null
+      "gates": [
+        {
+          "path": "reports/p5-gate.json",
+          "passed": true
+        }
+      ],
+      "closure": {
+        "kind": "gate",
+        "evidence": "reports/p5-gate.json",
+        "summary": "Committed passing phase gate."
+      }
     },
     {
       "number": 6,
@@ -842,6 +851,16 @@
           "title": "P6.16 — Billing checkout and portal return to an approved customer app (security)",
           "path": "specs/p6/16-billing-external-return.md",
           "status": "See spec"
+        },
+        {
+          "title": "P6.17 — Form documents: fill, sign and keep a PDF form through the API (security)",
+          "path": "specs/p6/17-form-documents.md",
+          "status": "See spec"
+        },
+        {
+          "title": "P6.18 — Form layouts: design a form from scratch, then fill and sign it (security)",
+          "path": "specs/p6/18-form-layouts.md",
+          "status": "See spec"
         }
       ],
       "gates": [],
@@ -860,6 +879,16 @@
           "title": "P7.02 — Collection definitions and stored string specializations",
           "path": "specs/p7/02-collection-field-record-types.md",
           "status": "See spec"
+        },
+        {
+          "title": "P7.03 — Import data into a tenant that is already configured",
+          "path": "specs/p7/03-data-only-import.md",
+          "status": "See spec"
+        },
+        {
+          "title": "P7.04 — Push alerts and public media when a tenant moves (security)",
+          "path": "specs/p7/04-push-and-media-at-the-move.md",
+          "status": "Draft"
         }
       ],
       "gates": [],
@@ -967,7 +996,7 @@
         {
           "title": "P8.20 — Reference ids in source bindings",
           "path": "specs/p8/20-reference-id-bindings.md",
-          "status": "Draft"
+          "status": "Built (spec declaration)"
         },
         {
           "title": "P8.21 — kn-mcp load bounds: a View opens once, and kn-mcp sheds load before memory runs out (security)",
@@ -1043,6 +1072,36 @@
           "title": "P8.35 — View composition gaps",
           "path": "specs/p8/35-view-composition-gaps.md",
           "status": "See spec"
+        },
+        {
+          "title": "P8.36 — Workbench: a sidebar frame, a split list, and calmer home, form and setup screens",
+          "path": "specs/p8/36-workbench.md",
+          "status": "See spec"
+        },
+        {
+          "title": "P8.37 — MCP fast path: narrow reads, a catalog cache, one-call views and compact schemas (security)",
+          "path": "specs/p8/37-mcp-fast-path.md",
+          "status": "See spec"
+        },
+        {
+          "title": "P8.38 — Slot assignments where the page is edited",
+          "path": "specs/p8/38-slot-assignments-in-place.md",
+          "status": "See spec"
+        },
+        {
+          "title": "P8.39 — Task notices below the root",
+          "path": "specs/p8/39-notices-below-the-root.md",
+          "status": "Reviewed"
+        },
+        {
+          "title": "P8.40 — The field binder: one control to pick a field, follow a relationship, write a formula and set a format",
+          "path": "specs/p8/40-field-binder.md",
+          "status": "See spec"
+        },
+        {
+          "title": "P8.41 — A small MCP tool list: a user and an admin address, short schemas, a byte budget and results a model can read (security)",
+          "path": "specs/p8/41-mcp-small-tool-list.md",
+          "status": "Draft"
         }
       ],
       "gates": [],
@@ -4191,13 +4250,24 @@
     },
     {
       "id": "documents.e-signature",
-      "name": "E-signature of a document",
+      "name": "E-signature of a form document",
       "area": "documents",
       "status": "planned",
-      "decision": "later",
+      "decision": "change",
       "target": {
         "repo": "kn-core",
-        "phase": null
+        "phase": 6
+      }
+    },
+    {
+      "id": "documents.forms",
+      "name": "PDF form templates and form documents",
+      "area": "documents",
+      "status": "planned",
+      "decision": "change",
+      "target": {
+        "repo": "kn-core",
+        "phase": 6
       }
     },
     {
@@ -5860,6 +5930,28 @@
         "repo": "kn-core",
         "phase": 10
       }
+    },
+    {
+      "id": "documents.form-layouts",
+      "name": "Forms designed from scratch",
+      "area": "documents",
+      "status": "planned",
+      "decision": "change",
+      "target": {
+        "repo": "kn-core",
+        "phase": 6
+      }
+    },
+    {
+      "id": "documents.layout-blocks",
+      "name": "Layout blocks for document templates",
+      "area": "documents",
+      "status": "built",
+      "decision": "change",
+      "target": {
+        "repo": "kn-core",
+        "phase": 6
+      }
     }
   ],
   "api": [
@@ -6792,6 +6884,78 @@
       "route": "/api/flow-signals/{id}",
       "path": "kn-protocol/openapi/core/flow-runs.yaml",
       "operation": "getFlowSignal"
+    },
+    {
+      "method": "POST",
+      "route": "/api/form-documents",
+      "path": "kn-protocol/openapi/core/form-documents.yaml",
+      "operation": "startFormDocument"
+    },
+    {
+      "method": "GET",
+      "route": "/api/form-documents",
+      "path": "kn-protocol/openapi/core/form-documents.yaml",
+      "operation": "listFormDocuments"
+    },
+    {
+      "method": "GET",
+      "route": "/api/form-documents/{id}",
+      "path": "kn-protocol/openapi/core/form-documents.yaml",
+      "operation": "getFormDocument"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/form-documents/{id}",
+      "path": "kn-protocol/openapi/core/form-documents.yaml",
+      "operation": "answerFormDocument"
+    },
+    {
+      "method": "DELETE",
+      "route": "/api/form-documents/{id}",
+      "path": "kn-protocol/openapi/core/form-documents.yaml",
+      "operation": "deleteFormDocument"
+    },
+    {
+      "method": "GET",
+      "route": "/api/form-documents/{id}/blank",
+      "path": "kn-protocol/openapi/core/form-documents.yaml",
+      "operation": "downloadBlankForm"
+    },
+    {
+      "method": "POST",
+      "route": "/api/form-reviews",
+      "path": "kn-protocol/openapi/core/form-documents.yaml",
+      "operation": "reviewFormDocument"
+    },
+    {
+      "method": "GET",
+      "route": "/api/form-reviews/{id}",
+      "path": "kn-protocol/openapi/core/form-documents.yaml",
+      "operation": "getFormReview"
+    },
+    {
+      "method": "GET",
+      "route": "/api/form-reviews/{id}/file",
+      "path": "kn-protocol/openapi/core/form-documents.yaml",
+      "operation": "downloadFormReview"
+    },
+    {
+      "method": "POST",
+      "route": "/api/form-reviews/{id}/signature",
+      "path": "kn-protocol/openapi/core/form-documents.yaml",
+      "operation": "signFormReview"
+    },
+    {
+      "method": "POST",
+      "route": "/api/form-template-inspections",
+      "path": "kn-protocol/openapi/core/form-documents.yaml",
+      "operation": "inspectFormTemplate"
+    },
+    {
+      "method": "POST",
+      "route": "/api/form-template-previews",
+      "path": "kn-protocol/openapi/core/form-documents.yaml",
+      "operation": "previewFormTemplate"
     },
     {
       "method": "POST",
@@ -8870,6 +9034,12 @@
       "operation": "readVaultCapability"
     },
     {
+      "method": "POST",
+      "route": "/internal/vault/web-push/enrollments",
+      "path": "kn-protocol/openapi/internal/vault.yaml",
+      "operation": "enrollSignedBrowserPush"
+    },
+    {
       "method": "GET",
       "route": "/attachments",
       "path": "kn-protocol/openapi/modules/kn-files.yaml",
@@ -9298,19 +9468,19 @@
   "distribution": {
     "phase": 9,
     "name": "phase-9",
-    "platformCommit": "8e6daabe52216d4baf6bd9969d109dae693f8f04",
+    "platformCommit": "7636097f4b41756c448a4d54a7d764f032c35838",
     "modules": [
       {
         "name": "kn-alerting",
-        "tag": "v0.3.0"
+        "tag": "v0.4.0"
       },
       {
         "name": "kn-alerting-previous",
-        "tag": "v0.2.3"
+        "tag": "v0.3.1"
       },
       {
         "name": "kn-billing",
-        "tag": "v0.6.0"
+        "tag": "v0.6.2"
       },
       {
         "name": "kn-campaigns",
@@ -9318,14 +9488,14 @@
       },
       {
         "name": "kn-support",
-        "tag": "v0.4.0"
+        "tag": "v0.4.1"
       }
     ]
   },
   "catalogs": [
     {
       "name": "setting-definitions",
-      "count": 660,
+      "count": 670,
       "path": "kn-core/metadata/system/platform/setting-definitions.json",
       "entries": [
         {
@@ -9739,6 +9909,10 @@
         {
           "key": "ui.nav.menu",
           "label": "First app menu"
+        },
+        {
+          "key": "ui.nav.collapsed",
+          "label": "Collapsed menu"
         },
         {
           "key": "ui.list.page-sizes",
@@ -11069,6 +11243,30 @@
           "label": "Document retention dry run"
         },
         {
+          "key": "documents.forms.max-source-bytes",
+          "label": "Form PDF size"
+        },
+        {
+          "key": "documents.forms.max-pages",
+          "label": "Form PDF pages"
+        },
+        {
+          "key": "documents.forms.max-fields",
+          "label": "Form fields"
+        },
+        {
+          "key": "documents.forms.review-ttl-seconds",
+          "label": "Form review time"
+        },
+        {
+          "key": "documents.forms.max-signature-bytes",
+          "label": "Drawn signature size"
+        },
+        {
+          "key": "documents.forms.draft-max-age-days",
+          "label": "Unsigned form retention"
+        },
+        {
           "key": "federation.discovery.timeout-ms",
           "label": "OIDC discovery timeout"
         },
@@ -11455,6 +11653,18 @@
         {
           "key": "formulas.lookup.timeout-ms",
           "label": "Lookup read timeout"
+        },
+        {
+          "key": "formulas.related.max-depth",
+          "label": "Relationships per formula path"
+        },
+        {
+          "key": "formulas.related.max-paths",
+          "label": "Relationship paths per collection"
+        },
+        {
+          "key": "formulas.related.timeout-ms",
+          "label": "Related record read timeout"
         },
         {
           "key": "decisions.max-inputs",
@@ -11996,7 +12206,7 @@
     },
     {
       "name": "components",
-      "count": 222,
+      "count": 226,
       "path": "kn-core/metadata/system/records/components.json",
       "entries": [
         {
@@ -12232,6 +12442,10 @@
           "label": "Collection header"
         },
         {
+          "key": "kn.collection-pages",
+          "label": "Collection pages"
+        },
+        {
           "key": "kn.collection-review",
           "label": "Collection review"
         },
@@ -12316,6 +12530,10 @@
           "label": "Document template editor"
         },
         {
+          "key": "kn.document-template-new",
+          "label": "New template"
+        },
+        {
           "key": "kn.documents",
           "label": "Documents"
         },
@@ -12348,6 +12566,10 @@
           "label": "Field"
         },
         {
+          "key": "kn.field-binder",
+          "label": "Field binder"
+        },
+        {
           "key": "kn.field-control",
           "label": "Field control"
         },
@@ -12378,6 +12600,10 @@
         {
           "key": "kn.flow-run",
           "label": "Flow run"
+        },
+        {
+          "key": "kn.form-template-editor",
+          "label": "Form template editor"
         },
         {
           "key": "kn.formula-editor",
@@ -12938,7 +13164,7 @@
     },
     {
       "name": "event-types",
-      "count": 262,
+      "count": 270,
       "path": "kn-core/metadata/system/records/event-types.json",
       "entries": [
         {
@@ -13132,6 +13358,10 @@
         {
           "key": "vault-credential.read",
           "label": "Credential read"
+        },
+        {
+          "key": "vault-credential.web-enrolled",
+          "label": "Browser push enrolled"
         },
         {
           "key": "audit.retention-applied",
@@ -13332,6 +13562,34 @@
         {
           "key": "document.deleted",
           "label": "Document deleted"
+        },
+        {
+          "key": "form-document.started",
+          "label": "Form started"
+        },
+        {
+          "key": "form-document.opened",
+          "label": "Form opened"
+        },
+        {
+          "key": "form-document.answered",
+          "label": "Form answered"
+        },
+        {
+          "key": "form-document.reviewed",
+          "label": "Form reviewed"
+        },
+        {
+          "key": "form-document.signed",
+          "label": "Form signed"
+        },
+        {
+          "key": "form-document.write-refused",
+          "label": "Form write refused"
+        },
+        {
+          "key": "form-document.deleted",
+          "label": "Form deleted"
         },
         {
           "key": "operation-plan.created",
@@ -14124,7 +14382,7 @@
     },
     {
       "name": "flow-tools",
-      "count": 31,
+      "count": 32,
       "path": "kn-core/metadata/system/records/flow-tools.json",
       "entries": [
         {
@@ -14174,6 +14432,10 @@
         {
           "key": "approval.submit",
           "label": "Submit for approval"
+        },
+        {
+          "key": "form.start",
+          "label": "Start a form"
         },
         {
           "key": "document.generate",
@@ -14424,7 +14686,7 @@
     },
     {
       "name": "permissions",
-      "count": 47,
+      "count": 48,
       "path": "kn-core/metadata/system/records/permissions.json",
       "entries": [
         {
@@ -14544,6 +14806,10 @@
           "label": "Generate Documents"
         },
         {
+          "key": "START_FORM_DOCUMENTS",
+          "label": "Start Form Documents"
+        },
+        {
           "key": "DELETE_DOCUMENTS",
           "label": "Delete Documents"
         },
@@ -14619,7 +14885,7 @@
     },
     {
       "name": "profile-system-permissions",
-      "count": 59,
+      "count": 65,
       "path": "kn-core/metadata/system/records/profile-system-permissions.json",
       "entries": []
     },
@@ -14672,13 +14938,13 @@
     },
     {
       "name": "ui-messages",
-      "count": 1836,
+      "count": 2103,
       "path": "kn-core/metadata/system/records/ui-messages.json",
       "entries": []
     },
     {
       "name": "ui-routes",
-      "count": 161,
+      "count": 164,
       "path": "kn-core/metadata/system/records/ui-routes.json",
       "entries": []
     },
@@ -14696,7 +14962,7 @@
     },
     {
       "name": "ui-views",
-      "count": 142,
+      "count": 145,
       "path": "kn-core/metadata/system/records/ui-views.json",
       "entries": []
     }
@@ -15196,7 +15462,7 @@
     {
       "title": "ops — Database query load on staging, round 2",
       "path": "specs/ops/db-query-load-2.md",
-      "status": "Draft"
+      "status": "See spec"
     },
     {
       "title": "ops — Database query load on staging",
@@ -15217,6 +15483,11 @@
       "title": "ops — Request latency on staging",
       "path": "specs/ops/request-latency.md",
       "status": "Draft"
+    },
+    {
+      "title": "ops — Creating a tenant with fewer statements and fewer rows",
+      "path": "specs/ops/tenant-provisioning.md",
+      "status": "See spec"
     },
     {
       "title": "ops — Ledger: the built-in design system",
@@ -15285,6 +15556,7 @@
     "flow-signals",
     "flow-tools",
     "flows",
+    "form-templates",
     "fx-rates",
     "global-picklists",
     "job-runs",
@@ -15386,6 +15658,7 @@
     "kn-protocol/openapi/core/defined-fields.yaml",
     "kn-protocol/openapi/core/documents.yaml",
     "kn-protocol/openapi/core/flow-runs.yaml",
+    "kn-protocol/openapi/core/form-documents.yaml",
     "kn-protocol/openapi/core/formulas.yaml",
     "kn-protocol/openapi/core/launchable-flows.yaml",
     "kn-protocol/openapi/core/me.yaml",
@@ -15534,6 +15807,7 @@
     "kn-protocol/schemas/config/types/fields.v1.schema.json",
     "kn-protocol/schemas/config/types/flow-tools.v1.schema.json",
     "kn-protocol/schemas/config/types/flows.v1.schema.json",
+    "kn-protocol/schemas/config/types/form-templates.v1.schema.json",
     "kn-protocol/schemas/config/types/global-picklists.v1.schema.json",
     "kn-protocol/schemas/config/types/job-types.v1.schema.json",
     "kn-protocol/schemas/config/types/lifecycles.v1.schema.json",
@@ -15606,21 +15880,48 @@
     "kn-protocol/schemas/core/search-reindex.v1.schema.json",
     "kn-protocol/schemas/decisions/decision-table.v1.schema.json",
     "kn-protocol/schemas/documents/document-template.v1.schema.json",
+    "kn-protocol/schemas/documents/examples/form-render/certificate.json",
+    "kn-protocol/schemas/documents/examples/form-template/invalid/choice-with-place.json",
+    "kn-protocol/schemas/documents/examples/form-template/invalid/choice-without-options.json",
+    "kn-protocol/schemas/documents/examples/form-template/invalid/empty-statement.json",
+    "kn-protocol/schemas/documents/examples/form-template/invalid/expectations.json",
+    "kn-protocol/schemas/documents/examples/form-template/invalid/field-name.json",
+    "kn-protocol/schemas/documents/examples/form-template/invalid/field-type.json",
+    "kn-protocol/schemas/documents/examples/form-template/invalid/hint-too-long.json",
+    "kn-protocol/schemas/documents/examples/form-template/invalid/keep-too-long.json",
+    "kn-protocol/schemas/documents/examples/form-template/invalid/one-option.json",
+    "kn-protocol/schemas/documents/examples/form-template/invalid/page-zero.json",
+    "kn-protocol/schemas/documents/examples/form-template/invalid/signed-at-false.json",
+    "kn-protocol/schemas/documents/examples/form-template/invalid/text-without-place.json",
+    "kn-protocol/schemas/documents/examples/form-template/invalid/two-set-sources.json",
+    "kn-protocol/schemas/documents/examples/form-template/invalid/unknown-member.json",
+    "kn-protocol/schemas/documents/examples/form-template/valid/declaration.json",
+    "kn-protocol/schemas/documents/examples/form-template/valid/minimal.json",
     "kn-protocol/schemas/documents/examples/invalid/bad-key.json",
     "kn-protocol/schemas/documents/examples/invalid/bad-locale.json",
     "kn-protocol/schemas/documents/examples/invalid/bad-path.json",
     "kn-protocol/schemas/documents/examples/invalid/block-extra-member.json",
     "kn-protocol/schemas/documents/examples/invalid/boolean-format-without-labels.json",
+    "kn-protocol/schemas/documents/examples/invalid/checkbox-in-file-name.json",
+    "kn-protocol/schemas/documents/examples/invalid/checkbox-without-condition.json",
     "kn-protocol/schemas/documents/examples/invalid/custom-size-too-small.json",
     "kn-protocol/schemas/documents/examples/invalid/empty-body.json",
     "kn-protocol/schemas/documents/examples/invalid/expectations.json",
     "kn-protocol/schemas/documents/examples/invalid/five-columns.json",
+    "kn-protocol/schemas/documents/examples/invalid/grid-25-columns.json",
+    "kn-protocol/schemas/documents/examples/invalid/grid-border-too-thin.json",
+    "kn-protocol/schemas/documents/examples/invalid/grid-cell-without-blocks.json",
+    "kn-protocol/schemas/documents/examples/invalid/grid-fill-string.json",
+    "kn-protocol/schemas/documents/examples/invalid/grid-row-height-number.json",
+    "kn-protocol/schemas/documents/examples/invalid/grid-width-two-units.json",
+    "kn-protocol/schemas/documents/examples/invalid/grid-with-a-source.json",
     "kn-protocol/schemas/documents/examples/invalid/heading-level-4.json",
     "kn-protocol/schemas/documents/examples/invalid/image-svg-url.json",
     "kn-protocol/schemas/documents/examples/invalid/javascript-link.json",
     "kn-protocol/schemas/documents/examples/invalid/margin-too-large.json",
     "kn-protocol/schemas/documents/examples/invalid/no-body.json",
     "kn-protocol/schemas/documents/examples/invalid/page-number-in-file-name.json",
+    "kn-protocol/schemas/documents/examples/invalid/text-size-too-large.json",
     "kn-protocol/schemas/documents/examples/invalid/unknown-block.json",
     "kn-protocol/schemas/documents/examples/invalid/unknown-color-token.json",
     "kn-protocol/schemas/documents/examples/invalid/unknown-font.json",
@@ -15628,7 +15929,10 @@
     "kn-protocol/schemas/documents/examples/invalid/unknown-operator.json",
     "kn-protocol/schemas/documents/examples/valid/invoice.json",
     "kn-protocol/schemas/documents/examples/valid/letter.json",
+    "kn-protocol/schemas/documents/examples/valid/ruled.json",
     "kn-protocol/schemas/documents/examples/values/invoice.json",
+    "kn-protocol/schemas/documents/form-render.v1.schema.json",
+    "kn-protocol/schemas/documents/form-template.v1.schema.json",
     "kn-protocol/schemas/documents/render-values.v1.schema.json",
     "kn-protocol/schemas/entitlements/node-entitlement.v1.schema.json",
     "kn-protocol/schemas/entitlements/values-vectors.json",
@@ -15703,6 +16007,7 @@
     "kn-protocol/schemas/events/examples/audit.connector.mode-changed.json",
     "kn-protocol/schemas/events/examples/audit.consent.denied.json",
     "kn-protocol/schemas/events/examples/audit.consent.granted.json",
+    "kn-protocol/schemas/events/examples/audit.consent.granted.resource.json",
     "kn-protocol/schemas/events/examples/audit.consent.withdrawn.json",
     "kn-protocol/schemas/events/examples/audit.credential.reset.json",
     "kn-protocol/schemas/events/examples/audit.data-export.created.json",
@@ -15757,6 +16062,13 @@
     "kn-protocol/schemas/events/examples/audit.files.attachment.deleted.json",
     "kn-protocol/schemas/events/examples/audit.files.attachment.download-link-issued.json",
     "kn-protocol/schemas/events/examples/audit.files.attachment.stored.json",
+    "kn-protocol/schemas/events/examples/audit.form-document.answered.json",
+    "kn-protocol/schemas/events/examples/audit.form-document.deleted.json",
+    "kn-protocol/schemas/events/examples/audit.form-document.opened.json",
+    "kn-protocol/schemas/events/examples/audit.form-document.reviewed.json",
+    "kn-protocol/schemas/events/examples/audit.form-document.signed.json",
+    "kn-protocol/schemas/events/examples/audit.form-document.started.json",
+    "kn-protocol/schemas/events/examples/audit.form-document.write-refused.json",
     "kn-protocol/schemas/events/examples/audit.impersonation.ended.json",
     "kn-protocol/schemas/events/examples/audit.impersonation.notice-failed.json",
     "kn-protocol/schemas/events/examples/audit.impersonation.refused.json",
@@ -15903,6 +16215,7 @@
     "kn-protocol/schemas/events/examples/audit.vault-credential.secret-set.json",
     "kn-protocol/schemas/events/examples/audit.vault-credential.tested.json",
     "kn-protocol/schemas/events/examples/audit.vault-credential.updated.json",
+    "kn-protocol/schemas/events/examples/audit.vault-credential.web-enrolled.json",
     "kn-protocol/schemas/events/examples/audit.work.org-context-ended.json",
     "kn-protocol/schemas/events/examples/cache-invalidated.tenant.json",
     "kn-protocol/schemas/events/examples/config-changed.platform.json",
@@ -15949,6 +16262,7 @@
     "kn-protocol/schemas/flows/tools/approval.submit.v1.schema.json",
     "kn-protocol/schemas/flows/tools/audit.record.v1.schema.json",
     "kn-protocol/schemas/flows/tools/document.generate.v1.schema.json",
+    "kn-protocol/schemas/flows/tools/form.start.v1.schema.json",
     "kn-protocol/schemas/flows/tools/ledger.post.v1.schema.json",
     "kn-protocol/schemas/flows/tools/ledger.reverse.v1.schema.json",
     "kn-protocol/schemas/flows/tools/money.convert.v1.schema.json",
@@ -16013,6 +16327,7 @@
     "kn-protocol/schemas/lifecycles/lifecycle.v1.schema.json",
     "kn-protocol/schemas/llm/request-hash-vectors.json",
     "kn-protocol/schemas/mcp/components.v1.schema.json",
+    "kn-protocol/schemas/mcp/view-open.v1.schema.json",
     "kn-protocol/schemas/mcp/view-result.v1.schema.json",
     "kn-protocol/schemas/metadata/auto-number.v1.schema.json",
     "kn-protocol/schemas/metadata/collection-definition.v1.schema.json",
@@ -16288,6 +16603,7 @@
     "kn-protocol/schemas/ui/component.v1.schema.json",
     "kn-protocol/schemas/ui/core-effect.v1.schema.json",
     "kn-protocol/schemas/ui/core-input.v1.schema.json",
+    "kn-protocol/schemas/ui/field-value.v1.schema.json",
     "kn-protocol/schemas/ui/generated/list-views-attributes.v1.schema.json",
     "kn-protocol/schemas/ui/generated/ui-menus-attributes.v1.schema.json",
     "kn-protocol/schemas/ui/generated/ui-routes-attributes.v1.schema.json",
@@ -16595,6 +16911,7 @@
     "reports/p2-43-chart-performance.md",
     "reports/p2-46-ui-core-performance.md",
     "reports/p2-parity.md",
+    "reports/p5-parity.md",
     "reports/p8-02-tree-performance.md",
     "reports/phase7-security-review-readiness-2026-12-25.md",
     "reports/production-gate-readiness-2026-12-25.md",
@@ -16608,6 +16925,7 @@
     "specs/ops/homelab-staging.md",
     "specs/ops/monorepo.md",
     "specs/ops/request-latency.md",
+    "specs/ops/tenant-provisioning.md",
     "specs/ops/ui-ledger.md",
     "specs/ops/ui-portability.md",
     "specs/ops/ui-refresh.md",
@@ -16790,9 +17108,13 @@
     "specs/p6/14-browser-push-alerting.md",
     "specs/p6/15-privacy-projections-public-media.md",
     "specs/p6/16-billing-external-return.md",
+    "specs/p6/17-form-documents.md",
+    "specs/p6/18-form-layouts.md",
     "specs/p6/README.md",
     "specs/p7/01-tenant-converter.md",
     "specs/p7/02-collection-field-record-types.md",
+    "specs/p7/03-data-only-import.md",
+    "specs/p7/04-push-and-media-at-the-move.md",
     "specs/p7/README.md",
     "specs/p8/01-tenant-database.md",
     "specs/p8/02-renderer-apple.md",
@@ -16829,6 +17151,12 @@
     "specs/p8/33-page-templates.md",
     "specs/p8/34-route-list-on-core.md",
     "specs/p8/35-view-composition-gaps.md",
+    "specs/p8/36-workbench.md",
+    "specs/p8/37-mcp-fast-path.md",
+    "specs/p8/38-slot-assignments-in-place.md",
+    "specs/p8/39-notices-below-the-root.md",
+    "specs/p8/40-field-binder.md",
+    "specs/p8/41-mcp-small-tool-list.md",
     "specs/p8/README.md",
     "specs/p9/00-closure-rls-spike.md",
     "specs/p9/01-org-tree-model.md",
@@ -16877,6 +17205,7 @@
     "acceptance/api/tests/field-types.spec.ts",
     "acceptance/api/tests/fields.spec.ts",
     "acceptance/api/tests/formulas.spec.ts",
+    "acceptance/api/tests/formulas/related.spec.ts",
     "acceptance/api/tests/hierarchy.spec.ts",
     "acceptance/api/tests/in-new-menu.spec.ts",
     "acceptance/api/tests/include.spec.ts",
@@ -16885,6 +17214,7 @@
     "acceptance/api/tests/legal-holds.spec.ts",
     "acceptance/api/tests/lifecycles.spec.ts",
     "acceptance/api/tests/list-query.spec.ts",
+    "acceptance/api/tests/list-views.spec.ts",
     "acceptance/api/tests/lookups.spec.ts",
     "acceptance/api/tests/me-profile.spec.ts",
     "acceptance/api/tests/me.spec.ts",
@@ -16932,6 +17262,7 @@
     "acceptance/api/tests/view-source-names.spec.ts",
     "acceptance/api/tests/views/agent-views.spec.ts",
     "acceptance/api/tests/views/related-list-grid.spec.ts",
+    "acceptance/api/tests/web-push.spec.ts",
     "acceptance/api/tests/wire-ids.spec.ts",
     "acceptance/app-profile/tests/profile.spec.ts",
     "acceptance/auth/tests/acting-principal-token.spec.ts",
@@ -16981,12 +17312,15 @@
     "acceptance/automation/tests/connectors.spec.ts",
     "acceptance/automation/tests/credentials.spec.ts",
     "acceptance/automation/tests/defined-fields.spec.ts",
+    "acceptance/automation/tests/document-template-new.spec.ts",
     "acceptance/automation/tests/documents.spec.ts",
     "acceptance/automation/tests/email-step.spec.ts",
     "acceptance/automation/tests/event-triggers.spec.ts",
     "acceptance/automation/tests/flow-definitions.spec.ts",
     "acceptance/automation/tests/flow-designer.spec.ts",
     "acceptance/automation/tests/flow-runs.spec.ts",
+    "acceptance/automation/tests/form-documents.spec.ts",
+    "acceptance/automation/tests/form-template-setup.spec.ts",
     "acceptance/automation/tests/git-connector.spec.ts",
     "acceptance/automation/tests/ledger-tools.spec.ts",
     "acceptance/automation/tests/llm-step.spec.ts",
@@ -17126,6 +17460,8 @@
     "acceptance/platform-modules/tests/mcp-admin.spec.ts",
     "acceptance/platform-modules/tests/mcp-automation.spec.ts",
     "acceptance/platform-modules/tests/mcp-config.spec.ts",
+    "acceptance/platform-modules/tests/mcp-fast-path-ui.spec.ts",
+    "acceptance/platform-modules/tests/mcp-fast-path.spec.ts",
     "acceptance/platform-modules/tests/mcp-operations.spec.ts",
     "acceptance/platform-modules/tests/mcp-saved-views-ui.spec.ts",
     "acceptance/platform-modules/tests/mcp-saved-views.spec.ts",
@@ -17162,6 +17498,7 @@
     "acceptance/platform/tests/tiers.spec.ts",
     "acceptance/tenant-modules/kn-alerting/dispatch.spec.ts",
     "acceptance/tenant-modules/kn-alerting/ingest.spec.ts",
+    "acceptance/tenant-modules/kn-alerting/member-routes.spec.ts",
     "acceptance/tenant-modules/kn-alerting/watches.spec.ts",
     "acceptance/tenant-modules/kn-alerting/wins-target-resolution.spec.ts",
     "acceptance/tenant-modules/kn-campaigns/campaigns.spec.ts",
@@ -17171,6 +17508,7 @@
     "acceptance/tenant-modules/kn-support/sla-auto-reply.spec.ts",
     "acceptance/ui-runtime/tests/activity.spec.ts",
     "acceptance/ui-runtime/tests/admin-as-views.spec.ts",
+    "acceptance/ui-runtime/tests/app-frame.spec.ts",
     "acceptance/ui-runtime/tests/builder.spec.ts",
     "acceptance/ui-runtime/tests/charts.spec.ts",
     "acceptance/ui-runtime/tests/contracts.spec.ts",
@@ -17179,10 +17517,12 @@
     "acceptance/ui-runtime/tests/defined-values.spec.ts",
     "acceptance/ui-runtime/tests/drag-schedule.spec.ts",
     "acceptance/ui-runtime/tests/drawer.spec.ts",
+    "acceptance/ui-runtime/tests/field-binder.spec.ts",
     "acceptance/ui-runtime/tests/list-selection.spec.ts",
     "acceptance/ui-runtime/tests/list-views.spec.ts",
     "acceptance/ui-runtime/tests/menus.spec.ts",
     "acceptance/ui-runtime/tests/metric-source.spec.ts",
+    "acceptance/ui-runtime/tests/money-form.spec.ts",
     "acceptance/ui-runtime/tests/my-tasks.spec.ts",
     "acceptance/ui-runtime/tests/nested-create.spec.ts",
     "acceptance/ui-runtime/tests/new-menu.spec.ts",
@@ -17197,6 +17537,7 @@
     "acceptance/ui-runtime/tests/related-record.spec.ts",
     "acceptance/ui-runtime/tests/routes.spec.ts",
     "acceptance/ui-runtime/tests/runtime.spec.ts",
+    "acceptance/ui-runtime/tests/split-list.spec.ts",
     "acceptance/ui-runtime/tests/themes.spec.ts",
     "acceptance/ui-runtime/tests/workspace-home.spec.ts",
     "acceptance/ui/tests/admin/analytics-schemas.spec.ts",
