@@ -465,23 +465,47 @@ and are merged by a human, like any other PR. Security updates (Dependabot alert
 repository setting, not part of this file.
 
 Security update jobs also run as "Dependabot Updates" workflow runs on `main` (job definition
-`"command":"security"`), and they fail the run when no patched version can be resolved. Every
-failed run from 2026-12-06 to 2026-12-24 was of this kind and ended in `security_update_not_possible`.
-None was a timeout or registry error, and none was caused by this file. The failures recur while
-an alert stays open, so they are fixed in the manifests (PLT-1111):
+`"command":"security"`, or `"command":"recreate"` when refreshing an open security PR), and they
+fail the run when no patched version can be written. None of the failures from 2026-12-06 to
+2026-12-31 was caused by this file, and none was transient: no timeout, registry 4xx/5xx or
+GitHub-side updater error was found, so there is no transient signature to match yet. The
+failures recur while an alert stays open, so they are fixed in the manifests. Two error types
+occurred:
 
-- `kelta-marketing/package.json` has npm `overrides` (package.json cannot hold the comment, so
-  it is here). Each pins a transitive package to its patched line, because the direct dependency
-  pins the vulnerable range: `css-what` `^8.1.0` and `domutils` `^4.1.0` (astro 7.4.12 pulls in
-  css-what `^7.0.0` and domutils `^3.2.2` through css-select 6.0.0 / svgo), and
+- `security_update_not_possible`: a parent pins the vulnerable range. The run prints
+  `"explanation": "<parent>@<version> requires <dep>@<range>"`.
+- `unknown_error` with `Error processing <dep> (Dependabot::NpmAndYarn::FileUpdater::NpmNoChangeError)`
+  and `No files were updated! Package manager: npm`: the vulnerable copy is placed by one of our own
+  nested npm `overrides`, the locked version already satisfies that override, so npm writes no
+  change. Raise the override's floor to the patched version instead.
+
+Our own `overrides` count as parent pins: an override written to fix one alert stops Dependabot
+fixing the next one on the same package. That is how PLT-954's `^11.0.1` / `^14.0.6` overrides
+caused the minimatch and glob failures of 2026-12-24..31 (PLT-1120). When an override is added,
+its floor is the patched version and it needs raising when a newer advisory lands.
+package.json cannot hold a comment, so the overrides are listed here:
+
+- `kelta-marketing/package.json` (PLT-1111): `css-what` `^8.1.0` and `domutils` `^4.1.0` (astro
+  7.4.12 pulls in css-what `^7.0.0` and domutils `^3.2.2` through css-select 6.0.0 / svgo), and
   `postcss-selector-parser` `^6.1.6` (@tailwindcss/typography 0.5.20 pins `6.0.10` exactly).
-  The marketing build passes with them. Drop an override once astro or
-  @tailwindcss/typography requires the patched version itself.
+  Drop an override once astro or @tailwindcss/typography requires the patched version itself.
+- `kelta-ui/app/package.json` (PLT-1120): nested `@tailwindcss/typography` →
+  `postcss-selector-parser` `^6.1.6` (the same exact pin as kelta-marketing; PLT-1111 fixed only
+  that directory), `workbox-build` → `glob` `^15.0.14` (glob `< 15.0.14` is vulnerable; PLT-954
+  had moved it from workbox-build's own `^11.0.1` to `^14.0.6` because glob 11 matches nothing on
+  minimatch 11; the PWA build still precaches the same 92 entries on glob 15), and
+  `@typescript-eslint/typescript-estree` → `minimatch` `^11.0.25`.
+- `kelta-web/package.json` (PLT-1120): nested `@microsoft/api-extractor` and
+  `@typescript-eslint/typescript-estree` → `minimatch` `^11.0.25` (minimatch `11.0.0`–`11.0.24` is
+  vulnerable; the PLT-954 floor `^11.0.1` had locked 11.0.8).
 - `kelta-modules` uses `jsonwebtoken` 12, the first line on `rsa` 0.10 (rsa 0.9.10 was vulnerable,
-  and jsonwebtoken 11.1 required `rsa ^0.9.6`).
+  and jsonwebtoken 11.1 required `rsa ^0.9.6`) (PLT-1111).
 
-An `ignore` here would only hide the alert. Per-run evidence:
-`docs/ci/dependabot-failures-2026-12.md` (PLT-1090, PLT-1102, PLT-1111).
+No `ignore` is used for a security alert: every failure so far had a patched version reachable
+through an override, and an `ignore` would only hide the alert. If one ever has none (the patch
+needs a major the parent cannot take), an `ignore` is acceptable only with a comment naming the
+GHSA/CVE id and the release or task that lifts it. Per-run evidence:
+`docs/ci/dependabot-failures-2026-12.md` (PLT-1090, PLT-1102, PLT-1111, PLT-1120).
 
 ## Other workflows
 

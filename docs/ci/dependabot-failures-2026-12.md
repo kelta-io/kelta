@@ -133,3 +133,59 @@ No row is `config`: every job fetched its manifests and reached the registries, 
   `sdk-rust/tests/assertion.rs`. `cargo fmt --all --check`, `cargo clippy --workspace
   --all-targets --locked -- -D warnings` and `cargo test --workspace --locked` pass on toolchain
   1.99.1.
+
+# Window 2026-12-17..2026-12-31 (PLT-1120)
+
+ci-health (2026-12-31T12:20Z) counted 10 failed runs of 88 on `main` over 14 days, 8 of them
+"Dependabot Updates"; the red streak started 2026-12-31T10:45:05Z (last success
+2026-12-30T16:57:25Z). The 9 failed "Dependabot Updates" runs on `main` created since
+2026-12-17 are below (the 9th, 52963585108, is newer than the ci-health snapshot).
+
+Source: `ci-log.sh emf runs --workflow "Dependabot updates" --branch main --limit 50`, then
+`ci-log.sh emf <run-id> --failed` (and `--tail 90` for 51403158226, whose error table falls past
+the 500-line cut). Every job is `npm_and_yarn` with `"security-updates-only":true`. Classes:
+**config** (`.github/dependabot.yml`), **regression of PLT-1102 / PLT-1111** (the same
+dependency or parent pin those PRs handled), **new**, **transient** (GitHub-side updater error).
+
+| Run id | Created (UTC) | Command | Ecosystem / directory | Dependency | Updater error type | Quoted error line | Class |
+|--------|---------------|---------|-----------------------|------------|--------------------|-------------------|-------|
+| [52963585108](https://github.com/kelta-io/kelta/actions/runs/52963585108) | 2026-12-31 12:20 | `security` | npm `/kelta-ui/app` | glob 14.0.6 → 15.0.14 | `security_update_not_possible` | `"explanation": "vite-plugin-pwa@2.0.0 requires glob@^14.0.6 via workbox-build@7.4.1"` | new |
+| [52959873007](https://github.com/kelta-io/kelta/actions/runs/52959873007) | 2026-12-31 11:53 | `security` | npm `/kelta-web` | minimatch 11.0.8 | `unknown_error` | `Error processing minimatch (Dependabot::NpmAndYarn::FileUpdater::NpmNoChangeError)` / `No files were updated! Package manager: npm` | new |
+| [52955426275](https://github.com/kelta-io/kelta/actions/runs/52955426275) | 2026-12-31 11:21 | `security` | npm `/kelta-ui/app` | glob 14.0.6 → 15.0.14 | `security_update_not_possible` | `"explanation": "vite-plugin-pwa@2.0.0 requires glob@^14.0.6 via workbox-build@7.4.1"` | new |
+| [52950428645](https://github.com/kelta-io/kelta/actions/runs/52950428645) | 2026-12-31 10:45 | `security` | npm `/kelta-web` | minimatch 11.0.8 | `unknown_error` | `Error processing minimatch (Dependabot::NpmAndYarn::FileUpdater::NpmNoChangeError)` | new |
+| [52677698528](https://github.com/kelta-io/kelta/actions/runs/52677698528) | 2026-12-30 04:17 | `security` | npm `/kelta-web` | minimatch 11.0.8 | `unknown_error` | `Error processing minimatch (Dependabot::NpmAndYarn::FileUpdater::NpmNoChangeError)` | new |
+| [52352835105](https://github.com/kelta-io/kelta/actions/runs/52352835105) | 2026-12-28 17:57 | `security` | npm `/kelta-ui/app` | postcss-selector-parser 6.0.10 → 6.1.6 | `security_update_not_possible` | `"explanation": "@tailwindcss/typography@0.5.20 requires postcss-selector-parser@6.0.10"` | regression of PLT-1111 |
+| [51598356547](https://github.com/kelta-io/kelta/actions/runs/51598356547) | 2026-12-24 13:50 | `recreate` | npm `/kelta-web` | minimatch 11.0.8 | `unknown_error` | `Error processing minimatch (Dependabot::NpmAndYarn::FileUpdater::NpmNoChangeError)` | new |
+| [51507983005](https://github.com/kelta-io/kelta/actions/runs/51507983005) | 2026-12-24 04:19 | `security` | npm `/kelta-marketing` | postcss-selector-parser 6.0.10 → 6.1.6 | `security_update_not_possible` | `"explanation": "@tailwindcss/typography@0.5.20 requires postcss-selector-parser@6.0.10"` | new, fixed by PLT-1111 |
+| [51403158226](https://github.com/kelta-io/kelta/actions/runs/51403158226) | 2026-12-23 18:10 | `security` | npm `/kelta-marketing` | domutils 3.2.2 → 4.1.0 | `security_update_not_possible` | `"explanation": "astro@7.4.12 requires domutils@^3.2.2 via a transitive dependency on css-select@6.0.0"` | new, fixed by PLT-1111 |
+
+No row is **config** or **transient**: every job fetched its manifests, every proxied registry
+request answered 2xx, and each failure repeats deterministically for the same dependency.
+
+## Grouped by cause
+
+1. **kelta-marketing domutils / postcss-selector-parser** (51403158226, 51507983005). These
+   ran before PLT-1111 merged (2026-12-24 13:48, a8a8974) and are the rows PLT-1111 fixed. No
+   kelta-marketing run has failed since; the lockfile resolves domutils 4.1.2, css-what 8.1.0
+   and postcss-selector-parser 6.1.6. Nothing changed here.
+2. **kelta-ui/app postcss-selector-parser** (52352835105). The same exact pin
+   (@tailwindcss/typography 0.5.20 → `6.0.10`) in a second directory. PLT-1111 overrode it only
+   in kelta-marketing. Fixed with the same nested override in `kelta-ui/app/package.json`.
+3. **kelta-web minimatch** (51598356547, 52677698528, 52950428645, 52959873007). The new
+   advisories cover minimatch `>= 11.0.0 < 11.0.25`. The lockfile held 11.0.8, placed by
+   PLT-954's nested overrides (`@microsoft/api-extractor` and `@typescript-eslint/typescript-estree`
+   → `minimatch ^11.0.1`, kelta#2158). The locked 11.0.8 already satisfies `^11.0.1`, so npm
+   wrote no change and the updater raised `NpmNoChangeError`. PLT-1102 and PLT-1111 read only
+   `security_update_not_possible` runs, and this is the first `unknown_error`. Fixed by raising
+   both override floors to `^11.0.25` (lockfile: 11.0.31).
+4. **kelta-ui/app glob** (52955426275, 52963585108). The advisories cover glob `>= 9.2.0 <
+   15.0.14`. workbox-build 7.4.1 itself asks for `glob ^11.0.1`. The `^14.0.6` the error names
+   is our own PLT-954 override (`workbox-build` → `glob ^14.0.6`), so the updater cannot leave
+   14.x. Fixed by raising the override to `^15.0.14` (lockfile: glob 15.0.20 on minimatch 11.0.31).
+   PLT-954 had moved off glob 11 because it matches nothing on minimatch 11; with glob 15,
+   `npm run build` still logs `precache  92 entries (5649.90 KiB)`, the same as on glob 14.0.6.
+   The same file's `@typescript-eslint/typescript-estree` → `minimatch` floor was also raised to
+   `^11.0.25`, because it locked 11.0.12, in the range that fails kelta-web.
+
+No `ignore` was added: every group had a patched version reachable through an override.
+`.github/dependabot.yml` is unchanged.
