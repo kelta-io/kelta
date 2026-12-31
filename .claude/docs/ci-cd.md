@@ -494,7 +494,9 @@ package.json cannot hold a comment, so the overrides are listed here:
   that directory), `workbox-build` → `glob` `^15.0.14` (glob `< 15.0.14` is vulnerable; PLT-954
   had moved it from workbox-build's own `^11.0.1` to `^14.0.6` because glob 11 matches nothing on
   minimatch 11; the PWA build still precaches the same 92 entries on glob 15), and
-  `@typescript-eslint/typescript-estree` → `minimatch` `^11.0.25`.
+  `@typescript-eslint/typescript-estree` → `minimatch` `^11.0.25`. Its lockfile also moved
+  es-toolkit 1.45.0 → 1.54.0 (GHSA-mc5p-3gj7-h877, published while PLT-1120 was open; recharts'
+  `^1.39.3` already allows the fix, so no override).
 - `kelta-web/package.json` (PLT-1120): nested `@microsoft/api-extractor` and
   `@typescript-eslint/typescript-estree` → `minimatch` `^11.0.25` (minimatch `11.0.0`–`11.0.24` is
   vulnerable; the PLT-954 floor `^11.0.1` had locked 11.0.8).

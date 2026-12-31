@@ -187,5 +187,12 @@ request answered 2xx, and each failure repeats deterministically for the same de
    The same file's `@typescript-eslint/typescript-estree` → `minimatch` floor was also raised to
    `^11.0.25`, because it locked 11.0.12, in the range that fails kelta-web.
 
+5. **kelta-ui/app es-toolkit** (no Dependabot run yet). GHSA-mc5p-3gj7-h877 (high, es-toolkit
+   `>= 1.26.0 < 1.53.1`) was published while this PR was open and failed its `Dependency Audit
+   (npm)` job (run 52974592142: `NEW GHSA-mc5p-3gj7-h877 high | es-toolkit`). recharts asks for
+   `es-toolkit ^1.39.3`, so no parent pin blocks it: `npm update es-toolkit --package-lock-only`
+   moved the lockfile from 1.45.0 to 1.54.0, and `node ci/dependency-audit.mjs` reports 0
+   high/critical in both packages.
+
 No `ignore` was added: every group had a patched version reachable through an override.
 `.github/dependabot.yml` is unchanged.
