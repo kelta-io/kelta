@@ -464,6 +464,12 @@ Integration Tests skipped, and the broken harness merged. `ci/path-filters.test.
 `test-ci-scripts`) parses the filters file and each ci.yml job's `if:` and asserts those paths
 trigger the job; add a case there when you add a test job or a build input.
 
+The npm dependency audit (job `dependency-audit`, `ci/dependency-audit.mjs`) covers four trees:
+`kelta-web`, `kelta-ui/app`, `kelta-marketing` and `e2e-tests`. It runs when the `web`, `ui`,
+`marketing`, `e2e`, `npm_audit` (the script and `ci/npm-audit-baseline.json`) or `workflows`
+filter matches, so each tree's lockfile re-runs it; add a tree to `PACKAGES` and to the job's
+`if:` together, with a `dependency-audit` case for its lockfile in `ci/path-filters.test.ts`.
+
 ## CI script tests
 
 **A `ci/` script's tests live next to it as `ci/<name>.test.ts` or `ci/<name>.test.sh`.** The

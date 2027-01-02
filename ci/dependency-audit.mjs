@@ -25,7 +25,7 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const BASELINE = join(ROOT, 'ci', 'npm-audit-baseline.json')
-const PACKAGES = ['kelta-web', 'kelta-ui/app']
+const PACKAGES = ['kelta-web', 'kelta-ui/app', 'kelta-marketing', 'e2e-tests']
 const BLOCKING = new Set(['high', 'critical'])
 const update = process.argv.includes('--update')
 

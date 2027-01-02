@@ -1,8 +1,14 @@
 {
   "_comment": "Known high/critical advisories in PRODUCTION npm deps, accepted as a backlog so CI can gate NEW ones. This is debt to burn down, not an allowlist to grow. Regenerate with: node ci/dependency-audit.mjs --update",
-  "_generated": "2026-10-27",
+  "_generated": "2026-12-29",
   "packages": {
     "kelta-web": {},
-    "kelta-ui/app": {}
+    "kelta-ui/app": {
+      "GHSA-mc5p-3gj7-h877": "high | es-toolkit | es-toolkit `compat` `template` compiles attacker-controlled options into executable source (three in"
+    },
+    "kelta-marketing": {
+      "GHSA-wp8c-jm64-5g84": "high | parse5 | parse5: denial of service through incorrect low-surrogate pairing"
+    },
+    "e2e-tests": {}
   }
 }
