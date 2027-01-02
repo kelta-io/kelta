@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "commit": "8d07a1828132cd81a47600b3e7810289ffd8cf7d",
-  "date": "2026-12-30",
+  "commit": "575a8ceac96e40f27a68209ba10631bd8a029072",
+  "date": "2027-01-02",
   "repository": "https://github.com/kelta-io/kn-dev",
   "phases": [
     {
@@ -753,6 +753,10 @@
       ],
       "gates": [
         {
+          "path": "reports/p5-gate-9c8f796f2d9b.json",
+          "passed": true
+        },
+        {
           "path": "reports/p5-gate.json",
           "passed": true
         }
@@ -790,17 +794,17 @@
         {
           "title": "P6.05 — kn-support: the repo, mailboxes and inbound mail (security)",
           "path": "specs/p6/05-support-inbound.md",
-          "status": "See spec"
+          "status": "Built (spec declaration)"
         },
         {
           "title": "P6.06 — kn-support: the console and replies",
           "path": "specs/p6/06-support-console.md",
-          "status": "See spec"
+          "status": "Built (spec declaration)"
         },
         {
           "title": "P6.07 — kn-support: SLAs, escalation and auto-reply",
           "path": "specs/p6/07-support-sla-auto-reply.md",
-          "status": "See spec"
+          "status": "Built (spec declaration)"
         },
         {
           "title": "P6.08 — kn-campaigns: mass email to the records a filter selects (security)",
@@ -820,51 +824,101 @@
         {
           "title": "P6.11 — Module gates: `acceptance/gate/p6.yaml`, gate groups, the Phase 6 gate stacks, conformance, parity v6",
           "path": "specs/p6/11-module-gates.md",
-          "status": "See spec"
+          "status": "Built (spec declaration)"
         },
         {
           "title": "P6.12 — Documents: PDF templates, generation and the template editor (security)",
           "path": "specs/p6/12-documents.md",
-          "status": "See spec"
+          "status": "Built (spec declaration)"
         },
         {
           "title": "P6.13 — Alerting wins, public ticker and catalog-backed target resolution (security)",
           "path": "specs/p6/13-alerting-wins-target-resolution.md",
-          "status": "See spec"
+          "status": "Built (spec declaration)"
         },
         {
           "title": "P6.14 amendment — Signed browser enrollment authority (security)",
           "path": "specs/p6/14-browser-enrollment-authority.md",
-          "status": "See spec"
+          "status": "Built (spec declaration)"
         },
         {
           "title": "P6.14 — Browser Web Push and consented alert delivery (security)",
           "path": "specs/p6/14-browser-push-alerting.md",
-          "status": "See spec"
+          "status": "Partial"
         },
         {
           "title": "P6.15 — Published data projections and public media attachments (security)",
           "path": "specs/p6/15-privacy-projections-public-media.md",
-          "status": "See spec"
+          "status": "Built (spec declaration)"
         },
         {
           "title": "P6.16 — Billing checkout and portal return to an approved customer app (security)",
           "path": "specs/p6/16-billing-external-return.md",
-          "status": "See spec"
+          "status": "Built (spec declaration)"
         },
         {
           "title": "P6.17 — Form documents: fill, sign and keep a PDF form through the API (security)",
           "path": "specs/p6/17-form-documents.md",
-          "status": "See spec"
+          "status": "Built (spec declaration)"
         },
         {
           "title": "P6.18 — Form layouts: design a form from scratch, then fill and sign it (security)",
           "path": "specs/p6/18-form-layouts.md",
-          "status": "See spec"
+          "status": "Built (spec declaration)"
         }
       ],
-      "gates": [],
-      "closure": null
+      "gates": [
+        {
+          "path": "reports/p6-alerting-gate.json",
+          "passed": true
+        },
+        {
+          "path": "reports/p6-api-calls-gate.json",
+          "passed": true
+        },
+        {
+          "path": "reports/p6-billing-external-return-gate.json",
+          "passed": true
+        },
+        {
+          "path": "reports/p6-browser-push-gate.json",
+          "passed": true
+        },
+        {
+          "path": "reports/p6-bulk-jobs-gate.json",
+          "passed": true
+        },
+        {
+          "path": "reports/p6-campaigns-gate.json",
+          "passed": true
+        },
+        {
+          "path": "reports/p6-documents-gate.json",
+          "passed": true
+        },
+        {
+          "path": "reports/p6-files-gate.json",
+          "passed": true
+        },
+        {
+          "path": "reports/p6-public-media-gate.json",
+          "passed": true
+        },
+        {
+          "path": "reports/p6-sandboxes-gate.json",
+          "passed": true
+        },
+        {
+          "path": "reports/p6-support-gate.json",
+          "passed": true
+        }
+      ],
+      "closure": {
+        "kind": "gate",
+        "date": "2027-01-02",
+        "evidence": "reports/p6-parity.md",
+        "summary": "All eleven groups passed two consecutive fresh runs on both topologies; all 47 Phase 6 inventory rows are green on the matching certified platform."
+      }
     },
     {
       "number": 7,
@@ -888,7 +942,7 @@
         {
           "title": "P7.04 — Push alerts and public media when a tenant moves (security)",
           "path": "specs/p7/04-push-and-media-at-the-move.md",
-          "status": "Draft"
+          "status": "See spec"
         }
       ],
       "gates": [],
@@ -1101,6 +1155,26 @@
         {
           "title": "P8.41 — A small MCP tool list: a user and an admin address, short schemas, a byte budget and results a model can read (security)",
           "path": "specs/p8/41-mcp-small-tool-list.md",
+          "status": "See spec"
+        },
+        {
+          "title": "P8.42 — A JavaScript step in a flow: `script.run`",
+          "path": "specs/p8/42-flow-script-step.md",
+          "status": "See spec"
+        },
+        {
+          "title": "P8.43 — Setup repair: forms, labels, help text and dead links",
+          "path": "specs/p8/43-setup-repair.md",
+          "status": "See spec"
+        },
+        {
+          "title": "P8.44 — Data safety: nothing lost",
+          "path": "specs/p8/44-data-safety.md",
+          "status": "Reviewed"
+        },
+        {
+          "title": "P8.45 — One authoring system: one edit session, one filter editor, one value format, designed forms and designed mail (security)",
+          "path": "specs/p8/45-one-authoring-system.md",
           "status": "Draft"
         }
       ],
@@ -1643,7 +1717,7 @@
     },
     {
       "id": "core.query.metrics",
-      "name": "Metrics: named measures of a collection, queried by name with range, grain, breakdown, comparison and drivers",
+      "name": "Metrics: named measures of a collection, queried by name with range, grain, breakdown and comparison",
       "area": "core.query",
       "status": "partial",
       "decision": "change",
@@ -2317,7 +2391,7 @@
       "name": "Scripts: author, execute, execution logs",
       "area": "core.scripts",
       "status": "complete",
-      "decision": "later",
+      "decision": "drop",
       "target": {
         "repo": "kn-core",
         "phase": null
@@ -2328,7 +2402,7 @@
       "name": "Script triggers",
       "area": "core.scripts",
       "status": "complete",
-      "decision": "later",
+      "decision": "drop",
       "target": {
         "repo": "kn-core",
         "phase": null
@@ -2350,10 +2424,10 @@
       "name": "Invoke-script flow action",
       "area": "core.scripts",
       "status": "complete",
-      "decision": "later",
+      "decision": "change",
       "target": {
         "repo": "kn-core",
-        "phase": null
+        "phase": 8
       }
     },
     {
@@ -3977,7 +4051,7 @@
       "id": "alerting.member-watches",
       "name": "Member watch API (self-scoped)",
       "area": "alerting",
-      "status": "partial",
+      "status": "complete",
       "decision": "port",
       "target": {
         "repo": "kn-alerting",
@@ -3988,7 +4062,7 @@
       "id": "alerting.availability-matcher",
       "name": "Availability matcher and alert fanout",
       "area": "alerting",
-      "status": "partial",
+      "status": "complete",
       "decision": "change",
       "target": {
         "repo": "kn-alerting",
@@ -4043,7 +4117,7 @@
       "id": "support.mailbox-admin",
       "name": "Support mailboxes: admin, access grants, secret rotation",
       "area": "support",
-      "status": "partial",
+      "status": "complete",
       "decision": "port",
       "target": {
         "repo": "kn-support",
@@ -4054,7 +4128,7 @@
       "id": "support.inbound-ingest",
       "name": "Inbound mail ingest (SES / HMAC webhook, sanitizer)",
       "area": "support",
-      "status": "partial",
+      "status": "complete",
       "decision": "port",
       "target": {
         "repo": "kn-support",
@@ -4065,7 +4139,7 @@
       "id": "support.console",
       "name": "Support console: threads, replies, assignment",
       "area": "support",
-      "status": "partial",
+      "status": "complete",
       "decision": "port",
       "target": {
         "repo": "kn-support",
@@ -4076,7 +4150,7 @@
       "id": "support.sla-escalation",
       "name": "SLA escalation sweep and escalation contacts",
       "area": "support",
-      "status": "partial",
+      "status": "complete",
       "decision": "port",
       "target": {
         "repo": "kn-support",
@@ -4087,7 +4161,7 @@
       "id": "support.auto-reply",
       "name": "Reply templates and auto-reply policy",
       "area": "support",
-      "status": "partial",
+      "status": "complete",
       "decision": "port",
       "target": {
         "repo": "kn-support",
@@ -4131,11 +4205,11 @@
       "id": "analytics.reports",
       "name": "Reports: define, run, export (CSV/PDF)",
       "area": "analytics",
-      "status": "partial",
-      "decision": "drop",
+      "status": "complete",
+      "decision": "change",
       "target": {
-        "repo": null,
-        "phase": null
+        "repo": "kn-core",
+        "phase": 11
       }
     },
     {
@@ -4252,7 +4326,7 @@
       "id": "documents.e-signature",
       "name": "E-signature of a form document",
       "area": "documents",
-      "status": "planned",
+      "status": "complete",
       "decision": "change",
       "target": {
         "repo": "kn-core",
@@ -4263,7 +4337,7 @@
       "id": "documents.forms",
       "name": "PDF form templates and form documents",
       "area": "documents",
-      "status": "planned",
+      "status": "complete",
       "decision": "change",
       "target": {
         "repo": "kn-core",
@@ -4307,7 +4381,7 @@
       "id": "environments.sandboxes",
       "name": "Sandbox environments: create, clone, refresh, archive",
       "area": "environments",
-      "status": "partial",
+      "status": "complete",
       "decision": "port",
       "target": {
         "repo": "kn-core",
@@ -4417,7 +4491,7 @@
       "id": "external-data.call-api",
       "name": "Call-API flow action (idempotent)",
       "area": "external-data",
-      "status": "partial",
+      "status": "complete",
       "decision": "port",
       "target": {
         "repo": "kn-core",
@@ -4615,7 +4689,7 @@
       "id": "shell.ui-portability",
       "name": "UI portability contract (one UI on web, desktop and native from the same metadata)",
       "area": "shell",
-      "status": "partial",
+      "status": "complete",
       "decision": "change",
       "target": {
         "repo": "kn-sdk-web",
@@ -4626,7 +4700,7 @@
       "id": "shell.ui-core",
       "name": "Shared Rust UI core (kn-ui-core: metadata plus data in, a platform-neutral render tree out)",
       "area": "shell",
-      "status": "partial",
+      "status": "complete",
       "decision": "change",
       "target": {
         "repo": "kn-ui-core",
@@ -5077,11 +5151,11 @@
       "id": "platform-ops.upgrade-check",
       "name": "Upgrade compatibility check (seed → upgrade → verify)",
       "area": "platform-ops",
-      "status": "complete",
+      "status": "planned",
       "decision": "port",
       "target": {
         "repo": "kn-dev",
-        "phase": 0
+        "phase": 8
       }
     },
     {
@@ -5932,10 +6006,175 @@
       }
     },
     {
+      "id": "cli.reports",
+      "name": "The CLI lists, runs, exports and checks reports",
+      "area": "cli",
+      "status": "complete",
+      "decision": "change",
+      "target": {
+        "repo": "kn-cli",
+        "phase": 11
+      }
+    },
+    {
+      "id": "core.query.reports",
+      "name": "Report engine: a definition of tables over related records, checked and run as its reader",
+      "area": "core.query",
+      "status": "complete",
+      "decision": "change",
+      "target": {
+        "repo": "kn-core",
+        "phase": 11
+      }
+    },
+    {
+      "id": "core.reports.ai",
+      "name": "Report AI: ask for a report in words, a written summary above its figures, and what moved a figure",
+      "area": "core",
+      "status": "complete",
+      "decision": "change",
+      "target": {
+        "repo": "kn-core",
+        "phase": 11
+      }
+    },
+    {
+      "id": "core.reports.alerts",
+      "name": "A report is sent only when a figure crosses a line",
+      "area": "core",
+      "status": "complete",
+      "decision": "change",
+      "target": {
+        "repo": "kn-core",
+        "phase": 11
+      }
+    },
+    {
+      "id": "core.reports.builder",
+      "name": "Report builder: what a report asks (data) and what its page shows (layout), by pointer or keyboard",
+      "area": "core",
+      "status": "complete",
+      "decision": "change",
+      "target": {
+        "repo": "kn-core",
+        "phase": 11
+      }
+    },
+    {
+      "id": "core.reports.copies",
+      "name": "A copy of one's own figures for others, by permission and confirmation",
+      "area": "core",
+      "status": "complete",
+      "decision": "change",
+      "target": {
+        "repo": "kn-core",
+        "phase": 11
+      }
+    },
+    {
+      "id": "core.reports.embedded",
+      "name": "A report on a record, on Home and on any page",
+      "area": "core",
+      "status": "complete",
+      "decision": "change",
+      "target": {
+        "repo": "kn-core",
+        "phase": 11
+      }
+    },
+    {
+      "id": "core.reports.files",
+      "name": "A report as a PDF, an Excel workbook or a CSV, for its reader",
+      "area": "core",
+      "status": "complete",
+      "decision": "change",
+      "target": {
+        "repo": "kn-core",
+        "phase": 11
+      }
+    },
+    {
+      "id": "core.reports.flow-tools",
+      "name": "A flow reads a report's figures and sends a report",
+      "area": "core",
+      "status": "complete",
+      "decision": "change",
+      "target": {
+        "repo": "kn-core",
+        "phase": 11
+      }
+    },
+    {
+      "id": "core.reports.packages",
+      "name": "A module brings reports",
+      "area": "core",
+      "status": "complete",
+      "decision": "change",
+      "target": {
+        "repo": "kn-core",
+        "phase": 11
+      }
+    },
+    {
+      "id": "core.reports.schedules",
+      "name": "A report arrives by itself, on a schedule, each reader with their own figures",
+      "area": "core",
+      "status": "complete",
+      "decision": "change",
+      "target": {
+        "repo": "kn-core",
+        "phase": 11
+      }
+    },
+    {
+      "id": "core.reports.setup",
+      "name": "Reporting settings, and which reports cost the most",
+      "area": "core",
+      "status": "complete",
+      "decision": "change",
+      "target": {
+        "repo": "kn-core",
+        "phase": 11
+      }
+    },
+    {
+      "id": "core.reports.sharing",
+      "name": "Saved reports: kept by their owner, shared with people, profiles and org nodes, or the workspace's",
+      "area": "core",
+      "status": "complete",
+      "decision": "change",
+      "target": {
+        "repo": "kn-core",
+        "phase": 11
+      }
+    },
+    {
+      "id": "core.reports.versions",
+      "name": "Report versions: what a report said at each save, for its owner",
+      "area": "core",
+      "status": "complete",
+      "decision": "change",
+      "target": {
+        "repo": "kn-core",
+        "phase": 11
+      }
+    },
+    {
       "id": "documents.form-layouts",
       "name": "Forms designed from scratch",
       "area": "documents",
       "status": "planned",
+      "decision": "later",
+      "target": {
+        "repo": "kn-core",
+        "phase": null
+      }
+    },
+    {
+      "id": "documents.layout-blocks",
+      "name": "Layout blocks for document templates",
+      "area": "documents",
+      "status": "complete",
       "decision": "change",
       "target": {
         "repo": "kn-core",
@@ -5943,14 +6182,47 @@
       }
     },
     {
-      "id": "documents.layout-blocks",
-      "name": "Layout blocks for document templates",
-      "area": "documents",
-      "status": "built",
+      "id": "files.public-media",
+      "name": "Explicit public image intake, moderation, publication and revocation",
+      "area": "files",
+      "status": "complete",
       "decision": "change",
       "target": {
-        "repo": "kn-core",
+        "repo": "kn-files",
         "phase": 6
+      }
+    },
+    {
+      "id": "mcp.reports",
+      "name": "An assistant makes, checks, shows and saves a report",
+      "area": "mcp",
+      "status": "complete",
+      "decision": "change",
+      "target": {
+        "repo": "kn-mcp",
+        "phase": 11
+      }
+    },
+    {
+      "id": "notify.email-attachments",
+      "name": "A mail may carry a file that core made for its reader",
+      "area": "notify",
+      "status": "complete",
+      "decision": "change",
+      "target": {
+        "repo": "kn-notify",
+        "phase": 11
+      }
+    },
+    {
+      "id": "ui.blocks.pivot",
+      "name": "Pivot table block: row and column keys, subtotals, totals, comparison and shading",
+      "area": "ui",
+      "status": "complete",
+      "decision": "change",
+      "target": {
+        "repo": "kn-sdk-web",
+        "phase": 11
       }
     }
   ],
@@ -6887,6 +7159,12 @@
     },
     {
       "method": "POST",
+      "route": "/api/flow-script-evaluations",
+      "path": "kn-protocol/openapi/core/flow-scripts.yaml",
+      "operation": "createFlowScriptEvaluation"
+    },
+    {
+      "method": "POST",
       "route": "/api/form-documents",
       "path": "kn-protocol/openapi/core/form-documents.yaml",
       "operation": "startFormDocument"
@@ -7016,12 +7294,6 @@
       "route": "/api/metric-definitions/{name}/results",
       "path": "kn-protocol/openapi/core/metrics.yaml",
       "operation": "getMetricResults"
-    },
-    {
-      "method": "GET",
-      "route": "/api/metric-definitions/{name}/drivers",
-      "path": "kn-protocol/openapi/core/metrics.yaml",
-      "operation": "listMetricDrivers"
     },
     {
       "method": "POST",
@@ -7772,6 +8044,270 @@
       "route": "/api/{collection}/{id}/_revert",
       "path": "kn-protocol/openapi/core/records.yaml",
       "operation": "revertRecord"
+    },
+    {
+      "method": "POST",
+      "route": "/api/report-checks",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "checkReport"
+    },
+    {
+      "method": "POST",
+      "route": "/api/report-previews",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "previewReport"
+    },
+    {
+      "method": "GET",
+      "route": "/api/report-runs",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "listReportRuns"
+    },
+    {
+      "method": "POST",
+      "route": "/api/report-runs",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "runReport"
+    },
+    {
+      "method": "GET",
+      "route": "/api/report-runs/{id}",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "getReportRun"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/report-runs/{id}",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "cancelReportRun"
+    },
+    {
+      "method": "GET",
+      "route": "/api/report-runs/{id}/result",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "getReportRunResult"
+    },
+    {
+      "method": "POST",
+      "route": "/api/report-drills",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "drillReport"
+    },
+    {
+      "method": "GET",
+      "route": "/api/report-shares",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "listReportShares"
+    },
+    {
+      "method": "POST",
+      "route": "/api/report-shares",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "shareReport"
+    },
+    {
+      "method": "POST",
+      "route": "/api/report-transfers",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "transferReport"
+    },
+    {
+      "method": "GET",
+      "route": "/api/report-grantees",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "listReportGrantees"
+    },
+    {
+      "method": "GET",
+      "route": "/api/admin/report-registrations",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "listReportRegistrations"
+    },
+    {
+      "method": "GET",
+      "route": "/api/admin/report-usage",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "listReportUsage"
+    },
+    {
+      "method": "GET",
+      "route": "/api/report-sources",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "listReportSources"
+    },
+    {
+      "method": "GET",
+      "route": "/api/report-sources/{collection}",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "getReportSource"
+    },
+    {
+      "method": "GET",
+      "route": "/api/report-versions",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "listReportVersions"
+    },
+    {
+      "method": "GET",
+      "route": "/api/report-versions/{id}",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "getReportVersion"
+    },
+    {
+      "method": "GET",
+      "route": "/api/report-options",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "getReportOptions"
+    },
+    {
+      "method": "POST",
+      "route": "/api/report-drafts",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "createReportDraft"
+    },
+    {
+      "method": "GET",
+      "route": "/api/report-drafts/{id}",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "getReportDraft"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/report-drafts/{id}",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "cancelReportDraft"
+    },
+    {
+      "method": "GET",
+      "route": "/api/report-summaries/{id}",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "getReportSummary"
+    },
+    {
+      "method": "POST",
+      "route": "/api/report-drivers",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "explainReportChange"
+    },
+    {
+      "method": "POST",
+      "route": "/api/report-files",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "createReportFile"
+    },
+    {
+      "method": "GET",
+      "route": "/api/report-files/{id}",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "getReportFile"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/report-files/{id}",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "mailReportFile"
+    },
+    {
+      "method": "DELETE",
+      "route": "/api/report-files/{id}",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "deleteReportFile"
+    },
+    {
+      "method": "GET",
+      "route": "/api/report-files/{id}/content",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "downloadReportFile"
+    },
+    {
+      "method": "POST",
+      "route": "/api/report-paper-previews",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "createReportPaperPreview"
+    },
+    {
+      "method": "GET",
+      "route": "/api/report-schedules",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "listReportSchedules"
+    },
+    {
+      "method": "POST",
+      "route": "/api/report-schedules",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "createReportSchedule"
+    },
+    {
+      "method": "GET",
+      "route": "/api/report-schedules/{id}",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "getReportSchedule"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/report-schedules/{id}",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "changeReportSchedule"
+    },
+    {
+      "method": "DELETE",
+      "route": "/api/report-schedules/{id}",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "deleteReportSchedule"
+    },
+    {
+      "method": "POST",
+      "route": "/api/report-schedule-previews",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "previewReportSchedule"
+    },
+    {
+      "method": "GET",
+      "route": "/api/report-schedule-runs",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "listReportScheduleRuns"
+    },
+    {
+      "method": "POST",
+      "route": "/api/report-schedule-runs",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "runReportSchedule"
+    },
+    {
+      "method": "GET",
+      "route": "/api/report-schedule-runs/{id}",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "getReportScheduleRun"
+    },
+    {
+      "method": "GET",
+      "route": "/api/report-deliveries",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "listReportDeliveries"
+    },
+    {
+      "method": "GET",
+      "route": "/api/report-subscriptions",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "listReportSubscriptions"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/report-subscriptions/{id}",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "changeReportSubscription"
+    },
+    {
+      "method": "GET",
+      "route": "/api/admin/report-schedule-registrations",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "listReportScheduleRegistrations"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/admin/report-schedule-registrations/{id}",
+      "path": "kn-protocol/openapi/core/reports.yaml",
+      "operation": "stopReportSchedule"
     },
     {
       "method": "GET",
@@ -8963,6 +9499,24 @@
     },
     {
       "method": "GET",
+      "route": "/internal/report-files/{tenantId}/{id}/content",
+      "path": "kn-protocol/openapi/internal/reports.yaml",
+      "operation": "getReportFileForDelivery"
+    },
+    {
+      "method": "GET",
+      "route": "/internal/report-deliveries/{tenantId}/{id}/files/{part}",
+      "path": "kn-protocol/openapi/internal/reports.yaml",
+      "operation": "getReportDeliveryFile"
+    },
+    {
+      "method": "POST",
+      "route": "/internal/report-schedule-stops",
+      "path": "kn-protocol/openapi/internal/reports.yaml",
+      "operation": "stopReportScheduleFor"
+    },
+    {
+      "method": "GET",
       "route": "/internal/settings/layers",
       "path": "kn-protocol/openapi/internal/settings.yaml",
       "operation": "getSettingsLayers"
@@ -9083,6 +9637,60 @@
     },
     {
       "method": "POST",
+      "route": "/public-media-uploads",
+      "path": "kn-protocol/openapi/modules/kn-files.yaml",
+      "operation": "reservePublicMediaUpload"
+    },
+    {
+      "method": "GET",
+      "route": "/public-media-uploads",
+      "path": "kn-protocol/openapi/modules/kn-files.yaml",
+      "operation": "listPublicMediaReview"
+    },
+    {
+      "method": "POST",
+      "route": "/public-media-uploads/{uploadId}/completions",
+      "path": "kn-protocol/openapi/modules/kn-files.yaml",
+      "operation": "completePublicMediaUpload"
+    },
+    {
+      "method": "GET",
+      "route": "/public-media",
+      "path": "kn-protocol/openapi/modules/kn-files.yaml",
+      "operation": "listPublicMedia"
+    },
+    {
+      "method": "GET",
+      "route": "/public-media/{publicId}/content",
+      "path": "kn-protocol/openapi/modules/kn-files.yaml",
+      "operation": "getPublicMediaContent"
+    },
+    {
+      "method": "POST",
+      "route": "/public-media-publications",
+      "path": "kn-protocol/openapi/modules/kn-files.yaml",
+      "operation": "registerPublicMediaPublication"
+    },
+    {
+      "method": "GET",
+      "route": "/public-media-uploads/{uploadId}/content",
+      "path": "kn-protocol/openapi/modules/kn-files.yaml",
+      "operation": "getPublicMediaReviewContent"
+    },
+    {
+      "method": "POST",
+      "route": "/public-media-uploads/{uploadId}/approvals",
+      "path": "kn-protocol/openapi/modules/kn-files.yaml",
+      "operation": "decidePublicMediaReview"
+    },
+    {
+      "method": "DELETE",
+      "route": "/public-media-publications/{publicId}",
+      "path": "kn-protocol/openapi/modules/kn-files.yaml",
+      "operation": "revokePublicMediaPublication"
+    },
+    {
+      "method": "POST",
       "route": "/",
       "path": "kn-protocol/openapi/modules/kn-mcp.yaml",
       "operation": "mcpMessage"
@@ -9092,6 +9700,18 @@
       "route": "/",
       "path": "kn-protocol/openapi/modules/kn-mcp.yaml",
       "operation": "mcpStream"
+    },
+    {
+      "method": "POST",
+      "route": "/admin",
+      "path": "kn-protocol/openapi/modules/kn-mcp.yaml",
+      "operation": "mcpAdminMessage"
+    },
+    {
+      "method": "GET",
+      "route": "/admin",
+      "path": "kn-protocol/openapi/modules/kn-mcp.yaml",
+      "operation": "mcpAdminStream"
     },
     {
       "method": "GET",
@@ -9365,6 +9985,22 @@
       "path": "kn-cli/docs/commands.md"
     },
     {
+      "command": "kelta reports list",
+      "path": "kn-cli/docs/commands.md"
+    },
+    {
+      "command": "kelta reports run",
+      "path": "kn-cli/docs/commands.md"
+    },
+    {
+      "command": "kelta reports export",
+      "path": "kn-cli/docs/commands.md"
+    },
+    {
+      "command": "kelta reports check",
+      "path": "kn-cli/docs/commands.md"
+    },
+    {
       "command": "kelta users invite",
       "path": "kn-cli/docs/commands.md"
     },
@@ -9468,7 +10104,7 @@
   "distribution": {
     "phase": 9,
     "name": "phase-9",
-    "platformCommit": "7636097f4b41756c448a4d54a7d764f032c35838",
+    "platformCommit": "a6a9c9dd5a0c2e101adb733e34270f34c724a66e",
     "modules": [
       {
         "name": "kn-alerting",
@@ -9484,7 +10120,7 @@
       },
       {
         "name": "kn-campaigns",
-        "tag": "v0.1.1"
+        "tag": "v0.1.2"
       },
       {
         "name": "kn-support",
@@ -9495,7 +10131,7 @@
   "catalogs": [
     {
       "name": "setting-definitions",
-      "count": 670,
+      "count": 730,
       "path": "kn-core/metadata/system/platform/setting-definitions.json",
       "entries": [
         {
@@ -9608,11 +10244,207 @@
         },
         {
           "key": "query.metrics.max-driver-dimensions",
-          "label": "Most metric driver dimensions"
+          "label": "Most driver fields"
         },
         {
           "key": "query.metrics.drivers-top",
-          "label": "Metric drivers per dimension"
+          "label": "Drivers per field"
+        },
+        {
+          "key": "reports.max-groups",
+          "label": "Most groups in a report table"
+        },
+        {
+          "key": "reports.max-records",
+          "label": "Most records in a report list"
+        },
+        {
+          "key": "reports.max-live-seconds",
+          "label": "Longest live report run"
+        },
+        {
+          "key": "reports.max-path-depth",
+          "label": "Related records a report follows"
+        },
+        {
+          "key": "reports.max-definition-bytes",
+          "label": "Largest report definition"
+        },
+        {
+          "key": "reports.concurrency.per-user",
+          "label": "Reports one person runs at once"
+        },
+        {
+          "key": "reports.concurrency.per-tenant",
+          "label": "Reports a tenant runs at once"
+        },
+        {
+          "key": "reports.concurrency.wait-ms",
+          "label": "Wait for a free report place"
+        },
+        {
+          "key": "reports.max-background-seconds",
+          "label": "Longest background report run"
+        },
+        {
+          "key": "reports.background.max-per-user",
+          "label": "Background reports one person has waiting"
+        },
+        {
+          "key": "reports.results.retention-hours",
+          "label": "Hours a background result is kept"
+        },
+        {
+          "key": "reports.runs.retention-days",
+          "label": "Days a report run is kept"
+        },
+        {
+          "key": "reports.max-per-user",
+          "label": "Reports one person owns"
+        },
+        {
+          "key": "reports.versions.max-per-report",
+          "label": "Versions kept of one report"
+        },
+        {
+          "key": "reports.max-shares",
+          "label": "Shares of one report"
+        },
+        {
+          "key": "reports.grantees.max-per-minute",
+          "label": "Searches for whom to share with, per minute"
+        },
+        {
+          "key": "reports.ai.drafts",
+          "label": "Ask for a report in words"
+        },
+        {
+          "key": "reports.ai.summaries",
+          "label": "Summaries of reports"
+        },
+        {
+          "key": "reports.ai.model",
+          "label": "Model for reports"
+        },
+        {
+          "key": "reports.ai.leave-out-personal",
+          "label": "Keep personal fields from the model"
+        },
+        {
+          "key": "reports.ai.instructions",
+          "label": "What a model should know about your reports"
+        },
+        {
+          "key": "reports.ai.min-group-records",
+          "label": "Fewest records behind a figure in a summary"
+        },
+        {
+          "key": "reports.ai.max-requests-per-user-per-hour",
+          "label": "Reports asked for per person and hour"
+        },
+        {
+          "key": "reports.ai.max-attempts",
+          "label": "Tries for one question"
+        },
+        {
+          "key": "reports.ai.max-seconds",
+          "label": "Longest wait for a model"
+        },
+        {
+          "key": "reports.ai.max-catalog-bytes",
+          "label": "Most a model reads about the workspace"
+        },
+        {
+          "key": "reports.ai.max-facts",
+          "label": "Most figures in a summary's request"
+        },
+        {
+          "key": "reports.ai.retention-hours",
+          "label": "Hours a question or a summary is kept"
+        },
+        {
+          "key": "reports.paper.size",
+          "label": "Paper size of reports"
+        },
+        {
+          "key": "reports.files.max-pages",
+          "label": "Most pages of a report's PDF"
+        },
+        {
+          "key": "reports.files.max-records",
+          "label": "Most rows of a list in a report's file"
+        },
+        {
+          "key": "reports.files.retention-hours",
+          "label": "Hours a report file is kept"
+        },
+        {
+          "key": "reports.files.max-per-user-per-hour",
+          "label": "Report files per person per hour"
+        },
+        {
+          "key": "reports.files.max-bytes",
+          "label": "Largest report file"
+        },
+        {
+          "key": "reports.files.max-tenant-bytes",
+          "label": "Report files kept per tenant"
+        },
+        {
+          "key": "reports.files.summary-seconds",
+          "label": "Longest wait for a file's summary"
+        },
+        {
+          "key": "reports.schedules.min-interval-minutes",
+          "label": "Minutes between two sendings of a report"
+        },
+        {
+          "key": "reports.schedules.max-per-user",
+          "label": "Report schedules per person"
+        },
+        {
+          "key": "reports.schedules.max-recipients",
+          "label": "Recipients of a report schedule"
+        },
+        {
+          "key": "reports.schedules.max-runs-per-day",
+          "label": "Runs of report schedules per person per day"
+        },
+        {
+          "key": "reports.schedules.max-tests-per-hour",
+          "label": "Report tests per person per hour"
+        },
+        {
+          "key": "reports.deliveries.max-at-once",
+          "label": "Report deliveries worked on at once"
+        },
+        {
+          "key": "reports.deliveries.max-delay-minutes",
+          "label": "Longest delay of a report delivery"
+        },
+        {
+          "key": "reports.deliveries.max-tenant-bytes",
+          "label": "Files of report deliveries kept per tenant"
+        },
+        {
+          "key": "reports.deliveries.figures-in-mail",
+          "label": "Figures of reports in mail"
+        },
+        {
+          "key": "reports.reuse.max-seconds",
+          "label": "Longest time a report result is used again"
+        },
+        {
+          "key": "reports.flow.max-groups",
+          "label": "Groups a flow reads of a report"
+        },
+        {
+          "key": "reports.flow.max-sends-per-day",
+          "label": "Reports flows send per day"
+        },
+        {
+          "key": "reports.copies.allowed-domains",
+          "label": "Domains reports may be copied to"
         },
         {
           "key": "calendar.week-start",
@@ -9995,6 +10827,14 @@
           "label": "Message set choices"
         },
         {
+          "key": "ui.home.max-reports",
+          "label": "Reports on Home"
+        },
+        {
+          "key": "ui.home.reports",
+          "label": "Reports on Home"
+        },
+        {
           "key": "ui.home.choices",
           "label": "Home route choices"
         },
@@ -10281,6 +11121,10 @@
         {
           "key": "data-export.deadline-seconds",
           "label": "Export time limit"
+        },
+        {
+          "key": "quota.reports",
+          "label": "Workspace reports"
         },
         {
           "key": "quota.record-entries",
@@ -11147,6 +11991,34 @@
           "label": "Render output bytes"
         },
         {
+          "key": "wasm.script.enabled",
+          "label": "Flow scripts enabled"
+        },
+        {
+          "key": "wasm.script.fuel",
+          "label": "Script fuel"
+        },
+        {
+          "key": "wasm.script.memory-mib",
+          "label": "Script memory"
+        },
+        {
+          "key": "wasm.script.deadline-ms",
+          "label": "Script deadline"
+        },
+        {
+          "key": "wasm.script.max-source-bytes",
+          "label": "Script length"
+        },
+        {
+          "key": "wasm.script.max-concurrent-per-tenant",
+          "label": "Scripts at once per tenant"
+        },
+        {
+          "key": "wasm.script.fuel-per-second-per-tenant",
+          "label": "Script fuel per second per tenant"
+        },
+        {
           "key": "documents.max-table-rows",
           "label": "Document table rows"
         },
@@ -11911,6 +12783,10 @@
           "label": "Inbound body limit"
         },
         {
+          "key": "connectors.inbound.max-concurrent-verifications",
+          "label": "Inbound deliveries in flight"
+        },
+        {
           "key": "connectors.inbound.max-tolerance-seconds",
           "label": "Inbound clock tolerance"
         },
@@ -12206,7 +13082,7 @@
     },
     {
       "name": "components",
-      "count": 226,
+      "count": 239,
       "path": "kn-core/metadata/system/records/components.json",
       "entries": [
         {
@@ -12618,6 +13494,10 @@
           "label": "Grid"
         },
         {
+          "key": "kn.home-reports",
+          "label": "Your reports"
+        },
+        {
           "key": "kn.html-document",
           "label": "HTML document"
         },
@@ -12672,6 +13552,10 @@
         {
           "key": "kn.map",
           "label": "Map"
+        },
+        {
+          "key": "kn.media-review",
+          "label": "Public media review"
         },
         {
           "key": "kn.menu",
@@ -12744,6 +13628,10 @@
         {
           "key": "kn.page-header",
           "label": "Page header"
+        },
+        {
+          "key": "kn.pivot",
+          "label": "Pivot"
         },
         {
           "key": "kn.platform-credentials",
@@ -12830,6 +13718,10 @@
           "label": "Record pager"
         },
         {
+          "key": "kn.record-reports",
+          "label": "Record reports"
+        },
+        {
           "key": "kn.record-section",
           "label": "Record section"
         },
@@ -12840,6 +13732,38 @@
         {
           "key": "kn.related-record",
           "label": "Related record"
+        },
+        {
+          "key": "kn.report",
+          "label": "Report"
+        },
+        {
+          "key": "kn.report-ask",
+          "label": "Ask for a report"
+        },
+        {
+          "key": "kn.report-builder",
+          "label": "Report builder"
+        },
+        {
+          "key": "kn.report-page",
+          "label": "Report page"
+        },
+        {
+          "key": "kn.report-schedule",
+          "label": "Report schedule"
+        },
+        {
+          "key": "kn.report-schedule-list",
+          "label": "Report schedules"
+        },
+        {
+          "key": "kn.report-schedule-runs",
+          "label": "Report schedule runs"
+        },
+        {
+          "key": "kn.reporting-setup",
+          "label": "Reporting"
         },
         {
           "key": "kn.route-link",
@@ -12996,6 +13920,10 @@
         {
           "key": "kn.tenants",
           "label": "Tenants"
+        },
+        {
+          "key": "kn.text",
+          "label": "Text"
         },
         {
           "key": "kn.text-input",
@@ -13164,7 +14092,7 @@
     },
     {
       "name": "event-types",
-      "count": 270,
+      "count": 281,
       "path": "kn-core/metadata/system/records/event-types.json",
       "entries": [
         {
@@ -13540,6 +14468,26 @@
           "label": "Data export created"
         },
         {
+          "key": "report.exported",
+          "label": "Report exported"
+        },
+        {
+          "key": "report.copy-scheduled",
+          "label": "Report copy scheduled"
+        },
+        {
+          "key": "report.copy-sent",
+          "label": "Report copy sent"
+        },
+        {
+          "key": "report.files-scheduled",
+          "label": "Report files scheduled"
+        },
+        {
+          "key": "report.delivery-failed",
+          "label": "Report delivery failed"
+        },
+        {
           "key": "bulk-job.cancelled",
           "label": "Bulk job cancelled"
         },
@@ -13706,6 +14654,10 @@
         {
           "key": "platform-module-version.deleted",
           "label": "Registered module version deleted"
+        },
+        {
+          "key": "files.public-media.transition",
+          "label": "Public media decision"
         },
         {
           "key": "files.attachment.created",
@@ -14120,6 +15072,26 @@
           "label": "Retention applied"
         },
         {
+          "key": "report.shared",
+          "label": "Report shared"
+        },
+        {
+          "key": "report.unshared",
+          "label": "Report share removed"
+        },
+        {
+          "key": "report.published",
+          "label": "Report published"
+        },
+        {
+          "key": "report.transferred",
+          "label": "Report transferred"
+        },
+        {
+          "key": "report.deleted",
+          "label": "Report deleted"
+        },
+        {
           "key": "data-snapshot.captured",
           "label": "Data snapshot captured"
         },
@@ -14382,7 +15354,7 @@
     },
     {
       "name": "flow-tools",
-      "count": 32,
+      "count": 35,
       "path": "kn-core/metadata/system/records/flow-tools.json",
       "entries": [
         {
@@ -14440,6 +15412,14 @@
         {
           "key": "document.generate",
           "label": "Generate a document"
+        },
+        {
+          "key": "report.run",
+          "label": "Run a report"
+        },
+        {
+          "key": "report.send",
+          "label": "Send a report"
         },
         {
           "key": "org-node.provision",
@@ -14512,12 +15492,16 @@
         {
           "key": "llm.complete",
           "label": "Complete with a model"
+        },
+        {
+          "key": "script.run",
+          "label": "Run JavaScript"
         }
       ]
     },
     {
       "name": "job-types",
-      "count": 36,
+      "count": 38,
       "path": "kn-core/metadata/system/records/job-types.json",
       "entries": [
         {
@@ -14597,6 +15581,10 @@
           "label": "Connector request retention"
         },
         {
+          "key": "core.reports.retention",
+          "label": "Report run retention"
+        },
+        {
           "key": "core.calculations.retention",
           "label": "Calculation run retention"
         },
@@ -14615,6 +15603,10 @@
         {
           "key": "core.sandboxes.archive",
           "label": "Archive a sandbox"
+        },
+        {
+          "key": "core.sandboxes.first-admin",
+          "label": "Finalize a sandbox first-admin invitation"
         },
         {
           "key": "core.operation-plans.sweep",
@@ -14673,6 +15665,12 @@
       "entries": []
     },
     {
+      "name": "llm-prompts",
+      "count": 3,
+      "path": "kn-core/metadata/system/records/llm-prompts.json",
+      "entries": []
+    },
+    {
       "name": "llm-protocols",
       "count": 2,
       "path": "kn-core/metadata/system/records/llm-protocols.json",
@@ -14686,7 +15684,7 @@
     },
     {
       "name": "permissions",
-      "count": 48,
+      "count": 54,
       "path": "kn-core/metadata/system/records/permissions.json",
       "entries": [
         {
@@ -14802,6 +15800,30 @@
           "label": "Export Records"
         },
         {
+          "key": "CREATE_REPORTS",
+          "label": "Create Reports"
+        },
+        {
+          "key": "SHARE_REPORTS",
+          "label": "Share Reports"
+        },
+        {
+          "key": "EXPORT_REPORTS",
+          "label": "Download Reports as Files"
+        },
+        {
+          "key": "SEND_REPORT_COPIES",
+          "label": "Send Report Copies"
+        },
+        {
+          "key": "PUBLISH_REPORTS",
+          "label": "Publish Reports"
+        },
+        {
+          "key": "MANAGE_REPORTS",
+          "label": "Manage Reports"
+        },
+        {
           "key": "GENERATE_DOCUMENTS",
           "label": "Generate Documents"
         },
@@ -14885,7 +15907,7 @@
     },
     {
       "name": "profile-system-permissions",
-      "count": 65,
+      "count": 87,
       "path": "kn-core/metadata/system/records/profile-system-permissions.json",
       "entries": []
     },
@@ -14897,7 +15919,7 @@
     },
     {
       "name": "scheduled-jobs",
-      "count": 33,
+      "count": 34,
       "path": "kn-core/metadata/system/records/scheduled-jobs.json",
       "entries": []
     },
@@ -14938,13 +15960,13 @@
     },
     {
       "name": "ui-messages",
-      "count": 2103,
+      "count": 2307,
       "path": "kn-core/metadata/system/records/ui-messages.json",
       "entries": []
     },
     {
       "name": "ui-routes",
-      "count": 164,
+      "count": 192,
       "path": "kn-core/metadata/system/records/ui-routes.json",
       "entries": []
     },
@@ -14962,7 +15984,7 @@
     },
     {
       "name": "ui-views",
-      "count": 145,
+      "count": 161,
       "path": "kn-core/metadata/system/records/ui-views.json",
       "entries": []
     }
@@ -14989,9 +16011,11 @@
         "acceptance/milestones/README.md",
         "acceptance/modules/README.md",
         "acceptance/modules/fixtures/wasm/README.md",
+        "acceptance/operate/README.md",
         "acceptance/org-tree/README.md",
         "acceptance/platform-modules/README.md",
         "acceptance/platform/README.md",
+        "acceptance/quickstart/README.md",
         "acceptance/sdk-node/README.md",
         "acceptance/tenant-modules/README.md",
         "acceptance/ui-runtime/README.md",
@@ -15010,9 +16034,11 @@
         "acceptance/metadata-contract/package.json",
         "acceptance/migration/package.json",
         "acceptance/modules/package.json",
+        "acceptance/operate/package.json",
         "acceptance/org-tree/package.json",
         "acceptance/platform-modules/package.json",
         "acceptance/platform/package.json",
+        "acceptance/quickstart/package.json",
         "acceptance/support/package.json",
         "acceptance/tenant-modules/package.json",
         "acceptance/ui-runtime/package.json",
@@ -15132,6 +16158,7 @@
         "kn-core/docs/runbooks/offboarding.md",
         "kn-core/docs/runbooks/outbox.md",
         "kn-core/docs/runbooks/rate-admission.md",
+        "kn-core/docs/runbooks/reports.md",
         "kn-core/docs/runbooks/search.md",
         "kn-core/docs/runbooks/wasm.md",
         "kn-core/docs/schema.md",
@@ -15169,6 +16196,8 @@
         "kn-core/crates/core-protection/Cargo.toml",
         "kn-core/crates/core-query/Cargo.toml",
         "kn-core/crates/core-realtime/Cargo.toml",
+        "kn-core/crates/core-report-files/Cargo.toml",
+        "kn-core/crates/core-reporting/Cargo.toml",
         "kn-core/crates/core-search/Cargo.toml",
         "kn-core/crates/core-settings/Cargo.toml",
         "kn-core/crates/core-storage/Cargo.toml",
@@ -15266,8 +16295,10 @@
         "kn-mcp/docs/agents/operations.md",
         "kn-mcp/docs/agents/packages.md",
         "kn-mcp/docs/agents/records.md",
+        "kn-mcp/docs/agents/reports.md",
         "kn-mcp/docs/agents/view-app.md",
         "kn-mcp/docs/agents/views.md",
+        "kn-mcp/instructions-admin.md",
         "kn-mcp/instructions.md"
       ],
       "packages": [
@@ -15421,6 +16452,7 @@
         "kn-ui-core/CLAUDE.md"
       ],
       "packages": [
+        "kn-ui-core/crates/kn-chart/Cargo.toml",
         "kn-ui-core/crates/kn-ui-core-ffi/Cargo.toml",
         "kn-ui-core/crates/kn-ui-core-wasm/Cargo.toml",
         "kn-ui-core/crates/kn-ui-core/Cargo.toml"
@@ -15470,6 +16502,11 @@
       "status": "Built (spec declaration)"
     },
     {
+      "title": "ops — One command to a signed-in Kelta Next on a new developer's computer",
+      "path": "specs/ops/dev-quickstart.md",
+      "status": "See spec"
+    },
+    {
       "title": "ops — Homelab staging: the Phase 1 platform, split topology, in Kubernetes",
       "path": "specs/ops/homelab-staging.md",
       "status": "Building"
@@ -15483,6 +16520,11 @@
       "title": "ops — Request latency on staging",
       "path": "specs/ops/request-latency.md",
       "status": "Draft"
+    },
+    {
+      "title": "Simplification and completeness plan: fewer mechanisms, same capabilities, and one path from idea to production",
+      "path": "specs/ops/simplification.md",
+      "status": "See spec"
     },
     {
       "title": "ops — Creating a tenant with fewer statements and fewer rows",
@@ -15600,6 +16642,10 @@
     "reach-relations",
     "record-entries",
     "record-transitions",
+    "report-folders",
+    "report-runs",
+    "report-shares",
+    "reports",
     "retention-policies",
     "sandboxes",
     "scheduled-jobs",
@@ -15658,6 +16704,7 @@
     "kn-protocol/openapi/core/defined-fields.yaml",
     "kn-protocol/openapi/core/documents.yaml",
     "kn-protocol/openapi/core/flow-runs.yaml",
+    "kn-protocol/openapi/core/flow-scripts.yaml",
     "kn-protocol/openapi/core/form-documents.yaml",
     "kn-protocol/openapi/core/formulas.yaml",
     "kn-protocol/openapi/core/launchable-flows.yaml",
@@ -15684,6 +16731,7 @@
     "kn-protocol/openapi/core/port-calls.yaml",
     "kn-protocol/openapi/core/record-transitions.yaml",
     "kn-protocol/openapi/core/records.yaml",
+    "kn-protocol/openapi/core/reports.yaml",
     "kn-protocol/openapi/core/sandboxes.yaml",
     "kn-protocol/openapi/core/search.yaml",
     "kn-protocol/openapi/core/settings.yaml",
@@ -15726,6 +16774,7 @@
     "kn-protocol/openapi/internal/portal-signups.yaml",
     "kn-protocol/openapi/internal/quotas.yaml",
     "kn-protocol/openapi/internal/rate-admission.yaml",
+    "kn-protocol/openapi/internal/reports.yaml",
     "kn-protocol/openapi/internal/settings.yaml",
     "kn-protocol/openapi/internal/tenancy.yaml",
     "kn-protocol/openapi/internal/vault.yaml",
@@ -15831,6 +16880,8 @@
     "kn-protocol/schemas/config/types/profile-system-permissions.v1.schema.json",
     "kn-protocol/schemas/config/types/profiles.v1.schema.json",
     "kn-protocol/schemas/config/types/reach-relations.v1.schema.json",
+    "kn-protocol/schemas/config/types/report-folders.v1.schema.json",
+    "kn-protocol/schemas/config/types/reports.v1.schema.json",
     "kn-protocol/schemas/config/types/retention-policies.v1.schema.json",
     "kn-protocol/schemas/config/types/scheduled-jobs.v1.schema.json",
     "kn-protocol/schemas/config/types/seal-rules.v1.schema.json",
@@ -15858,9 +16909,9 @@
     "kn-protocol/schemas/core/audit-verification.v1.schema.json",
     "kn-protocol/schemas/core/calendar-evaluation.v1.schema.json",
     "kn-protocol/schemas/core/decision-table-evaluation.v1.schema.json",
+    "kn-protocol/schemas/core/flow-script-evaluation.v1.schema.json",
     "kn-protocol/schemas/core/formula-check.v1.schema.json",
     "kn-protocol/schemas/core/metric-definition-resource.v1.schema.json",
-    "kn-protocol/schemas/core/metric-drivers.v1.schema.json",
     "kn-protocol/schemas/core/metric-result.v1.schema.json",
     "kn-protocol/schemas/core/org-node-domain-check.v1.schema.json",
     "kn-protocol/schemas/core/org-node-domain.v1.schema.json",
@@ -15927,6 +16978,11 @@
     "kn-protocol/schemas/documents/examples/invalid/unknown-font.json",
     "kn-protocol/schemas/documents/examples/invalid/unknown-member.json",
     "kn-protocol/schemas/documents/examples/invalid/unknown-operator.json",
+    "kn-protocol/schemas/documents/examples/report-render/empty.json",
+    "kn-protocol/schemas/documents/examples/report-render/overview.json",
+    "kn-protocol/schemas/documents/examples/report-render/partly.json",
+    "kn-protocol/schemas/documents/examples/report-render/tabs.json",
+    "kn-protocol/schemas/documents/examples/report-render/wide.json",
     "kn-protocol/schemas/documents/examples/valid/invoice.json",
     "kn-protocol/schemas/documents/examples/valid/letter.json",
     "kn-protocol/schemas/documents/examples/valid/ruled.json",
@@ -15934,6 +16990,7 @@
     "kn-protocol/schemas/documents/form-render.v1.schema.json",
     "kn-protocol/schemas/documents/form-template.v1.schema.json",
     "kn-protocol/schemas/documents/render-values.v1.schema.json",
+    "kn-protocol/schemas/documents/report-render.v1.schema.json",
     "kn-protocol/schemas/entitlements/node-entitlement.v1.schema.json",
     "kn-protocol/schemas/entitlements/values-vectors.json",
     "kn-protocol/schemas/entitlements/values.v1.schema.json",
@@ -16062,6 +17119,7 @@
     "kn-protocol/schemas/events/examples/audit.files.attachment.deleted.json",
     "kn-protocol/schemas/events/examples/audit.files.attachment.download-link-issued.json",
     "kn-protocol/schemas/events/examples/audit.files.attachment.stored.json",
+    "kn-protocol/schemas/events/examples/audit.files.public-media.transition.json",
     "kn-protocol/schemas/events/examples/audit.form-document.answered.json",
     "kn-protocol/schemas/events/examples/audit.form-document.deleted.json",
     "kn-protocol/schemas/events/examples/audit.form-document.opened.json",
@@ -16160,6 +17218,16 @@
     "kn-protocol/schemas/events/examples/audit.portal-signup.refused.json",
     "kn-protocol/schemas/events/examples/audit.record.seal-overridden.json",
     "kn-protocol/schemas/events/examples/audit.records.ancestor-read.json",
+    "kn-protocol/schemas/events/examples/audit.report.copy-scheduled.json",
+    "kn-protocol/schemas/events/examples/audit.report.copy-sent.json",
+    "kn-protocol/schemas/events/examples/audit.report.deleted.json",
+    "kn-protocol/schemas/events/examples/audit.report.delivery-failed.json",
+    "kn-protocol/schemas/events/examples/audit.report.exported.json",
+    "kn-protocol/schemas/events/examples/audit.report.files-scheduled.json",
+    "kn-protocol/schemas/events/examples/audit.report.published.json",
+    "kn-protocol/schemas/events/examples/audit.report.shared.json",
+    "kn-protocol/schemas/events/examples/audit.report.transferred.json",
+    "kn-protocol/schemas/events/examples/audit.report.unshared.json",
     "kn-protocol/schemas/events/examples/audit.retention-policy.changed.json",
     "kn-protocol/schemas/events/examples/audit.retention.applied.json",
     "kn-protocol/schemas/events/examples/audit.sandbox.archived.json",
@@ -16273,6 +17341,9 @@
     "kn-protocol/schemas/flows/tools/record.query.v1.schema.json",
     "kn-protocol/schemas/flows/tools/record.transaction.v1.schema.json",
     "kn-protocol/schemas/flows/tools/record.update.v1.schema.json",
+    "kn-protocol/schemas/flows/tools/report.run.v1.schema.json",
+    "kn-protocol/schemas/flows/tools/report.send.v1.schema.json",
+    "kn-protocol/schemas/flows/tools/script.run.v1.schema.json",
     "kn-protocol/schemas/identity/access-token-claims.v1.schema.json",
     "kn-protocol/schemas/identity/account-unlock.v1.schema.json",
     "kn-protocol/schemas/identity/auth-method-mfa.v1.schema.json",
@@ -16304,6 +17375,7 @@
     "kn-protocol/schemas/internal/identity-security.v1.schema.json",
     "kn-protocol/schemas/internal/impersonation-check.v1.schema.json",
     "kn-protocol/schemas/internal/kn-assertion.v1.schema.json",
+    "kn-protocol/schemas/internal/kn-files-public-media.v1.schema.json",
     "kn-protocol/schemas/internal/message-template-variants.v1.schema.json",
     "kn-protocol/schemas/internal/notify-relay-read.v1.schema.json",
     "kn-protocol/schemas/internal/oauth-resource.v1.schema.json",
@@ -16327,6 +17399,7 @@
     "kn-protocol/schemas/lifecycles/lifecycle.v1.schema.json",
     "kn-protocol/schemas/llm/request-hash-vectors.json",
     "kn-protocol/schemas/mcp/components.v1.schema.json",
+    "kn-protocol/schemas/mcp/describe-tool.v1.schema.json",
     "kn-protocol/schemas/mcp/view-open.v1.schema.json",
     "kn-protocol/schemas/mcp/view-result.v1.schema.json",
     "kn-protocol/schemas/metadata/auto-number.v1.schema.json",
@@ -16482,6 +17555,8 @@
     "kn-protocol/schemas/module/examples/module-routes/invalid/stream-on-sse.json",
     "kn-protocol/schemas/module/examples/module-routes/invalid/timeout-too-long.json",
     "kn-protocol/schemas/module/examples/module-routes/invalid/timeout-zero.json",
+    "kn-protocol/schemas/module/examples/module-routes/invalid/title-too-long.json",
+    "kn-protocol/schemas/module/examples/module-routes/invalid/title-without-oauth-resource.json",
     "kn-protocol/schemas/module/examples/module-routes/invalid/too-many-routes.json",
     "kn-protocol/schemas/module/examples/module-routes/invalid/tree-other-value.json",
     "kn-protocol/schemas/module/examples/module-routes/invalid/tree-public-on-required.json",
@@ -16497,6 +17572,7 @@
     "kn-protocol/schemas/module/examples/module-routes/valid/expectations.json",
     "kn-protocol/schemas/module/examples/module-routes/valid/longest-id-and-key.json",
     "kn-protocol/schemas/module/examples/module-routes/valid/more-specific-wins.json",
+    "kn-protocol/schemas/module/examples/module-routes/valid/oauth-resource-title.json",
     "kn-protocol/schemas/module/examples/module-routes/valid/oauth-resource.json",
     "kn-protocol/schemas/module/examples/module-routes/valid/redirect-answer.json",
     "kn-protocol/schemas/module/examples/module-routes/valid/request-headers.json",
@@ -16553,6 +17629,7 @@
     "kn-protocol/schemas/modules/port-call.v1.schema.json",
     "kn-protocol/schemas/modules/port-calls.v1.schema.json",
     "kn-protocol/schemas/modules/principal-grant.v1.schema.json",
+    "kn-protocol/schemas/modules/public-media-requests.v1.schema.json",
     "kn-protocol/schemas/modules/system-call-vectors.json",
     "kn-protocol/schemas/modules/system-call.v1.schema.json",
     "kn-protocol/schemas/modules/tenant-module-apply.v1.schema.json",
@@ -16582,14 +17659,53 @@
     "kn-protocol/schemas/ports/kn-notify.send.v2.schema.json",
     "kn-protocol/schemas/ports/kn-notify.send.v3.schema.json",
     "kn-protocol/schemas/ports/kn-notify.send.v4.schema.json",
+    "kn-protocol/schemas/ports/kn-notify.send.v5.schema.json",
+    "kn-protocol/schemas/ports/kn-notify.send.v6.schema.json",
     "kn-protocol/schemas/public-api/api-prefixes.v1.schema.json",
     "kn-protocol/schemas/quotas/node-quota-node-types.v1.schema.json",
     "kn-protocol/schemas/realtime/realtime-client-message.v1.schema.json",
     "kn-protocol/schemas/realtime/realtime-server-message.v1.schema.json",
+    "kn-protocol/schemas/reporting/conformance/access.json",
+    "kn-protocol/schemas/reporting/conformance/blends.json",
+    "kn-protocol/schemas/reporting/conformance/groups.json",
+    "kn-protocol/schemas/reporting/conformance/records.json",
+    "kn-protocol/schemas/reporting/conformance/worlds/sales.json",
+    "kn-protocol/schemas/reporting/questions/questions.json",
+    "kn-protocol/schemas/reporting/questions/recordings.json",
+    "kn-protocol/schemas/reporting/questions/world.json",
+    "kn-protocol/schemas/reporting/report-check.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-delivery.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-draft.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-drill.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-drivers.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-file.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-grantee.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-options.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-page.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-paper-preview.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-preview.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-problems.json",
+    "kn-protocol/schemas/reporting/report-registration.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-result.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-run.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-schedule-preview.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-schedule-registration.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-schedule-run.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-schedule.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-share.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-source-list.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-source.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-subscription.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-summary.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-transfer.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-usage.v1.schema.json",
+    "kn-protocol/schemas/reporting/report-version.v1.schema.json",
+    "kn-protocol/schemas/reporting/report.v1.schema.json",
     "kn-protocol/schemas/settings/admin-setting-value.v1.schema.json",
     "kn-protocol/schemas/settings/definition-schema.v1.schema.json",
     "kn-protocol/schemas/settings/effective-setting.v1.schema.json",
     "kn-protocol/schemas/settings/own-setting-value.v1.schema.json",
+    "kn-protocol/schemas/settings/public-media-policies.v1.schema.json",
     "kn-protocol/schemas/settings/quota-usage.v1.schema.json",
     "kn-protocol/schemas/settings/setting-definition.v1.schema.json",
     "kn-protocol/schemas/settings/settings-layers.v1.schema.json",
@@ -16610,6 +17726,7 @@
     "kn-protocol/schemas/ui/generated/ui-setup-categories-attributes.v1.schema.json",
     "kn-protocol/schemas/ui/generated/ui-slot-assignments-attributes.v1.schema.json",
     "kn-protocol/schemas/ui/generated/ui-views-attributes.v1.schema.json",
+    "kn-protocol/schemas/ui/home-reports.v1.schema.json",
     "kn-protocol/schemas/ui/list-view-columns.v1.schema.json",
     "kn-protocol/schemas/ui/list-view-filters.v1.schema.json",
     "kn-protocol/schemas/ui/list-view-modes.v1.schema.json",
@@ -16630,6 +17747,7 @@
     "kn-protocol/schemas/ui/render-models/kn.defined-values.v1.schema.json",
     "kn-protocol/schemas/ui/render-models/kn.favorite-toggle.v1.schema.json",
     "kn-protocol/schemas/ui/render-models/kn.favorites.v1.schema.json",
+    "kn-protocol/schemas/ui/render-models/kn.home-reports.v1.schema.json",
     "kn-protocol/schemas/ui/render-models/kn.html-document.v1.schema.json",
     "kn-protocol/schemas/ui/render-models/kn.image.v1.schema.json",
     "kn-protocol/schemas/ui/render-models/kn.inbox.v1.schema.json",
@@ -16638,6 +17756,7 @@
     "kn-protocol/schemas/ui/render-models/kn.menu-tree.v1.schema.json",
     "kn-protocol/schemas/ui/render-models/kn.module-route-button.v1.schema.json",
     "kn-protocol/schemas/ui/render-models/kn.org-node-usage.v1.schema.json",
+    "kn-protocol/schemas/ui/render-models/kn.pivot.v1.schema.json",
     "kn-protocol/schemas/ui/render-models/kn.progress.v1.schema.json",
     "kn-protocol/schemas/ui/render-models/kn.property-list.v1.schema.json",
     "kn-protocol/schemas/ui/render-models/kn.recent-items.v1.schema.json",
@@ -16650,9 +17769,13 @@
     "kn-protocol/schemas/ui/render-models/kn.record-input.v1.schema.json",
     "kn-protocol/schemas/ui/render-models/kn.record-list.v1.schema.json",
     "kn-protocol/schemas/ui/render-models/kn.record-pager.v1.schema.json",
+    "kn-protocol/schemas/ui/render-models/kn.record-reports.v1.schema.json",
     "kn-protocol/schemas/ui/render-models/kn.record-section.v1.schema.json",
     "kn-protocol/schemas/ui/render-models/kn.related-list.v1.schema.json",
     "kn-protocol/schemas/ui/render-models/kn.related-record.v1.schema.json",
+    "kn-protocol/schemas/ui/render-models/kn.report-ask.v1.schema.json",
+    "kn-protocol/schemas/ui/render-models/kn.report-page.v1.schema.json",
+    "kn-protocol/schemas/ui/render-models/kn.report.v1.schema.json",
     "kn-protocol/schemas/ui/render-models/kn.scan-input.v1.schema.json",
     "kn-protocol/schemas/ui/render-models/kn.signature-input.v1.schema.json",
     "kn-protocol/schemas/ui/render-models/kn.slider-input.v1.schema.json",
@@ -16663,6 +17786,7 @@
     "kn-protocol/schemas/ui/render-models/kn.tabs.v1.schema.json",
     "kn-protocol/schemas/ui/render-models/kn.tag-input.v1.schema.json",
     "kn-protocol/schemas/ui/render-models/kn.text-input.v1.schema.json",
+    "kn-protocol/schemas/ui/render-models/kn.text.v1.schema.json",
     "kn-protocol/schemas/ui/render-models/kn.timeline.v1.schema.json",
     "kn-protocol/schemas/ui/render-models/kn.toggle-input.v1.schema.json",
     "kn-protocol/schemas/ui/render-models/kn.tree.v1.schema.json",
@@ -16705,11 +17829,13 @@
     "kn-protocol/wit/kn-extension/js-engine.wit",
     "kn-protocol/wit/kn-extension/log.wit",
     "kn-protocol/wit/kn-extension/records.wit",
+    "kn-protocol/wit/kn-extension/script.wit",
     "kn-protocol/wit/kn-extension/types.wit",
     "kn-protocol/wit/kn-extension/validators.wit",
     "kn-protocol/wit/kn-extension/write-context.wit",
     "kn-protocol/wit/kn-extension/write.wit",
     "kn-protocol/wit/kn-render/render.wit",
+    "kn-protocol/wit/vectors/script.json",
     "kn-protocol/wit/vectors/vectors.json"
   ],
   "documents": [
@@ -16745,9 +17871,11 @@
     "acceptance/milestones/README.md",
     "acceptance/modules/README.md",
     "acceptance/modules/fixtures/wasm/README.md",
+    "acceptance/operate/README.md",
     "acceptance/org-tree/README.md",
     "acceptance/platform-modules/README.md",
     "acceptance/platform/README.md",
+    "acceptance/quickstart/README.md",
     "acceptance/sdk-node/README.md",
     "acceptance/tenant-modules/README.md",
     "acceptance/ui-runtime/README.md",
@@ -16812,6 +17940,7 @@
     "kn-core/docs/runbooks/offboarding.md",
     "kn-core/docs/runbooks/outbox.md",
     "kn-core/docs/runbooks/rate-admission.md",
+    "kn-core/docs/runbooks/reports.md",
     "kn-core/docs/runbooks/search.md",
     "kn-core/docs/runbooks/wasm.md",
     "kn-core/docs/schema.md",
@@ -16862,8 +17991,10 @@
     "kn-mcp/docs/agents/operations.md",
     "kn-mcp/docs/agents/packages.md",
     "kn-mcp/docs/agents/records.md",
+    "kn-mcp/docs/agents/reports.md",
     "kn-mcp/docs/agents/view-app.md",
     "kn-mcp/docs/agents/views.md",
+    "kn-mcp/instructions-admin.md",
     "kn-mcp/instructions.md",
     "kn-notify/CLAUDE.md",
     "kn-notify/README.md",
@@ -16907,14 +18038,40 @@
     "kn-ui-core/CLAUDE.md",
     "reports/agent-parity.md",
     "reports/p1-parity.md",
+    "reports/p11/ask-quality.md",
+    "reports/p11/engine-benchmark.md",
     "reports/p2-42-tree-performance.md",
     "reports/p2-43-chart-performance.md",
     "reports/p2-46-ui-core-performance.md",
     "reports/p2-parity.md",
     "reports/p5-parity.md",
+    "reports/p6-parity.md",
     "reports/p8-02-tree-performance.md",
     "reports/phase7-security-review-readiness-2026-12-25.md",
     "reports/production-gate-readiness-2026-12-25.md",
+    "reports/simplification/1-authoring.md",
+    "reports/simplification/2-authz.md",
+    "reports/simplification/3-identity-edge.md",
+    "reports/simplification/4-automation.md",
+    "reports/simplification/5-data.md",
+    "reports/simplification/6-config-modules.md",
+    "reports/simplification/7-ui.md",
+    "reports/simplification/8-surface-services-tests.md",
+    "reports/simplification/completeness/1-operate.md",
+    "reports/simplification/completeness/2-config-lifecycle.md",
+    "reports/simplification/completeness/3-module-lifecycle.md",
+    "reports/simplification/completeness/4-admin-and-users.md",
+    "reports/simplification/completeness/5-setup-ui.md",
+    "reports/simplification/completeness/6-alignment-matrix.md",
+    "reports/simplification/completeness/7-comparison.md",
+    "reports/simplification/second-pass/1-report-builder.md",
+    "reports/simplification/second-pass/2-report-files.md",
+    "reports/simplification/second-pass/3-report-delivery.md",
+    "reports/simplification/second-pass/4-reports-everywhere.md",
+    "reports/simplification/second-pass/5-security-defects.md",
+    "reports/simplification/second-pass/6-stages-removals.md",
+    "reports/simplification/second-pass/7-clients.md",
+    "reports/simplification/second-pass/8-backend-structure.md",
     "reports/tree-parity.md",
     "samples/README.md",
     "specs/README.md",
@@ -16922,9 +18079,11 @@
     "specs/ops/acceptance-in-kn-dev.md",
     "specs/ops/db-query-load-2.md",
     "specs/ops/db-query-load.md",
+    "specs/ops/dev-quickstart.md",
     "specs/ops/homelab-staging.md",
     "specs/ops/monorepo.md",
     "specs/ops/request-latency.md",
+    "specs/ops/simplification.md",
     "specs/ops/tenant-provisioning.md",
     "specs/ops/ui-ledger.md",
     "specs/ops/ui-portability.md",
@@ -16965,6 +18124,14 @@
     "specs/p10/19-audit-store-and-touch.md",
     "specs/p10/20-calendar-and-cutoffs.md",
     "specs/p10/README.md",
+    "specs/p11/01-report-engine.md",
+    "specs/p11/02-reports-and-sharing.md",
+    "specs/p11/03-ai.md",
+    "specs/p11/04-builder.md",
+    "specs/p11/05-paper-and-files.md",
+    "specs/p11/06-delivery.md",
+    "specs/p11/07-everywhere.md",
+    "specs/p11/README.md",
     "specs/p2/01-pats.md",
     "specs/p2/02-realtime.md",
     "specs/p2/03-query-breadth.md",
@@ -17157,6 +18324,10 @@
     "specs/p8/39-notices-below-the-root.md",
     "specs/p8/40-field-binder.md",
     "specs/p8/41-mcp-small-tool-list.md",
+    "specs/p8/42-flow-script-step.md",
+    "specs/p8/43-setup-repair.md",
+    "specs/p8/44-data-safety.md",
+    "specs/p8/45-one-authoring-system.md",
     "specs/p8/README.md",
     "specs/p9/00-closure-rls-spike.md",
     "specs/p9/01-org-tree-model.md",
@@ -17187,6 +18358,7 @@
     "acceptance/api/tests/auto-number.spec.ts",
     "acceptance/api/tests/calendar-formulas.spec.ts",
     "acceptance/api/tests/caller-identity.spec.ts",
+    "acceptance/api/tests/clean-ups.spec.ts",
     "acceptance/api/tests/collection-schema.spec.ts",
     "acceptance/api/tests/collection-wizard.spec.ts",
     "acceptance/api/tests/collections.spec.ts",
@@ -17198,6 +18370,7 @@
     "acceptance/api/tests/data-snapshots.spec.ts",
     "acceptance/api/tests/decision-tables.spec.ts",
     "acceptance/api/tests/derived-values.spec.ts",
+    "acceptance/api/tests/erasure-report.spec.ts",
     "acceptance/api/tests/erasure.spec.ts",
     "acceptance/api/tests/export.spec.ts",
     "acceptance/api/tests/field-protection.spec.ts",
@@ -17244,6 +18417,21 @@
     "acceptance/api/tests/record-entries/scope.spec.ts",
     "acceptance/api/tests/record-transitions.spec.ts",
     "acceptance/api/tests/records.spec.ts",
+    "acceptance/api/tests/reports/ask.spec.ts",
+    "acceptance/api/tests/reports/copies.spec.ts",
+    "acceptance/api/tests/reports/drill.spec.ts",
+    "acceptance/api/tests/reports/drivers.spec.ts",
+    "acceptance/api/tests/reports/engine-access.spec.ts",
+    "acceptance/api/tests/reports/engine.spec.ts",
+    "acceptance/api/tests/reports/files.spec.ts",
+    "acceptance/api/tests/reports/places.spec.ts",
+    "acceptance/api/tests/reports/reports.spec.ts",
+    "acceptance/api/tests/reports/runs.spec.ts",
+    "acceptance/api/tests/reports/schedules.spec.ts",
+    "acceptance/api/tests/reports/sharing.spec.ts",
+    "acceptance/api/tests/reports/sources.spec.ts",
+    "acceptance/api/tests/reports/summary.spec.ts",
+    "acceptance/api/tests/reports/versions.spec.ts",
     "acceptance/api/tests/retention-policies.spec.ts",
     "acceptance/api/tests/rollups.spec.ts",
     "acceptance/api/tests/router-golden.spec.ts",
@@ -17280,6 +18468,7 @@
     "acceptance/auth/tests/password-recovery.spec.ts",
     "acceptance/auth/tests/portal-sign-in.spec.ts",
     "acceptance/auth/tests/sandbox-admin.spec.ts",
+    "acceptance/auth/tests/sandbox-delivery.spec.ts",
     "acceptance/auth/tests/sign-in-methods.spec.ts",
     "acceptance/auth/tests/sign-in-pages.spec.ts",
     "acceptance/auth/tests/upstream-broker.spec.ts",
@@ -17325,14 +18514,18 @@
     "acceptance/automation/tests/ledger-tools.spec.ts",
     "acceptance/automation/tests/llm-step.spec.ts",
     "acceptance/automation/tests/member-flow-launch.spec.ts",
+    "acceptance/automation/tests/notify-attachments.spec.ts",
     "acceptance/automation/tests/reach-approvers.spec.ts",
     "acceptance/automation/tests/reach-relations.spec.ts",
     "acceptance/automation/tests/record-tools.spec.ts",
     "acceptance/automation/tests/record-transaction.spec.ts",
     "acceptance/automation/tests/record-transition-tool.spec.ts",
     "acceptance/automation/tests/record-triggers.spec.ts",
+    "acceptance/automation/tests/report-delivery.spec.ts",
+    "acceptance/automation/tests/report-tools.spec.ts",
     "acceptance/automation/tests/retention.spec.ts",
     "acceptance/automation/tests/scheduled-jobs.spec.ts",
+    "acceptance/automation/tests/script-step.spec.ts",
     "acceptance/automation/tests/snapshot-capture.spec.ts",
     "acceptance/automation/tests/wait-resume.spec.ts",
     "acceptance/automation/tests/webhooks.spec.ts",
@@ -17342,6 +18535,7 @@
     "acceptance/config/tests/git-workflow.spec.ts",
     "acceptance/config/tests/managed-by-git.spec.ts",
     "acceptance/config/tests/packages-page.spec.ts",
+    "acceptance/config/tests/plan-warnings.spec.ts",
     "acceptance/config/tests/plan.spec.ts",
     "acceptance/config/tests/range-keys.spec.ts",
     "acceptance/config/tests/round-trip.spec.ts",
@@ -17398,15 +18592,20 @@
     "acceptance/modules/tests/install-consent.spec.ts",
     "acceptance/modules/tests/invocation.spec.ts",
     "acceptance/modules/tests/module-events.spec.ts",
+    "acceptance/modules/tests/module-reports.spec.ts",
     "acceptance/modules/tests/module-routes.spec.ts",
     "acceptance/modules/tests/module-sdk.spec.ts",
     "acceptance/modules/tests/module-versions.spec.ts",
     "acceptance/modules/tests/modules-pages.spec.ts",
     "acceptance/modules/tests/no-ui-code.spec.ts",
+    "acceptance/modules/tests/packaged-flows.spec.ts",
     "acceptance/modules/tests/platform-registry.spec.ts",
     "acceptance/modules/tests/ports.spec.ts",
     "acceptance/modules/tests/service-principals.spec.ts",
     "acceptance/modules/tests/wasm-runtime.spec.ts",
+    "acceptance/operate/tests/replicas.spec.ts",
+    "acceptance/operate/tests/restore.spec.ts",
+    "acceptance/operate/tests/upgrade.spec.ts",
     "acceptance/org-tree/tests/assignment-nodes.spec.ts",
     "acceptance/org-tree/tests/assignments.spec.ts",
     "acceptance/org-tree/tests/async-surfaces.spec.ts",
@@ -17443,19 +18642,21 @@
     "acceptance/org-tree/tests/reach.spec.ts",
     "acceptance/org-tree/tests/read-surfaces.spec.ts",
     "acceptance/org-tree/tests/realtime.spec.ts",
+    "acceptance/org-tree/tests/reports.spec.ts",
     "acceptance/org-tree/tests/revocation.spec.ts",
     "acceptance/org-tree/tests/sign-in.spec.ts",
     "acceptance/org-tree/tests/surface.spec.ts",
     "acceptance/org-tree/tests/switch.spec.ts",
     "acceptance/org-tree/tests/tagging.spec.ts",
     "acceptance/org-tree/tests/types.spec.ts",
-    "acceptance/platform-modules/drafts/public-media.spec.ts",
     "acceptance/platform-modules/tests/cli-agent.spec.ts",
     "acceptance/platform-modules/tests/cli-approve.spec.ts",
     "acceptance/platform-modules/tests/cli-commands.spec.ts",
     "acceptance/platform-modules/tests/cli-config.spec.ts",
+    "acceptance/platform-modules/tests/cli-reports.spec.ts",
     "acceptance/platform-modules/tests/cli.spec.ts",
     "acceptance/platform-modules/tests/config-items.spec.ts",
+    "acceptance/platform-modules/tests/files-store-loss.spec.ts",
     "acceptance/platform-modules/tests/files.spec.ts",
     "acceptance/platform-modules/tests/mcp-admin.spec.ts",
     "acceptance/platform-modules/tests/mcp-automation.spec.ts",
@@ -17465,6 +18666,7 @@
     "acceptance/platform-modules/tests/mcp-operations.spec.ts",
     "acceptance/platform-modules/tests/mcp-saved-views-ui.spec.ts",
     "acceptance/platform-modules/tests/mcp-saved-views.spec.ts",
+    "acceptance/platform-modules/tests/mcp-tool-list.spec.ts",
     "acceptance/platform-modules/tests/mcp-view-authoring-ui.spec.ts",
     "acceptance/platform-modules/tests/mcp-view-authoring.spec.ts",
     "acceptance/platform-modules/tests/mcp-view-ui.spec.ts",
@@ -17473,6 +18675,7 @@
     "acceptance/platform-modules/tests/metrics.spec.ts",
     "acceptance/platform-modules/tests/notify-providers.spec.ts",
     "acceptance/platform-modules/tests/observability.spec.ts",
+    "acceptance/platform-modules/tests/public-media.spec.ts",
     "acceptance/platform-modules/tests/ses-feedback.spec.ts",
     "acceptance/platform-modules/tests/suppression.spec.ts",
     "acceptance/platform-modules/tests/tenant-relay-ui.spec.ts",
@@ -17496,6 +18699,7 @@
     "acceptance/platform/tests/tenant-values.spec.ts",
     "acceptance/platform/tests/tier-precedence.spec.ts",
     "acceptance/platform/tests/tiers.spec.ts",
+    "acceptance/quickstart/tests/quickstart.spec.ts",
     "acceptance/tenant-modules/kn-alerting/dispatch.spec.ts",
     "acceptance/tenant-modules/kn-alerting/ingest.spec.ts",
     "acceptance/tenant-modules/kn-alerting/member-routes.spec.ts",
@@ -17535,12 +18739,23 @@
     "acceptance/ui-runtime/tests/record-pages.spec.ts",
     "acceptance/ui-runtime/tests/related-lists.spec.ts",
     "acceptance/ui-runtime/tests/related-record.spec.ts",
+    "acceptance/ui-runtime/tests/report-ask.spec.ts",
+    "acceptance/ui-runtime/tests/report-builder-data.spec.ts",
+    "acceptance/ui-runtime/tests/report-builder-layout.spec.ts",
+    "acceptance/ui-runtime/tests/report-files.spec.ts",
+    "acceptance/ui-runtime/tests/report-page.spec.ts",
+    "acceptance/ui-runtime/tests/report-places.spec.ts",
+    "acceptance/ui-runtime/tests/report-schedule.spec.ts",
+    "acceptance/ui-runtime/tests/report-share.spec.ts",
+    "acceptance/ui-runtime/tests/report-summary.spec.ts",
+    "acceptance/ui-runtime/tests/reports-library.spec.ts",
     "acceptance/ui-runtime/tests/routes.spec.ts",
     "acceptance/ui-runtime/tests/runtime.spec.ts",
     "acceptance/ui-runtime/tests/split-list.spec.ts",
     "acceptance/ui-runtime/tests/themes.spec.ts",
     "acceptance/ui-runtime/tests/workspace-home.spec.ts",
     "acceptance/ui/tests/admin/analytics-schemas.spec.ts",
+    "acceptance/ui/tests/admin/clean-ups.spec.ts",
     "acceptance/ui/tests/admin/collection-fields.spec.ts",
     "acceptance/ui/tests/admin/collection-wizard.spec.ts",
     "acceptance/ui/tests/admin/collections-crud.spec.ts",
@@ -17554,6 +18769,9 @@
     "acceptance/ui/tests/admin/rollup-auto-number-fields.spec.ts",
     "acceptance/ui/tests/admin/search-settings.spec.ts",
     "acceptance/ui/tests/admin/security-audit.spec.ts",
+    "acceptance/ui/tests/admin/setup-forms.spec.ts",
+    "acceptance/ui/tests/admin/setup-links.spec.ts",
+    "acceptance/ui/tests/admin/setup-words.spec.ts",
     "acceptance/ui/tests/admin/user-api-tokens.spec.ts",
     "acceptance/ui/tests/admin/user-delivery-actions.spec.ts",
     "acceptance/ui/tests/admin/validation-rules.spec.ts",
